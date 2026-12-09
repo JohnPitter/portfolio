@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>FinGov — aplicação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #E6EDF3; background: #0B0F14; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v8M10 10v8M14 10v8M19 10v8"></path><path d="M3 21h18"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">{{t.title}}</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB; border: 1px solid #2A3441; border-radius: 999px; padding: 5px 12px; background: #121922">{{t.badge}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<div style="flex: 1 1 340px; min-width: 0; background: #F3F4F6; color: #1F2937; border-radius: 14px; overflow: hidden; border: 1px solid #2A3441">
+<div style="background: #E5E7EB; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #374151; border-bottom: 1px solid #D1D5DB">{{t.url}}</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #111827">{{t.formTitle}}</h2>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="fg-dot" style="font-size: 13px; font-weight: 600; color: #374151">{{t.dotLabel}}</label>
+<select id="fg-dot" value="{{sel}}" onChange="{{onDot}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #9CA3AF; padding: 0 8px; font: 14px Inter, sans-serif; background: #FFFFFF; color: #111827">
+<sc-for list="{{dotOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.text}}</option></sc-for>
+</select>
+</div>
+<div role="group" aria-label="{{t.presetLabel}}" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 8px; font: 500 13px Inter, sans-serif; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="fg-val" style="font-size: 13px; font-weight: 600; color: #374151">{{t.valueLabel}}</label>
+<input id="fg-val" type="number" step="0.01" value="{{valStr}}" onChange="{{onVal}}" style="min-height: 40px; box-sizing: border-box; border-radius: 8px; border: 1px solid #9CA3AF; padding: 0 10px; font: 14px 'JetBrains Mono', monospace; background: #FFFFFF; color: #111827">
+</div>
+<button type="button" onClick="{{commit}}" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #FBBF24; background: #FBBF24; color: #1F2937; font: 600 15px Inter, sans-serif">{{t.commit}}</button>
+</div>
+</div>
+
+<div style="flex: 1.4 1 380px; min-width: 0; background: #070A0E; border: 1px solid #222C38; border-radius: 14px; padding: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px; margin-bottom: 10px">{{t.exTitle}}</div>
+<sc-if value="{{noEx}}" hint-placeholder-val="{{ false }}"><div style="color: #9AA7B4; font-size: 13px">{{t.exEmpty}}</div></sc-if>
+<sc-if value="{{hasEx}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5">
+<sc-for list="{{trace}}" as="tr" hint-placeholder-count="4">
+<div style="overflow-wrap: anywhere"><span style="color: {{tr.color}}; font-weight: 500">[{{tr.who}}]</span> <span style="color: #E6EDF3">{{tr.msg}}</span></div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #9AA7B4; margin-bottom: 4px">{{t.reqLabel}}</div>
+<pre style="margin: 0 0 10px; overflow-x: auto; background: #0B0F14; border: 1px solid #222C38; border-radius: 8px; padding: 10px; font: 12px/1.5 'JetBrains Mono', monospace; color: #E6EDF3">{{reqText}}</pre>
+<div style="font-size: 12px; color: #9AA7B4; margin-bottom: 4px">{{t.resLabel}}</div>
+<pre style="margin: 0; overflow-x: auto; background: #0B0F14; border: 1px solid #222C38; border-left: 3px solid {{resColor}}; border-radius: 8px; padding: 10px; font: 12px/1.5 'JetBrains Mono', monospace; color: #E6EDF3">{{resText}}</pre>
+</sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px">{{t.dotTitle}}</div>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 13px"><span><span style="font-family: 'JetBrains Mono', monospace; color: #FBBF24">{{d.id}}</span> {{d.name}}</span><span style="font-family: 'JetBrains Mono', monospace; color: #E6EDF3">{{d.saldo}}</span></div>
+<div style="height: 8px; border-radius: 4px; background: #1A2330; margin-top: 6px; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #FBBF24; width: {{d.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px">{{t.tesTitle}}</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button type="button" onClick="{{sendTreasury}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #FBBF24; background: #FBBF24; color: #1F2937; font: 600 14px Inter, sans-serif">{{t.tesBtn}}</button>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3441; background: #1A2330; color: #E6EDF3; font: 500 14px Inter, sans-serif">{{t.reset}}</button>
+</div>
+<sc-if value="{{tesNote}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #B5C0CB">{{tesNoteText}}</div></sc-if>
+<sc-if value="{{hasFile}}" hint-placeholder-val="{{ false }}">
+<div style="font: 12px/1.5 'JetBrains Mono', monospace; color: #B5C0CB">{{t.fileName}}: <span style="color: #E6EDF3">{{fileName}}</span></div>
+<pre style="margin: 0; overflow-x: auto; background: #070A0E; border: 1px solid #222C38; border-radius: 8px; padding: 10px; font: 12px/1.5 'JetBrains Mono', monospace; color: #E6EDF3">{{fileText}}</pre>
+</sc-if>
+</div>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0; background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px; margin-bottom: 10px">{{t.auditTitle}}</div>
+<sc-if value="{{noAudit}}" hint-placeholder-val="{{ false }}"><div style="color: #9AA7B4; font-size: 13px">{{t.auditEmpty}}</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<sc-for list="{{audit}}" as="a" hint-placeholder-count="3">
+<div style="background: #0B0F14; border: 1px solid #222C38; border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere"><span style="color: {{a.color}}; font-weight: 500">{{a.action}}</span> <span style="color: #E6EDF3">{{a.id}}</span> <span style="color: #B5C0CB">{{a.valor}}</span><div style="color: #9AA7B4">{{a.time}}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":900}}'>
+class Component extends DCLogic {
+  ui() {
+    return {
+      pt: {
+        title: 'FinGov', badge: 'Simulação no navegador · sem backend', url: 'fingov.example/empenhos/novo', formTitle: 'Novo empenho',
+        dotLabel: 'Dotação orçamentária', presetLabel: 'Valores sugeridos', valueLabel: 'Valor (R$)', commit: 'Empenhar',
+        exTitle: 'Requisição e resposta', exEmpty: 'Clique em Empenhar para ver a requisição HTTP e a resposta da API financeira.', reqLabel: 'Requisição', resLabel: 'Resposta',
+        dotTitle: 'Dotações (saldo ao vivo)', tesTitle: 'Sistema do Tesouro (externo)', tesBtn: 'Gerar remessa ao Tesouro', reset: 'Reiniciar',
+        fileName: 'Arquivo', tesNone: 'Nenhum empenho pendente de envio.', tesOk: '{n} empenho(s) enviado(s) ao Tesouro.',
+        auditTitle: 'Trilha de auditoria', auditEmpty: 'Nenhum evento registrado.',
+        tAuth: 'autenticação do usuário analista.orcamento: OK', tWicket: 'POST do formulário → chamada REST à API financeira',
+        tRule: 'regra de negócio: saldo da dotação {d} ≥ valor?', tRuleOk: 'saldo suficiente, debita a dotação',
+        tRuleNo: 'saldo insuficiente, nada é gravado', tBad: 'validação: valor deve ser maior que zero', tTes: 'arquivo de pagamento entregue ao Tesouro',
+        msgSaldo: 'Saldo da dotação {d} é menor que o valor solicitado', msgValor: 'O valor deve ser maior que zero',
+        ct: { wicket: 'Aplicação web (Wicket)', api: 'API financeira', db: 'Banco de dados', ldap: 'LDAP', tes: 'Tesouro' },
+        names: { '3390.30': 'Material de consumo', '3390.39': 'Serviços de terceiros (PJ)', '4490.52': 'Equipamentos e material permanente' }
+      },
+      en: {
+        title: 'FinGov', badge: 'In-browser simulation · no backend', url: 'fingov.example/empenhos/novo', formTitle: 'New commitment',
+        dotLabel: 'Budget allocation', presetLabel: 'Suggested amounts', valueLabel: 'Amount (BRL)', commit: 'Commit funds',
+        exTitle: 'Request and response', exEmpty: 'Click Commit funds to see the HTTP request and the financial API response.', reqLabel: 'Request', resLabel: 'Response',
+        dotTitle: 'Allocations (live balance)', tesTitle: 'Treasury system (external)', tesBtn: 'Generate Treasury batch', reset: 'Reset',
+        fileName: 'File', tesNone: 'No commitments pending to send.', tesOk: '{n} commitment(s) sent to the Treasury.',
+        auditTitle: 'Audit trail', auditEmpty: 'No events recorded.',
+        tAuth: 'user analista.orcamento authenticated: OK', tWicket: 'form POST → REST call to the financial API',
+        tRule: 'business rule: balance of allocation {d} ≥ amount?', tRuleOk: 'enough balance, debits the allocation',
+        tRuleNo: 'insufficient balance, nothing is written', tBad: 'validation: amount must be greater than zero', tTes: 'payment file delivered to the Treasury',
+        msgSaldo: 'Balance of allocation {d} is lower than the requested amount', msgValor: 'The amount must be greater than zero',
+        ct: { wicket: 'Web application (Wicket)', api: 'Financial API', db: 'Database', ldap: 'LDAP', tes: 'Treasury' },
+        names: { '3390.30': 'Consumables', '3390.39': 'Third-party services (legal entities)', '4490.52': 'Equipment and permanent assets' }
+      },
+      es: {
+        title: 'FinGov', badge: 'Simulación en el navegador · sin backend', url: 'fingov.example/empenhos/novo', formTitle: 'Nuevo compromiso',
+        dotLabel: 'Partida presupuestaria', presetLabel: 'Valores sugeridos', valueLabel: 'Valor (BRL)', commit: 'Comprometer',
+        exTitle: 'Solicitud y respuesta', exEmpty: 'Haz clic en Comprometer para ver la solicitud HTTP y la respuesta de la API financiera.', reqLabel: 'Solicitud', resLabel: 'Respuesta',
+        dotTitle: 'Partidas (saldo en vivo)', tesTitle: 'Sistema del Tesoro (externo)', tesBtn: 'Generar remesa al Tesoro', reset: 'Reiniciar',
+        fileName: 'Archivo', tesNone: 'Ningún compromiso pendiente de envío.', tesOk: '{n} compromiso(s) enviado(s) al Tesoro.',
+        auditTitle: 'Pista de auditoría', auditEmpty: 'Ningún evento registrado.',
+        tAuth: 'usuario analista.orcamento autenticado: OK', tWicket: 'POST del formulario → llamada REST a la API financiera',
+        tRule: 'regla de negocio: saldo de la partida {d} ≥ valor?', tRuleOk: 'saldo suficiente, debita la partida',
+        tRuleNo: 'saldo insuficiente, no se graba nada', tBad: 'validación: el valor debe ser mayor que cero', tTes: 'archivo de pago entregado al Tesoro',
+        msgSaldo: 'El saldo de la partida {d} es menor que el valor solicitado', msgValor: 'El valor debe ser mayor que cero',
+        ct: { wicket: 'Aplicación web (Wicket)', api: 'API financiera', db: 'Base de datos', ldap: 'LDAP', tes: 'Tesoro' },
+        names: { '3390.30': 'Material de consumo', '3390.39': 'Servicios de terceros (PJ)', '4490.52': 'Equipos y material permanente' }
+      }
+    };
+  }
+  initial() {
+    return {
+      sel: '3390.30', valRaw: '5000', eid: 1, fno: 1, clock: 0, ex: null, file: null, tesMsg: '', audit: [],
+      bal: { '3390.30': 120000, '3390.39': 60000, '4490.52': 250000 }, emps: []
+    };
+  }
+  cur() { return Object.assign(this.initial(), this.state || {}); }
+  stamp(n) {
+    const s = 9 * 3600 + n * 73;
+    const p = (x) => (x < 10 ? '0' : '') + x;
+    return '2019-05-14 ' + p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60);
+  }
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const t = this.ui()[lang];
+    const st = this.cur();
+    const loc = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }[lang];
+    const money = (v, d) => v.toLocaleString(loc, { style: 'currency', currency: 'BRL', currencyDisplay: 'narrowSymbol', useGrouping: 'always', minimumFractionDigits: d, maximumFractionDigits: d });
+    const ids = Object.keys(st.bal);
+    const init = { '3390.30': 120000, '3390.39': 60000, '4490.52': 250000 };
+    const num = parseFloat(st.valRaw);
+    const color = { wicket: '#FBBF24', api: '#2DD4BF', db: '#FDBA74', ldap: '#A78BFA', tes: '#F9A8D4' };
+    const ex = st.ex;
+    let reqText = '', resText = '', resColor = '#2DD4BF', trace = [];
+    if (ex) {
+      const d = ex.dot;
+      const body = '{"dotacao":"' + d + '","valor":' + (isFinite(ex.valor) ? ex.valor.toFixed(2) : 'null') + ',"exercicio":2019}';
+      reqText = 'POST /api/empenhos HTTP/1.1\nHost: api.fingov.example\nContent-Type: application/json\n\n' + body;
+      const steps = [['ldap', t.tAuth], ['wicket', t.tWicket]];
+      if (ex.code === 400) {
+        resColor = '#F87171';
+        resText = 'HTTP/1.1 400 Bad Request\nContent-Type: application/json\n\n{"codigo":"VALOR_INVALIDO","mensagem":"' + t.msgValor + '"}';
+        steps.push(['api', t.tBad]);
+      } else if (ex.code === 422) {
+        resColor = '#F87171';
+        resText = 'HTTP/1.1 422 Unprocessable Entity\nContent-Type: application/json\n\n{"codigo":"SALDO_INSUFICIENTE","mensagem":"' + t.msgSaldo.replace('{d}', d) + '","saldo":' + ex.saldo.toFixed(2) + ',"valor":' + ex.valor.toFixed(2) + '}';
+        steps.push(['api', t.tRule.replace('{d}', d)], ['api', t.tRuleNo], ['db', "INSERT INTO auditoria (acao, ref) VALUES ('EMPENHO_REJEITADO', '" + d + "')"]);
+      } else {
+        resText = 'HTTP/1.1 201 Created\nLocation: /api/empenhos/' + ex.id + '\nContent-Type: application/json\n\n{"id":"' + ex.id + '","dotacao":"' + d + '","valor":' + ex.valor.toFixed(2) + ',"saldoApos":' + ex.saldoApos.toFixed(2) + ',"status":"EMPENHADO"}';
+        steps.push(['api', t.tRule.replace('{d}', d)], ['api', t.tRuleOk],
+          ['db', "UPDATE dotacao SET saldo = saldo - " + ex.valor.toFixed(2) + " WHERE codigo = '" + d + "'"],
+          ['db', "INSERT INTO empenho (id, dotacao, valor) VALUES ('" + ex.id + "', '" + d + "', " + ex.valor.toFixed(2) + ")"],
+          ['db', "INSERT INTO auditoria (acao, ref) VALUES ('EMPENHO_CRIADO', '" + ex.id + "')"]);
+      }
+      trace = steps.map((s) => ({ who: t.ct[s[0]], color: color[s[0]], msg: s[1] }));
+    }
+    const file = st.file;
+    const actColor = { EMPENHO_CRIADO: '#2DD4BF', EMPENHO_REJEITADO: '#F87171', REMESSA_TESOURO: '#F9A8D4' };
+    return {
+      t: t, sel: st.sel, valStr: st.valRaw,
+      dotOptions: ids.map((id) => ({ id: id, text: id + ' · ' + t.names[id] + ' · ' + money(st.bal[id], 2) })),
+      onDot: (e) => this.setState({ sel: e.target.value }),
+      onVal: (e) => this.setState({ valRaw: e.target.value }),
+      presets: [1000, 5000, 20000, 80000].map((v) => {
+        const on = num === v;
+        return { label: money(v, 0), pressed: String(on), bg: on ? '#1F2937' : '#FFFFFF', fg: on ? '#FFFFFF' : '#374151', bd: on ? '#1F2937' : '#D1D5DB', pick: () => this.setState({ valRaw: String(v) }) };
+      }),
+      commit: () => this.commit(),
+      noEx: !ex, hasEx: !!ex, trace: trace, reqText: reqText, resText: resText, resColor: resColor,
+      dots: ids.map((id) => ({ id: id, name: t.names[id], saldo: money(st.bal[id], 2), pct: Math.max(0, st.bal[id] / init[id] * 100).toFixed(1) + '%' })),
+      sendTreasury: () => this.sendTreasury(), reset: () => this.setState(this.initial()),
+      tesNote: !!st.tesMsg, tesNoteText: st.tesMsg === 'none' ? t.tesNone : t.tesOk.replace('{n}', st.tesMsg),
+      hasFile: !!file, fileName: file ? file.name : '', fileText: file ? file.lines.join('\n') : '',
+      noAudit: st.audit.length === 0,
+      audit: st.audit.map((a) => ({ action: a.action, id: a.id, valor: a.valor === null ? '' : money(a.valor, 2), time: a.time, color: actColor[a.action] })).reverse()
+    };
+  }
+  commit() {
+    const st = this.cur();
+    const valor = parseFloat(st.valRaw);
+    const dot = st.sel;
+    const time = this.stamp(st.clock);
+    const base = { clock: st.clock + 1, tesMsg: '' };
+    if (!(valor > 0)) {
+      this.setState(Object.assign(base, { ex: { code: 400, dot: dot, valor: valor } }));
+      return;
+    }
+    const saldo = st.bal[dot];
+    if (valor > saldo) {
+      const audit = st.audit.concat([{ action: 'EMPENHO_REJEITADO', id: dot, valor: valor, time: time }]);
+      this.setState(Object.assign(base, { ex: { code: 422, dot: dot, valor: valor, saldo: saldo }, audit: audit }));
+      return;
+    }
+    const id = '2019NE' + String(st.eid).padStart(6, '0');
+    const bal = Object.assign({}, st.bal);
+    bal[dot] = saldo - valor;
+    const audit = st.audit.concat([{ action: 'EMPENHO_CRIADO', id: id, valor: valor, time: time }]);
+    this.setState(Object.assign(base, {
+      ex: { code: 201, id: id, dot: dot, valor: valor, saldoApos: bal[dot] }, bal: bal, eid: st.eid + 1, audit: audit,
+      emps: st.emps.concat([{ id: id, dot: dot, valor: valor, sent: false }])
+    }));
+  }
+  sendTreasury() {
+    const st = this.cur();
+    const pend = st.emps.filter((e) => !e.sent);
+    if (!pend.length) { this.setState({ tesMsg: 'none' }); return; }
+    const total = pend.reduce((a, e) => a + e.valor, 0);
+    const name = 'REM_TESOURO_20190514_' + String(st.fno).padStart(3, '0') + '.txt';
+    const lines = ['H|FINGOV|' + name + '|20190514'].concat(
+      pend.map((e) => 'OB|' + e.id + '|' + e.dot + '|' + e.valor.toFixed(2) + '|20190514'),
+      ['T|' + pend.length + '|' + total.toFixed(2)]);
+    const audit = st.audit.concat([{ action: 'REMESSA_TESOURO', id: name, valor: total, time: this.stamp(st.clock) }]);
+    this.setState({
+      file: { name: name, lines: lines }, tesMsg: String(pend.length), fno: st.fno + 1, clock: st.clock + 1, audit: audit,
+      emps: st.emps.map((e) => Object.assign({}, e, { sent: true }))
+    });
+  }
+}
+</script>
+</body>
+</html>

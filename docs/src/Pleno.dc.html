@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fase 2 — Pleno</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0F14}
+a{color:#E6EDF3;text-decoration:none}a:hover{color:#FFFFFF;text-decoration:underline}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px">
+<a href="Main.dc.html" style="padding: 12px 0; font-weight: 500">{{t.back}}</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJunior}}</a>
+<a href="Pleno.dc.html" style="padding: 12px 14px; color: #FBBF24; font-weight: 600">{{t.navPleno}}</a>
+<a href="Senior.dc.html" style="padding: 12px 14px">{{t.navSenior}}</a>
+<a href="Entrevista.dc.html" style="padding: 12px 14px">{{t.navInterview}}</a>
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+</div>
+</div>
+</nav>
+
+<header style="display: flex; flex-direction: column; gap: 20px; max-width: 880px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #FBBF24">{{p.phase}}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.03em">{{p.h1}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B5C0CB">{{p.intro}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #C9D3DD">
+<sc-for list="{{p.chips}}" as="ch" hint-placeholder-count="2"><span style="padding: 6px 12px; border-radius: 8px; background: #1A2330">{{ch}}</span></sc-for>
+</div>
+</header>
+
+<sc-for list="{{systems}}" as="s" hint-placeholder-count="1">
+<article style="display: flex; flex-direction: column; gap: 28px; padding: 32px; border-radius: 20px; background: #121922; border: 1px solid #222C38">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #FBBF24">{{s.tag}}</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; letter-spacing: -0.02em">{{s.name}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B5C0CB">{{s.summary}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<sc-for list="{{s.stack}}" as="t" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">{{t}}</span></sc-for>
+</div>
+</div>
+<div role="group" aria-label="{{t.artifacts}}" style="display: flex; gap: 10px">
+<button type="button" onClick="{{s.showC4}}" aria-pressed="{{s.pC4}}" style="width: 92px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px solid {{s.bdC4}}; background: {{s.bgC4}}; color: {{s.fgC4}}; font: 600 13px Inter, sans-serif">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"></rect><rect x="14" y="3" width="7" height="6" rx="1.5"></rect><rect x="8.5" y="15" width="7" height="6" rx="1.5"></rect><path d="M6.5 9v3h11V9M12 12v3"></path></svg>
+{{t.diagram}}</button>
+<button type="button" onClick="{{s.showCode}}" aria-pressed="{{s.pCode}}" style="width: 92px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px solid {{s.bdCode}}; background: {{s.bgCode}}; color: {{s.fgCode}}; font: 600 13px Inter, sans-serif">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"></path></svg>
+{{t.code}}</button>
+<button type="button" onClick="{{s.showCompose}}" aria-pressed="{{s.pCompose}}" style="width: 92px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px solid {{s.bdCompose}}; background: {{s.bgCompose}}; color: {{s.fgCompose}}; font: 600 13px Inter, sans-serif">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-1.5 5a3 3 0 0 1-2.9 2H7.4a3 3 0 0 1-2.9-2z"></path><rect x="5" y="9" width="3.5" height="4"></rect><rect x="10.25" y="9" width="3.5" height="4"></rect><rect x="15.5" y="9" width="3.5" height="4"></rect><rect x="10.25" y="4.5" width="3.5" height="4.5"></rect></svg>
+{{t.infra}}</button>
+<button type="button" onClick="{{s.showApp}}" aria-pressed="{{s.pApp}}" style="width: 92px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px solid {{s.bdApp}}; background: {{s.bgApp}}; color: {{s.fgApp}}; font: 600 13px Inter, sans-serif">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><path d="M3 8.5h18"></path><path d="M10 12.5l4 2.5-4 2.5z"></path></svg>
+{{t.app}}</button>
+</div>
+</div>
+
+<div style="padding: 24px; border-radius: 14px; background: #0B0F14; border: 1px solid #222C38">
+<sc-if value="{{s.isC4}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4">
+<span style="color: #E6EDF3">{{t.diagramLabel}}</span>
+<span>{{t.diagramFlow}}</span>
+</div>
+<div style="overflow-x: auto; border-radius: 12px; background: #0E141B; border: 1px solid #1C2530">
+<div role="img" aria-label="{{s.dg.alt}}" style="position: relative; width: {{s.dg.w}}px; height: {{s.dg.h}}px; margin: 0 auto">
+<sc-for list="{{s.dg.groups}}" as="g" hint-placeholder-count="2"><div style="position: absolute; left: {{g.x}}px; top: {{g.y}}px; width: {{g.w}}px; height: {{g.h}}px; box-sizing: border-box; border: {{g.border}}; border-radius: 14px"><span style="position: absolute; left: 14px; top: {{g.ly}}px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{g.color}}; white-space: nowrap">{{g.label}}</span></div></sc-for>
+<sc-for list="{{s.dg.segs}}" as="sg" hint-placeholder-count="6"><div style="position: absolute; left: {{sg.x}}px; top: {{sg.y}}px; width: {{sg.w}}px; height: {{sg.h}}px; border-top: {{sg.bt}}; border-left: {{sg.bl}}"></div></sc-for>
+<sc-for list="{{s.dg.heads}}" as="hd" hint-placeholder-count="4"><div style="position: absolute; left: {{hd.x}}px; top: {{hd.y}}px; width: 0px; height: 0px; border-style: solid; border-width: {{hd.bw}}; border-color: {{hd.bc}}"></div></sc-for>
+<sc-for list="{{s.dg.labels}}" as="lb" hint-placeholder-count="3"><div style="position: absolute; left: {{lb.x}}px; top: {{lb.y}}px; width: {{lb.w}}px; text-align: {{lb.align}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: #B5C0CB"><span style="padding: 1px 6px; border-radius: 4px; background: #0E141B">{{lb.text}}</span></div></sc-for>
+<sc-for list="{{s.dg.nodes}}" as="n" hint-placeholder-count="5"><div style="position: absolute; left: {{n.lx}}px; top: {{n.y}}px; width: 160px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 12px; background: {{n.color}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 rgba(0,0,0,0.35)"><sc-if value="{{n.i_user}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"></path></svg></sc-if><sc-if value="{{n.i_browser}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"></path></svg></sc-if><sc-if value="{{n.i_phone}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M11 18.5h2"></path></svg></sc-if><sc-if value="{{n.i_web}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"></rect><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"></rect><path d="M7 7.2h.01M7 16.7h.01M11 7.2h6M11 16.7h6"></path></svg></sc-if><sc-if value="{{n.i_app}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"></path><path d="M4.3 7.5L12 12l7.7-4.5M12 12v9"></path></svg></sc-if><sc-if value="{{n.i_lb}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="2.2"></circle><path d="M7.7 12h3.3M11 12l7-6M11 12h7M11 12l7 6"></path><circle cx="19.5" cy="6" r="1.3"></circle><circle cx="19.5" cy="12" r="1.3"></circle><circle cx="19.5" cy="18" r="1.3"></circle></svg></sc-if><sc-if value="{{n.i_gateway}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path><path d="M8 12h8M13 9l3 3-3 3"></path></svg></sc-if><sc-if value="{{n.i_db}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"></ellipse><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"></path></svg></sc-if><sc-if value="{{n.i_cache}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"></path></svg></sc-if><sc-if value="{{n.i_queue}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="4" height="10" rx="1"></rect><rect x="10" y="7" width="4" height="10" rx="1"></rect><rect x="17" y="7" width="4" height="10" rx="1"></rect><path d="M3 4h18M3 20h18"></path></svg></sc-if><sc-if value="{{n.i_bucket}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2 14H6z"></path><ellipse cx="12" cy="6" rx="8" ry="2.2"></ellipse></svg></sc-if><sc-if value="{{n.i_lambda}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20l5.5-10.5L9 4H6.5M11.5 9.5L16 20h2.5"></path></svg></sc-if><sc-if value="{{n.i_vault}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"></circle><path d="M12 12h9M18 12v3.5M21 12v2.5"></path></svg></sc-if><sc-if value="{{n.i_mail}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg></sc-if><sc-if value="{{n.i_metrics}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg></sc-if><sc-if value="{{n.i_logs}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 9.5h10M5 14h14M5 18.5h8"></path></svg></sc-if><sc-if value="{{n.i_trace}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M6 10.5h11M9 15h8M12 19.5h9"></path></svg></sc-if><sc-if value="{{n.i_dashboard}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"></rect><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"></rect><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"></rect><path d="M14.5 19l2.2-3 1.8 2 2-3"></path></svg></sc-if><sc-if value="{{n.i_alert}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"></path><path d="M10 21h4"></path></svg></sc-if><sc-if value="{{n.i_job}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg></sc-if><sc-if value="{{n.i_file}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8l4 4V21H6z"></path><path d="M14 2.8v4h4M9 12h6M9 16h6"></path></svg></sc-if><sc-if value="{{n.i_cloud}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6 1.4A3.4 3.4 0 0 0 7 18.5z"></path></svg></sc-if></div>
+<span style="font-size: 13px; line-height: 1.3; color: #E6EDF3; font-weight: 500">{{n.label}}</span>
+<span style="margin-top: -4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.3; color: #9AA7B4">{{n.sub}}</span>
+</div></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid #222C38">
+<span style="font-size: 12px; color: #9AA7B4; font-family: 'JetBrains Mono', monospace">{{t.relations}}</span>
+<sc-for list="{{s.rels}}" as="r" hint-placeholder-count="4"><div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; line-height: 1.5"><span style="font-weight: 500">{{r.path}}</span><span style="color: #9AA7B4">{{r.what}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{s.isCode}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4"><span style="color: #E6EDF3">{{t.tree}} · {{s.id}}/</span><span>{{t.treeHint}}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
+<nav aria-label="{{t.filesLabel}}" style="flex: 1 1 260px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; padding: 10px 6px; border-radius: 10px; background: #070A0E; font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-x: auto">
+<sc-for list="{{s.treeRows}}" as="n" hint-placeholder-count="12">
+<sc-if value="{{n.clickable}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{n.pick}}" aria-current="{{n.current}}" style="display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px 4px {{n.pad}}px; border: 0; border-radius: 6px; background: {{n.bg}}; color: {{n.fg}}; font: inherit; text-align: left; white-space: nowrap"><span aria-hidden="true" style="width: 10px; color: {{n.fg}}">{{n.icon}}</span>{{n.label}}</button></sc-if>
+<sc-if value="{{n.plain}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px 4px {{n.pad}}px; color: {{n.fg}}; white-space: nowrap"><span aria-hidden="true" style="width: 10px">{{n.icon}}</span>{{n.label}}</div></sc-if>
+</sc-for>
+</nav>
+<div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4"><span style="color: #E6EDF3">{{s.currentPath}}</span><span>{{s.currentNote}}</span></div>
+<pre style="flex: 1 1 auto; margin: 0; padding: 20px; border-radius: 10px; background: #070A0E; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #C9D3DD; white-space: pre">{{s.currentContent}}</pre>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{s.isCompose}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4"><span style="color: #E6EDF3">docker-compose.yml</span><span>{{t.infraHint}}</span></div>
+<pre style="margin: 0; padding: 20px; border-radius: 10px; background: #070A0E; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #C9D3DD; white-space: pre">{{s.compose}}</pre>
+</div>
+</sc-if>
+<sc-if value="{{s.isApp}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{s.app_logitrack}}" hint-placeholder-val="{{ false }}"><dc-import name="AppLogiTrack" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{s.app_fingov}}" hint-placeholder-val="{{ false }}"><dc-import name="AppFinGov" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{s.app_investhub}}" hint-placeholder-val="{{ false }}"><dc-import name="AppInvestHub" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{s.app_authguard}}" hint-placeholder-val="{{ false }}"><dc-import name="AppAuthGuard" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{s.app_cardflow}}" hint-placeholder-val="{{ false }}"><dc-import name="AppCardFlow" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{s.app_sentinela}}" hint-placeholder-val="{{ false }}"><dc-import name="AppSentinela" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">{{t.learned}}</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{s.learned}}" as="l" hint-placeholder-count="4"><span style="flex: 1 1 240px; padding: 14px 16px; border-radius: 12px; background: #1A2330; font-size: 14px; line-height: 1.5; color: #C9D3DD">{{l}}</span></sc-for>
+</div>
+</div>
+</article>
+</sc-for>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; border-top: 1px solid #222C38; font-size: 15px">
+<a href="Junior.dc.html" style="padding: 12px 0">{{p.prevLabel}}</a>
+<a href="Senior.dc.html" style="padding: 12px 0; font-weight: 600; color: #A78BFA">{{p.nextLabel}}</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  pageText() {
+    return {
+      phase: { pt: 'FASE 2 · PLENO · 2020 – 2026', en: 'PHASE 2 · MID-LEVEL · 2020 – 2026', es: 'FASE 2 · SEMI-SÉNIOR · 2020 – 2026' },
+      h1: { pt: 'Separando responsabilidades e levando o legado para a nuvem', en: 'Separating concerns and taking legacy systems to the cloud', es: 'Separando responsabilidades y llevando el legado a la nube' },
+      intro: { pt: 'Na Cast Group construí APIs REST para gestão financeira pública e fui promovido de pleno a sênior. Na Ebix, como sênior, modernizei sistemas de seguros em Java, Spring MVC e Struts. No Itaú Unibanco, como analista pleno, ajudei a migrar sistemas de investimentos para a AWS sem parar o negócio. No Bradesco, também como analista pleno, trabalhei com autenticação e segurança digital, migrei sistemas para a Azure e ajudei o time a aplicar práticas de arquitetura.', en: 'At Cast Group I built REST APIs for public financial management and was promoted from mid-level to senior. At Ebix, as a senior, I modernized insurance systems in Java, Spring MVC and Struts. At Itaú Unibanco, as a mid-level analyst, I helped migrate investment systems to AWS without stopping the business. At Bradesco, also as a mid-level analyst, I worked on authentication and digital security, migrated systems to Azure and helped the team apply architecture practices.', es: 'En Cast Group construí APIs REST para la gestión financiera pública y fui promovido de semi-sénior a sénior. En Ebix, como sénior, modernicé sistemas de seguros en Java, Spring MVC y Struts. En Itaú Unibanco, como analista semi-sénior, ayudé a migrar sistemas de inversiones a AWS sin detener el negocio. En Bradesco, también como analista semi-sénior, trabajé con autenticación y seguridad digital, migré sistemas a Azure y ayudé al equipo a aplicar prácticas de arquitectura.' },
+      chips: [
+        { pt: 'Cast Group · pleno → sênior · mai 2020 – abr 2021', en: 'Cast Group · mid-level → senior · May 2020 – Apr 2021', es: 'Cast Group · semi-sénior → sénior · may 2020 – abr 2021' },
+        { pt: 'Ebix Latin America · sênior · abr – jul 2021', en: 'Ebix Latin America · senior · Apr – Jul 2021', es: 'Ebix Latin America · sénior · abr – jul 2021' },
+        { pt: 'Itaú Unibanco · pleno · ago 2021 – ago 2024', en: 'Itaú Unibanco · mid-level · Aug 2021 – Aug 2024', es: 'Itaú Unibanco · semi-sénior · ago 2021 – ago 2024' },
+        { pt: 'Bradesco · pleno · ago 2024 – jun 2026', en: 'Bradesco · mid-level · Aug 2024 – Jun 2026', es: 'Bradesco · semi-sénior · ago 2024 – jun 2026' }
+      ],
+      prevLabel: { pt: '← Fase anterior: Júnior', en: '← Previous phase: Junior', es: '← Fase anterior: Júnior' },
+      nextLabel: { pt: 'Próxima fase: Sênior →', en: 'Next phase: Senior →', es: 'Siguiente fase: Sénior →' }
+    };
+  }
+
+  systemsData() {
+    return [{
+      id: 'fingov',
+      tag: { pt: 'SISTEMA 02 · SETOR PÚBLICO · INSPIRADO NA CAST GROUP', en: 'SYSTEM 02 · PUBLIC SECTOR · INSPIRED BY CAST GROUP', es: 'SISTEMA 02 · SECTOR PÚBLICO · INSPIRADO EN CAST GROUP' },
+      name: 'FinGov',
+      summary: { pt: 'Gestão financeira pública: empenhos, liquidações e pagamentos de órgãos. A interface em Wicket passou a consumir uma API REST — o primeiro passo para separar a tela da regra de negócio.', en: 'Public financial management: commitments, settlements and payments for government agencies. The Wicket interface started consuming a REST API — the first step toward separating the screen from the business rules.', es: 'Gestión financiera pública: compromisos de gasto, liquidaciones y pagos de organismos. La interfaz en Wicket pasó a consumir una API REST — el primer paso para separar la pantalla de la regla de negocio.' },
+      stack: ['Java 8', 'Spring MVC', 'Apache Wicket', 'REST', 'Oracle', 'JUnit', 'MockMvc'],
+      people: [
+        { name: { pt: 'Gestor financeiro', en: 'Financial manager', es: 'Gestor financiero' }, desc: { pt: 'Registra empenhos e aprova pagamentos do órgão.', en: 'Records commitments and approves the agency\'s payments.', es: 'Registra compromisos de gasto y aprueba los pagos del organismo.' } },
+        { name: { pt: 'Auditor', en: 'Auditor', es: 'Auditor' }, desc: { pt: 'Consulta a trilha de auditoria de cada lançamento.', en: 'Reviews the audit trail of each entry.', es: 'Consulta la pista de auditoría de cada asiento.' } }
+      ],
+      containers: [
+        { name: { pt: 'Web app', en: 'Web app', es: 'Web app' }, tech: 'Apache Wicket · Tomcat', desc: { pt: 'Telas de empenho e aprovação, sem regra de negócio.', en: 'Commitment and approval screens, with no business rules.', es: 'Pantallas de compromiso de gasto y aprobación, sin regla de negocio.' } },
+        { name: { pt: 'API financeira', en: 'Financial API', es: 'API financiera' }, tech: 'Spring MVC · REST/JSON', desc: { pt: 'Valida orçamento, calcula saldo e audita cada mudança.', en: 'Validates the budget, calculates the balance and audits every change.', es: 'Valida el presupuesto, calcula el saldo y audita cada cambio.' } },
+        { name: { pt: 'Banco de dados', en: 'Database', es: 'Base de datos' }, tech: 'Oracle', desc: { pt: 'Dotações, empenhos e trilha de auditoria.', en: 'Appropriations, commitments and audit trail.', es: 'Dotaciones, compromisos de gasto y pista de auditoría.' } }
+      ],
+      externals: [
+        { name: { pt: 'Sistema de pagamentos do Tesouro', en: 'Treasury payment system', es: 'Sistema de pagos del Tesoro' }, desc: { pt: 'Recebe as ordens de pagamento.', en: 'Receives the payment orders.', es: 'Recibe las órdenes de pago.' } },
+        { name: { pt: 'Diretório LDAP', en: 'LDAP directory', es: 'Directorio LDAP' }, desc: { pt: 'Autentica os servidores públicos.', en: 'Authenticates the public servants.', es: 'Autentica a los servidores públicos.' } }
+      ],
+      rels: [
+        { path: { pt: 'Gestor → Web app', en: 'Manager → Web app', es: 'Gestor → Web app' }, what: { pt: 'HTTPS', en: 'HTTPS', es: 'HTTPS' } },
+        { path: { pt: 'Web app → API financeira', en: 'Web app → Financial API', es: 'Web app → API financiera' }, what: { pt: 'REST/JSON', en: 'REST/JSON', es: 'REST/JSON' } },
+        { path: { pt: 'API financeira → Oracle', en: 'Financial API → Oracle', es: 'API financiera → Oracle' }, what: { pt: 'JPA · transação por operação', en: 'JPA · one transaction per operation', es: 'JPA · transacción por operación' } },
+        { path: { pt: 'API financeira → Tesouro', en: 'Financial API → Treasury', es: 'API financiera → Tesoro' }, what: { pt: 'Arquivo de remessa de pagamento', en: 'Payment remittance file', es: 'Archivo de remesa de pagos' } },
+        { path: { pt: 'Web app → LDAP', en: 'Web app → LDAP', es: 'Web app → LDAP' }, what: { pt: 'Login do servidor', en: 'Public servant login', es: 'Inicio de sesión del servidor' } }
+      ],
+      diagram: {
+        w: 1000, h: 500,
+        alt: { pt: 'Diagrama de arquitetura do FinGov', en: 'FinGov architecture diagram', es: 'Diagrama de arquitectura de FinGov' },
+        groups: [
+          { kind: 'region', x: 170, y: 20, w: 640, h: 450, labelAt: 'bottom', label: { pt: 'Data center do órgão', en: 'Agency data center', es: 'Centro de datos del organismo' } },
+          { kind: 'tier', x: 196, y: 50, w: 440, h: 190, label: 'Tomcat' }
+        ],
+        nodes: [
+          { id: 'ges', icon: 'user', x: 40, y: 100, label: { pt: 'Gestor financeiro', en: 'Financial manager', es: 'Gestor financiero' } },
+          { id: 'aud', icon: 'user', x: 40, y: 300, label: { pt: 'Auditor', en: 'Auditor', es: 'Auditor' } },
+          { id: 'web', icon: 'web', x: 262, y: 100, label: 'Web app', sub: 'Wicket · Tomcat' },
+          { id: 'api', icon: 'app', x: 462, y: 100, label: { pt: 'API financeira', en: 'Financial API', es: 'API financiera' }, sub: 'Spring MVC · REST' },
+          { id: 'ora', icon: 'db', x: 690, y: 300, label: 'Oracle', sub: { pt: 'empenhos + auditoria', en: 'commitments + audit', es: 'compromisos + auditoría' } },
+          { id: 'tes', icon: 'cloud', x: 880, y: 100, label: { pt: 'Pagamentos do Tesouro', en: 'Treasury payments', es: 'Pagos del Tesoro' }, sub: { pt: 'arquivo de remessa', en: 'remittance file', es: 'archivo de remesa' } },
+          { id: 'ldap', icon: 'vault', x: 880, y: 300, label: { pt: 'Diretório LDAP', en: 'LDAP directory', es: 'Directorio LDAP' } }
+        ],
+        edges: [
+          { from: 'ges', to: 'web', label: 'HTTPS' },
+          { from: 'aud', to: 'web', mid: 140 },
+          { from: 'web', to: 'api', label: 'REST/JSON' },
+          { from: 'api', to: 'ora', fs: 'b', ts: 'l', label: 'JPA' },
+          { from: 'api', to: 'tes', dashed: true, label: { pt: 'remessa de pagamento', en: 'payment remittance', es: 'remesa de pago' } },
+          { from: 'web', to: 'ldap', fs: 'b', ts: 'l', dashed: true, via: [{ x: 290, y: 270 }, { x: 840, y: 270 }, { x: 840, y: 328 }], label: { pt: 'login do servidor', en: 'user login', es: 'inicio de sesión' } }
+        ]
+      },
+      tree: `docker-compose.yml
+api/
+  pom.xml
+  Dockerfile
+  src/
+    main/
+      java/br/fingov/
+        empenho/
+          EmpenhoController.java
+          EmpenhoService.java
+          Dotacao.java
+          NovoEmpenho.java
+        auditoria/
+          AuditoriaService.java
+        erro/
+          ErrosHandler.java
+      resources/
+        application.properties
+    test/
+      java/br/fingov/empenho/
+        EmpenhoControllerTest.java
+web/
+  Dockerfile
+  src/main/java/br/fingov/web/
+    EmpenhoPage.java
+    EmpenhoPage.html
+    EmpenhoApiClient.java
+    FinGovApplication.java`,
+      codeFile: 'api/src/main/java/br/fingov/empenho/EmpenhoController.java',
+      codeNote: { pt: 'controller fino, regra no serviço, teste com MockMvc', en: 'thin controller, rules in the service, tested with MockMvc', es: 'controller delgado, regla en el servicio, prueba con MockMvc' },
+      code: `@RestController
+@RequestMapping("/api/empenhos")
+public class EmpenhoController {
+
+    private final EmpenhoService service;
+
+    public EmpenhoController(EmpenhoService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    public ResponseEntity<EmpenhoDto> criar(@Valid @RequestBody NovoEmpenho req) {
+        EmpenhoDto criado = service.empenhar(req);
+        return ResponseEntity.created(URI.create("/api/empenhos/" + criado.getId())).body(criado);
+    }
+}`,
+      extra: {
+        'api/src/main/java/br/fingov/empenho/EmpenhoService.java': `@Service
+public class EmpenhoService {
+
+    @Transactional
+    public EmpenhoDto empenhar(NovoEmpenho req) {
+        Dotacao dotacao = dotacoes.findById(req.getDotacaoId())
+            .orElseThrow(() -> new NaoEncontradoException("Dotação inexistente"));
+
+        if (dotacao.getSaldo().compareTo(req.getValor()) < 0) {
+            throw new SaldoInsuficienteException(dotacao.getCodigo());
+        }
+
+        dotacao.debitar(req.getValor());
+        Empenho empenho = empenhos.save(Empenho.de(dotacao, req));
+        auditoria.registrar("EMPENHO_CRIADO", empenho.getId());
+        return EmpenhoDto.de(empenho);
+    }
+}`,
+        'api/src/test/java/br/fingov/empenho/EmpenhoControllerTest.java': `@WebMvcTest(EmpenhoController.class)
+class EmpenhoControllerTest {
+
+    @Autowired MockMvc mvc;
+    @MockBean EmpenhoService service;
+
+    @Test
+    void recusaEmpenhoSemSaldo() throws Exception {
+        when(service.empenhar(any())).thenThrow(new SaldoInsuficienteException("3390.30"));
+
+        mvc.perform(post("/api/empenhos")
+                .contentType(APPLICATION_JSON)
+                .content("{\\"dotacaoId\\": 1, \\"valor\\": 5000.00}"))
+           .andExpect(status().isUnprocessableEntity());
+    }
+}`,
+        'api/src/main/java/br/fingov/erro/ErrosHandler.java': `@RestControllerAdvice
+public class ErrosHandler {
+
+    @ExceptionHandler(SaldoInsuficienteException.class)
+    public ResponseEntity<Erro> semSaldo(SaldoInsuficienteException e) {
+        return ResponseEntity.unprocessableEntity()
+            .body(new Erro("SALDO_INSUFICIENTE", "Dotação " + e.getDotacao() + " sem saldo"));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Erro> invalido(MethodArgumentNotValidException e) {
+        String campos = e.getBindingResult().getFieldErrors().stream()
+            .map(f -> f.getField() + ": " + f.getDefaultMessage())
+            .collect(Collectors.joining("; "));
+        return ResponseEntity.badRequest().body(new Erro("REQUISICAO_INVALIDA", campos));
+    }
+}`,
+        'api/src/main/resources/application.properties': `server.port=8080
+spring.datasource.url=\${DB_URL}
+spring.datasource.username=\${DB_USER}
+spring.datasource.password=\${DB_PASSWORD}
+
+# o schema é versionado em scripts; o Hibernate só valida
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false`,
+        'api/Dockerfile': `FROM maven:3.8-jdk-8 AS build
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -q dependency:go-offline
+COPY src ./src
+RUN mvn -q package
+
+FROM tomcat:9-jdk8
+COPY --from=build /app/target/fingov-api.war /usr/local/tomcat/webapps/ROOT.war`,
+        'web/src/main/java/br/fingov/web/EmpenhoPage.java': `public class EmpenhoPage extends BasePage {
+
+    @SpringBean private EmpenhoApiClient api;   // a tela só fala com a API
+
+    public EmpenhoPage() {
+        NovoEmpenho modelo = new NovoEmpenho();
+        Form<NovoEmpenho> form = new Form<>("form", new CompoundPropertyModel<>(modelo)) {
+            @Override
+            protected void onSubmit() {
+                try {
+                    api.criar(getModelObject());
+                    success("Empenho registrado");
+                } catch (ApiException e) {
+                    error(e.getMensagem());      // mensagem vem da API, não da tela
+                }
+            }
+        };
+        form.add(new DropDownChoice<>("dotacaoId", api.dotacoesAtivas()).setRequired(true));
+        form.add(new TextField<BigDecimal>("valor").setRequired(true));
+        add(new FeedbackPanel("feedback"), form);
+    }
+}`,
+        'web/src/main/java/br/fingov/web/EmpenhoPage.html': `<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<head><meta charset="utf-8"><title>FinGov · Novo empenho</title></head>
+<body>
+  <!-- marcação Wicket: o wicket:id liga cada elemento ao componente Java -->
+  <h1>Registrar empenho</h1>
+  <span wicket:id="feedback"></span>
+
+  <form wicket:id="form">
+    <label for="dotacaoId">Dotação orçamentária</label>
+    <select wicket:id="dotacaoId" id="dotacaoId"></select>
+
+    <label for="valor">Valor (R$)</label>
+    <input type="text" wicket:id="valor" id="valor"/>
+
+    <button type="submit">Empenhar</button>
+  </form>
+</body>
+</html>`,
+        'web/src/main/java/br/fingov/web/EmpenhoApiClient.java': `@Component
+public class EmpenhoApiClient {
+
+    private final RestTemplate rest;
+    private final String baseUrl;
+
+    public EmpenhoApiClient(RestTemplateBuilder builder,
+                            @Value("\${API_BASE_URL}") String baseUrl) {
+        this.rest = builder.setConnectTimeout(Duration.ofSeconds(3)).build();
+        this.baseUrl = baseUrl;
+    }
+
+    public EmpenhoDto criar(NovoEmpenho req) {
+        try {
+            return rest.postForObject(baseUrl + "/empenhos", req, EmpenhoDto.class);
+        } catch (HttpClientErrorException.UnprocessableEntity e) {
+            // 422 = regra de negócio violada (ex.: saldo insuficiente)
+            throw new ApiException(e.getResponseBodyAsString());
+        }
+    }
+
+    public List<Dotacao> dotacoesAtivas() {
+        Dotacao[] lista = rest.getForObject(baseUrl + "/dotacoes?ativas=true", Dotacao[].class);
+        return Arrays.asList(lista);
+    }
+}`
+      },
+      compose: `services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    environment:
+      ORACLE_PASSWORD: fingov
+      APP_USER: fingov
+      APP_USER_PASSWORD: fingov
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DB_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      DB_USER: fingov
+      DB_PASSWORD: fingov
+    ports:
+      - "8081:8080"
+    depends_on:
+      oracle:
+        condition: service_healthy
+
+  web:
+    build: ./web              # WAR Wicket no Tomcat
+    environment:
+      API_BASE_URL: http://api:8080/api
+      LDAP_URL: ldap://ldap:389
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+      - ldap
+
+  ldap:
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_DOMAIN: fingov.local`,
+      learned: [
+        { pt: 'Separar apresentação de regra de negócio com uma API.', en: 'Separating presentation from business rules with an API.', es: 'Separar la presentación de la regla de negocio con una API.' },
+        { pt: 'Testes como rede de segurança: JUnit, Mockito e MockMvc.', en: 'Tests as a safety net: JUnit, Mockito and MockMvc.', es: 'Pruebas como red de seguridad: JUnit, Mockito y MockMvc.' },
+        { pt: 'Transações e auditoria quando o dinheiro é público.', en: 'Transactions and auditing when the money is public.', es: 'Transacciones y auditoría cuando el dinero es público.' },
+        { pt: 'Promovido de pleno a sênior pela qualidade das entregas.', en: 'Promoted from mid-level to senior for the quality of my deliveries.', es: 'Promovido de semi-sénior a sénior por la calidad de las entregas.' }
+      ]
+    }, {
+      id: 'investhub',
+      tag: { pt: 'SISTEMA 03 · INVESTIMENTOS · INSPIRADO NO ITAÚ UNIBANCO', en: 'SYSTEM 03 · INVESTMENTS · INSPIRED BY ITAÚ UNIBANCO', es: 'SISTEMA 03 · INVERSIONES · INSPIRADO EN ITAÚ UNIBANCO' },
+      name: 'InvestHub',
+      summary: { pt: 'Modernização de uma plataforma de investimentos: novas APIs em Spring Boot na AWS foram estrangulando o monólito rota por rota — como o cadastro de cotista com assinatura digital, que caiu de até 7 dias para horas. Os relatórios pesados saíram do servidor para funções Lambda gravando no S3, o investidor baixa o PDF direto do bucket por URL pré-assinada, e o deploy trocou o Jenkins legado por GitHub + Terraform.', en: 'Modernization of an investment platform: new Spring Boot APIs on AWS gradually strangled the monolith route by route — such as unitholder registration with digital signature, which dropped from up to 7 days to hours. Heavy reports moved off the server into Lambda functions writing to S3, the investor downloads the PDF straight from the bucket through a presigned URL, and deployment replaced the legacy Jenkins with GitHub + Terraform.', es: 'Modernización de una plataforma de inversiones: nuevas APIs en Spring Boot en AWS fueron estrangulando el monolito ruta por ruta — como el registro de cuotista con firma digital, que bajó de hasta 7 días a horas. Los informes pesados salieron del servidor hacia funciones Lambda que escriben en S3, el inversionista descarga el PDF directo del bucket con una URL prefirmada, y el despliegue cambió el Jenkins legado por GitHub + Terraform.' },
+      stack: ['Java 11', 'Spring Boot', 'API Gateway', 'AWS EC2', 'Lambda', 'S3', 'DB2', 'GitHub Actions', 'Terraform'],
+      people: [
+        { name: { pt: 'Investidor', en: 'Investor', es: 'Inversionista' }, desc: { pt: 'Consulta posição e aplica pelos canais digitais.', en: 'Checks positions and invests through the digital channels.', es: 'Consulta su posición e invierte por los canales digitales.' } },
+        { name: { pt: 'Back-office', en: 'Back-office', es: 'Back-office' }, desc: { pt: 'Concilia movimentações e gera informes.', en: 'Reconciles transactions and generates statements.', es: 'Concilia movimientos y genera informes.' } }
+      ],
+      containers: [
+        { name: { pt: 'API Gateway', en: 'API Gateway', es: 'API Gateway' }, tech: 'Amazon API Gateway · REST', desc: { pt: 'Porta de entrada da migração: rotas /v2 vão ao serviço novo via VPC Link; o resto, ao legado. Também cuida de throttling, autorização e stages.', en: 'Front door of the migration: /v2 routes go to the new service through a VPC Link; the rest goes to the legacy system. Also handles throttling, authorization and stages.', es: 'Puerta de entrada de la migración: las rutas /v2 van al servicio nuevo por VPC Link; el resto, al legado. También gestiona throttling, autorización y stages.' } },
+        { name: { pt: 'Serviço de posições', en: 'Positions service', es: 'Servicio de posiciones' }, tech: 'Spring Boot · EC2', desc: { pt: 'Calcula a posição consolidada do cliente.', en: 'Calculates the client\'s consolidated position.', es: 'Calcula la posición consolidada del cliente.' } },
+        { name: { pt: 'Monólito legado', en: 'Legacy monolith', es: 'Monolito legado' }, tech: 'Java EE', desc: { pt: 'Ordens e cadastros ainda não migrados.', en: 'Orders and registrations not yet migrated.', es: 'Órdenes y registros aún no migrados.' } },
+        { name: { pt: 'Gerador de informes', en: 'Statement generator', es: 'Generador de informes' }, tech: 'AWS Lambda · Java', desc: { pt: 'Monta o informe de rendimentos em PDF.', en: 'Builds the income statement as a PDF.', es: 'Arma el informe de rendimientos en PDF.' } },
+        { name: { pt: 'Armazenamento', en: 'Storage', es: 'Almacenamiento' }, tech: 'Amazon S3', desc: { pt: 'Informes e extratos criptografados.', en: 'Encrypted statements and extracts.', es: 'Informes y extractos cifrados.' } }
+      ],
+      externals: [
+        { name: { pt: 'DB2 corporativo', en: 'Corporate DB2', es: 'DB2 corporativo' }, desc: { pt: 'Fonte de verdade das posições.', en: 'Source of truth for positions.', es: 'Fuente de verdad de las posiciones.' } },
+        { name: { pt: 'Custodiante', en: 'Custodian', es: 'Custodio' }, desc: { pt: 'Envia arquivos de movimentação diários.', en: 'Sends daily transaction files.', es: 'Envía archivos de movimientos diarios.' } }
+      ],
+      rels: [
+        { path: { pt: 'Investidor → API Gateway', en: 'Investor → API Gateway', es: 'Inversionista → API Gateway' }, what: { pt: 'HTTPS', en: 'HTTPS', es: 'HTTPS' } },
+        { path: { pt: 'API Gateway → Serviço de posições', en: 'API Gateway → Positions service', es: 'API Gateway → Servicio de posiciones' }, what: { pt: '/v2/posicoes · VPC Link', en: '/v2/posicoes · VPC Link', es: '/v2/posicoes · VPC Link' } },
+        { path: { pt: 'API Gateway → Monólito legado', en: 'API Gateway → Legacy monolith', es: 'API Gateway → Monolito legado' }, what: { pt: 'Rotas ainda não migradas', en: 'Routes not yet migrated', es: 'Rutas aún no migradas' } },
+        { path: { pt: 'Serviço de posições → DB2', en: 'Positions service → DB2', es: 'Servicio de posiciones → DB2' }, what: { pt: 'JDBC · somente leitura', en: 'JDBC · read-only', es: 'JDBC · solo lectura' } },
+        { path: { pt: 'Agendador → Gerador de informes', en: 'Scheduler → Statement generator', es: 'Programador → Generador de informes' }, what: { pt: 'Evento anual por cliente', en: 'Annual event per client', es: 'Evento anual por cliente' } },
+        { path: { pt: 'Gerador de informes → S3', en: 'Statement generator → S3', es: 'Generador de informes → S3' }, what: { pt: 'PutObject com criptografia', en: 'PutObject with encryption', es: 'PutObject con cifrado' } },
+        { path: { pt: 'Navegador do investidor → S3', en: 'Investor browser → S3', es: 'Navegador del inversionista → S3' }, what: { pt: 'GET via URL pré-assinada · expira em 5 min', en: 'GET via presigned URL · expires in 5 min', es: 'GET con URL prefirmada · expira en 5 min' } }
+      ],
+      diagram: {
+        w: 1000, h: 640,
+        alt: { pt: 'Diagrama de arquitetura do InvestHub', en: 'InvestHub architecture diagram', es: 'Diagrama de arquitectura de InvestHub' },
+        groups: [
+          { kind: 'region', x: 290, y: 20, w: 450, h: 590, labelAt: 'bottom', label: 'AWS · sa-east-1' },
+          { kind: 'zone', x: 430, y: 44, w: 260, h: 290, label: 'VPC' },
+          { kind: 'tier', x: 480, y: 68, w: 150, h: 156, label: 'Auto Scaling Group' },
+          { kind: 'tier', x: 770, y: 190, w: 210, h: 300, label: { pt: 'On-premises / legado', en: 'On-premises / legacy', es: 'On-premises / legado' } }
+        ],
+        nodes: [
+          { id: 'inv', icon: 'user', x: 10, y: 220, label: { pt: 'Investidor', en: 'Investor', es: 'Inversionista' } },
+          { id: 'web', icon: 'browser', x: 170, y: 220, label: { pt: 'Front-end web', en: 'Web front-end', es: 'Front-end web' }, sub: 'Angular' },
+          { id: 'gw', icon: 'gateway', x: 330, y: 220, label: 'API Gateway', sub: 'Amazon · REST' },
+          { id: 'pos', icon: 'app', x: 510, y: 100, label: { pt: 'Serviço de posições', en: 'Positions service', es: 'Servicio de posiciones' }, sub: 'Spring Boot · EC2' },
+          { id: 'lam', icon: 'lambda', x: 330, y: 380, label: { pt: 'Gerador de informes', en: 'Statement generator', es: 'Generador de informes' }, sub: 'Lambda · Java' },
+          { id: 's3', icon: 'bucket', x: 560, y: 380, label: { pt: 'Informes', en: 'Statements', es: 'Informes' }, sub: { pt: 'S3 · bucket privado', en: 'S3 · private bucket', es: 'S3 · bucket privado' } },
+          { id: 'cus', icon: 'cloud', x: 842, y: 60, label: { pt: 'Custodiante', en: 'Custodian', es: 'Custodio' }, sub: { pt: 'arquivos diários', en: 'daily files', es: 'archivos diarios' } },
+          { id: 'db2', icon: 'db', x: 842, y: 230, label: { pt: 'DB2 corporativo', en: 'Corporate DB2', es: 'DB2 corporativo' } },
+          { id: 'leg', icon: 'app', x: 842, y: 360, label: { pt: 'Monólito legado', en: 'Legacy monolith', es: 'Monolito legado' }, sub: 'Java EE' }
+        ],
+        edges: [
+          { from: 'inv', to: 'web' },
+          { from: 'web', to: 'gw', label: 'HTTPS' },
+          { from: 'gw', to: 'pos', mid: 450, label: '/v2/* · VPC Link' },
+          { from: 'gw', to: 'leg', mid: 755, label: { pt: 'rotas legadas', en: 'legacy routes', es: 'rutas legadas' } },
+          { from: 'pos', to: 'db2', mid: 715, label: { pt: 'JDBC · leitura', en: 'JDBC · read-only', es: 'JDBC · lectura' } },
+          { from: 'pos', to: 'cus', mid: 715 },
+          { from: 'lam', to: 's3', label: 'PutObject' },
+          { from: 'pos', to: 's3', fs: 'b', ts: 't', mid: 300, dashed: true, label: { pt: 'assina a URL', en: 'signs the URL', es: 'firma la URL' } },
+          { from: 'web', to: 's3', fs: 'b', ts: 'b', via: [{ x: 198, y: 540 }, { x: 588, y: 540 }], label: { pt: 'URL pré-assinada (5 min)', en: 'Presigned URL (5 min)', es: 'URL prefirmada (5 min)' } }
+        ]
+      },
+      tree: `docker-compose.yml
+api-gateway/
+  investhub-api.openapi.yaml
+posicoes-service/
+  pom.xml
+  Dockerfile
+  src/main/java/br/investhub/posicoes/
+    PosicaoController.java
+    PosicaoService.java
+    PosicaoRepository.java
+  src/main/java/br/investhub/informes/
+    InformeController.java
+    InformeUrlService.java
+informes-lambda/
+  pom.xml
+  src/main/java/br/investhub/
+    InformeHandler.java
+    InformePdf.java
+    PosicaoClient.java
+infra/
+  init-aws.sh
+  terraform/
+    main.tf
+web/
+  package.json
+  angular.json
+  nginx.conf
+  src/app/
+    app.routes.ts
+    posicoes/
+      posicao.component.ts
+      posicao.component.html
+      posicao.service.ts
+legado/
+  README.md
+.github/
+  workflows/
+    deploy.yml`,
+      extra: {
+        'api-gateway/investhub-api.openapi.yaml': `# Amazon API Gateway (REST) importado deste OpenAPI.
+# Strangler fig: o que já migrou vai para o serviço novo (VPC Link -> NLB -> EC2),
+# o resto continua no monólito. Virar uma rota = mudar uma integração e fazer deploy do stage.
+openapi: 3.0.1
+info:
+  title: investhub-api
+  version: "2.0"
+x-amazon-apigateway-api-key-source: HEADER
+paths:
+  /v2/posicoes/{clienteId}:
+    get:
+      parameters:
+        - { name: clienteId, in: path, required: true, schema: { type: string } }
+      security: [{ cognito: [] }]
+      x-amazon-apigateway-integration:
+        type: http_proxy
+        httpMethod: GET
+        connectionType: VPC_LINK
+        connectionId: \${stageVariables.vpcLinkId}
+        uri: http://posicoes.internal.investhub:8080/v2/posicoes/{clienteId}
+        requestParameters:
+          integration.request.path.clienteId: method.request.path.clienteId
+          integration.request.header.X-Request-Id: context.requestId
+  /v2/informes/{ano}/url:
+    post:
+      security: [{ cognito: [] }]
+      x-amazon-apigateway-integration:
+        type: http_proxy
+        httpMethod: POST
+        connectionType: VPC_LINK
+        connectionId: \${stageVariables.vpcLinkId}
+        uri: http://posicoes.internal.investhub:8080/v2/informes/{ano}/url
+  /{proxy+}:
+    x-amazon-apigateway-any-method:
+      # tudo que ainda não migrou cai no monólito legado
+      x-amazon-apigateway-integration:
+        type: http_proxy
+        httpMethod: ANY
+        uri: https://legado.investhub.internal/{proxy}
+        requestParameters:
+          integration.request.path.proxy: method.request.path.proxy
+components:
+  securitySchemes:
+    cognito:
+      type: apiKey
+      name: Authorization
+      in: header
+      x-amazon-apigateway-authtype: cognito_user_pools
+# throttling por stage (prod): 500 req/s, burst 1000 — configurado no deploy`,
+        'posicoes-service/src/main/java/br/investhub/posicoes/PosicaoController.java': `@RestController
+@RequestMapping("/v2/posicoes")
+@RequiredArgsConstructor
+public class PosicaoController {
+
+    private final PosicaoService service;
+
+    @GetMapping("/{clienteId}")
+    public PosicaoConsolidada consultar(@PathVariable String clienteId,
+                                        @RequestParam(required = false) LocalDate data) {
+        return service.consolidar(clienteId, data != null ? data : LocalDate.now());
+    }
+}`,
+        'posicoes-service/src/main/java/br/investhub/informes/InformeUrlService.java': `@Service
+public class InformeUrlService {
+
+    // validade curta: a URL só serve para o download que o usuário acabou de pedir
+    private static final Duration VALIDADE = Duration.ofMinutes(5);
+
+    private final S3Presigner presigner;
+    private final S3Client s3;
+    private final String bucket;
+
+    public InformeUrlService(S3Presigner presigner, S3Client s3,
+                             @Value("\${informes.bucket}") String bucket) {
+        this.presigner = presigner;
+        this.s3 = s3;
+        this.bucket = bucket;
+    }
+
+    public Map<String, Object> gerar(long clienteId, int ano) {
+        // a chave nasce do cliente autenticado, nunca de um parâmetro da requisição:
+        // ninguém consegue assinar o informe de outro cliente
+        String chave = String.format("informes/%d/%s.pdf", ano, clienteId);
+
+        try {
+            s3.headObject(HeadObjectRequest.builder().bucket(bucket).key(chave).build());
+        } catch (NoSuchKeyException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Informe ainda não gerado");
+        }
+
+        GetObjectPresignRequest pedido = GetObjectPresignRequest.builder()
+                .signatureDuration(VALIDADE)
+                .getObjectRequest(GetObjectRequest.builder()
+                        .bucket(bucket)
+                        .key(chave)
+                        .responseContentDisposition("attachment; filename=\"informe-" + ano + ".pdf\"")
+                        .responseContentType("application/pdf")
+                        .build())
+                .build();
+
+        PresignedGetObjectRequest assinada = presigner.presignGetObject(pedido);
+
+        // o PDF não passa pela API: o navegador baixa direto do S3 com esta URL
+        return Map.of("url", assinada.url().toString(),
+                      "expiraEm", assinada.expiration().toString());
+    }
+}`,
+        'posicoes-service/src/main/java/br/investhub/informes/InformeController.java': `@RestController
+@RequestMapping("/v2/informes")
+public class InformeController {
+
+    private final InformeUrlService service;
+
+    public InformeController(InformeUrlService service) {
+        this.service = service;
+    }
+
+    // GET /v2/informes/2023/url  ->  { "url": "https://...", "expiraEm": "2023-12-15T14:35:00Z" }
+    @GetMapping("/{ano}/url")
+    public Map<String, Object> url(@PathVariable int ano, @AuthenticationPrincipal Jwt jwt) {
+        long clienteId = Long.parseLong(jwt.getSubject());
+        return service.gerar(clienteId, ano);
+    }
+}`,
+        'posicoes-service/Dockerfile': `FROM eclipse-temurin:11-jre-alpine
+RUN addgroup -S app && adduser -S app -G app
+USER app
+COPY target/posicoes-service.jar /app/app.jar
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]`,
+        'infra/init-aws.sh': `#!/bin/sh
+# roda dentro do LocalStack quando ele fica pronto
+awslocal s3 mb s3://investhub-informes
+
+awslocal lambda create-function \\
+  --function-name gerar-informe \\
+  --runtime java11 \\
+  --handler br.investhub.InformeHandler::handleRequest \\
+  --zip-file fileb:///opt/code/informes-lambda.jar \\
+  --environment "Variables={BUCKET_INFORMES=investhub-informes,POSICOES_URL=http://posicoes:8080}" \\
+  --role arn:aws:iam::000000000000:role/lambda-role
+
+# API Gateway a partir do mesmo OpenAPI usado em produção
+API_ID=$(awslocal apigateway import-rest-api \\
+  --body fileb:///opt/api-gateway/investhub-api.openapi.yaml \\
+  --query id --output text)
+awslocal apigateway create-deployment --rest-api-id "$API_ID" --stage-name prod`,
+        '.github/workflows/deploy.yml': `# Antes: Jenkins da plataforma legada. Agora: GitHub Actions + Terraform na AWS.
+name: deploy
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write      # OIDC: sem chave da AWS guardada no repositório
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '11', cache: maven }
+      - run: mvn -B verify
+
+  deploy-hml:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: hml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: \${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: sa-east-1
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/terraform init
+      - run: terraform -chdir=infra/terraform apply -auto-approve -var="versao=\${{ github.sha }}"
+
+  deploy-prd:
+    needs: deploy-hml
+    runs-on: ubuntu-latest
+    environment: prd     # aprovação manual no GitHub antes de produção
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: \${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: sa-east-1
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/terraform init
+      - run: terraform -chdir=infra/terraform apply -auto-approve -var="versao=\${{ github.sha }}"`,
+        'infra/terraform/main.tf': `# Infra do InvestHub como código: o mesmo plano em hml e prd.
+terraform {
+  backend "s3" {
+    bucket = "investhub-tfstate"
+    key    = "investhub/terraform.tfstate"
+    region = "sa-east-1"
+  }
+}
+
+variable "versao" { type = string }
+
+resource "aws_api_gateway_rest_api" "investhub" {
+  name = "investhub-api"
+  body = file("\${path.module}/../../api-gateway/investhub-api.openapi.yaml")
+}
+
+resource "aws_api_gateway_deployment" "investhub" {
+  rest_api_id = aws_api_gateway_rest_api.investhub.id
+  triggers    = { versao = var.versao }
+  lifecycle { create_before_destroy = true }
+}
+
+resource "aws_lambda_function" "gerar_informe" {
+  function_name = "gerar-informe"
+  runtime       = "java11"
+  handler       = "br.investhub.InformeHandler::handleRequest"
+  s3_bucket     = "investhub-artefatos"
+  s3_key        = "informes-lambda/\${var.versao}.jar"
+  role          = aws_iam_role.lambda.arn
+  memory_size   = 1024
+  timeout       = 60
+}
+
+resource "aws_s3_bucket" "informes" {
+  bucket = "investhub-informes"
+}
+
+resource "aws_s3_bucket_public_access_block" "informes" {
+  bucket                  = aws_s3_bucket.informes.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true   # só URL pré-assinada
+}`,
+        'web/package.json': `{
+  "name": "investhub-web",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build --configuration production",
+    "test": "ng test --watch=false"
+  },
+  "dependencies": {
+    "@angular/core": "^18.2.0",
+    "@angular/common": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "rxjs": "~7.8.0"
+  },
+  "devDependencies": {
+    "@angular/cli": "^18.2.0",
+    "typescript": "~5.5.0"
+  }
+}`,
+        'web/src/app/app.routes.ts': `import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'posicoes/1' },
+  {
+    path: 'posicoes/:clienteId',
+    // carregamento sob demanda: só baixa o componente quando a rota é aberta
+    loadComponent: () =>
+      import('./posicoes/posicao.component').then(m => m.PosicaoComponent)
+  }
+];`,
+        'web/src/app/posicoes/posicao.service.ts': `import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Posicao {
+  ativo: string;
+  quantidade: number;
+  precoMedio: number;
+  valorAtual: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class PosicaoService {
+  private http = inject(HttpClient);
+
+  // sempre pelo API Gateway: o front não sabe se a rota já migrou ou ainda é legado
+  listar(clienteId: number): Observable<Posicao[]> {
+    return this.http.get<Posicao[]>(\`/v2/posicoes/\${clienteId}\`);
+  }
+
+  // a API só assina a URL (5 min); o PDF vem direto do S3, sem passar por ela
+  baixarInforme(ano: number): void {
+    this.http
+      .get<{ url: string; expiraEm: string }>(\`/v2/informes/\${ano}/url\`)
+      .subscribe(r => window.open(r.url, '_blank'));
+  }
+}`,
+        'web/src/app/posicoes/posicao.component.ts': `import { Component, inject } from '@angular/core';
+import { AsyncPipe, CurrencyPipe } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { map, switchMap } from 'rxjs';
+import { PosicaoService } from './posicao.service';
+
+@Component({
+  selector: 'app-posicao',
+  standalone: true,
+  imports: [AsyncPipe, CurrencyPipe],
+  templateUrl: './posicao.component.html'
+})
+export class PosicaoComponent {
+  private route = inject(ActivatedRoute);
+  private service = inject(PosicaoService);
+
+  // recarrega sozinho quando o clienteId da rota muda
+  posicoes$ = this.route.paramMap.pipe(
+    map(p => Number(p.get('clienteId'))),
+    switchMap(id => this.service.listar(id))
+  );
+
+  baixarInforme() {
+    this.service.baixarInforme(2023);
+  }
+}`,
+        'web/src/app/posicoes/posicao.component.html': `<h2>Posições do cliente</h2>
+<button (click)="baixarInforme()">Baixar informe 2023</button>
+
+@if (posicoes$ | async; as posicoes) {
+  <table>
+    <thead>
+      <tr><th>Ativo</th><th>Qtd.</th><th>Preço médio</th><th>Valor atual</th></tr>
+    </thead>
+    <tbody>
+      @for (p of posicoes; track p.ativo) {
+        <tr>
+          <td>{{ p.ativo }}</td>
+          <td>{{ p.quantidade }}</td>
+          <td>{{ p.precoMedio | currency:'BRL' }}</td>
+          <td>{{ p.valorAtual | currency:'BRL' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Carregando posições...</p>
+}`
+      },
+      codeFile: 'informes-lambda/src/main/java/br/investhub/InformeHandler.java',
+      codeNote: { pt: 'Lambda em Java + AWS SDK v2', en: 'Lambda in Java + AWS SDK v2', es: 'Lambda en Java + AWS SDK v2' },
+      code: `public class InformeHandler implements RequestHandler<InformeRequest, InformeResponse> {
+
+    // clientes criados fora do handler são reaproveitados entre invocações
+    private static final S3Client S3 = S3Client.create();
+    private static final String BUCKET = System.getenv("BUCKET_INFORMES");
+    private static final PosicaoClient POSICOES = new PosicaoClient(System.getenv("POSICOES_URL"));
+
+    @Override
+    public InformeResponse handleRequest(InformeRequest req, Context ctx) {
+        ctx.getLogger().log("Informe " + req.getAno() + " do cliente " + req.getClienteId());
+
+        List<Posicao> anuais = POSICOES.buscarAnual(req.getClienteId(), req.getAno());
+        byte[] pdf = InformePdf.gerar(req.getClienteId(), req.getAno(), anuais);
+
+        String chave = String.format("informes/%d/%s.pdf", req.getAno(), req.getClienteId());
+
+        S3.putObject(PutObjectRequest.builder()
+                .bucket(BUCKET)
+                .key(chave)
+                .contentType("application/pdf")
+                .serverSideEncryption(ServerSideEncryption.AES256)
+                .build(),
+            RequestBody.fromBytes(pdf));
+
+        return new InformeResponse(chave);
+    }
+}`,
+      compose: `services:
+  localstack:                 # API Gateway, S3, Lambda e EventBridge locais
+    image: localstack/localstack:3
+    environment:
+      SERVICES: apigateway,s3,lambda,events
+    ports:
+      - "4566:4566"
+    volumes:
+      - ./infra/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh
+      - ./api-gateway:/opt/api-gateway:ro
+
+  db2:
+    image: icr.io/db2_community/db2
+    privileged: true
+    environment:
+      LICENSE: accept
+      DB2INSTANCE: db2inst1
+      DB2INST1_PASSWORD: investhub
+      DBNAME: INVEST
+    ports:
+      - "50000:50000"
+
+  posicoes:
+    build: ./posicoes-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:db2://db2:50000/INVEST
+      AWS_ENDPOINT_URL: http://localstack:4566
+    depends_on:
+      - db2
+      - localstack
+
+  legado:
+    build: ./legado           # monólito ainda não migrado
+
+  web:
+    build: ./web              # Angular servido pelo nginx
+    ports:
+      - "4200:80"
+    environment:              # o front chama o API Gateway (emulado pelo LocalStack)
+      API_URL: http://localhost:4566/restapis/investhub/prod/_user_request_
+    depends_on:
+      - localstack
+      - posicoes
+      - legado`,
+      learned: [
+        { pt: 'Strangler fig com Amazon API Gateway: migrar sem big bang, rota por rota, trocando a integração de cada recurso.', en: 'Strangler fig with Amazon API Gateway: migrating without a big bang, route by route, by switching each resource\'s integration.', es: 'Strangler fig con Amazon API Gateway: migrar sin big bang, ruta por ruta, cambiando la integración de cada recurso.' },
+        { pt: 'Serverless onde faz sentido: Lambda para carga pesada e esporádica.', en: 'Serverless where it makes sense: Lambda for heavy, sporadic workloads.', es: 'Serverless donde tiene sentido: Lambda para cargas pesadas y esporádicas.' },
+        { pt: 'Custo, segurança e criptografia entram no desenho desde o início.', en: 'Cost, security and encryption go into the design from the start.', es: 'Costo, seguridad y cifrado entran en el diseño desde el inicio.' },
+        { pt: 'URLs pré-assinadas do S3: bucket privado, sem trafegar PDF grande pela API, validade curta (5 min) e menor privilégio.', en: 'S3 presigned URLs: private bucket, no large PDFs proxied through the API, short expiry (5 min) and least privilege.', es: 'URLs prefirmadas de S3: bucket privado, sin pasar PDFs grandes por la API, vigencia corta (5 min) y mínimo privilegio.' },
+        { pt: 'Do Jenkins legado para GitHub Actions + Terraform: infra como código e deploy frequente e sem medo.', en: 'From legacy Jenkins to GitHub Actions + Terraform: infrastructure as code and frequent, fearless deployments.', es: 'Del Jenkins legado a GitHub Actions + Terraform: infraestructura como código y despliegues frecuentes y sin miedo.' }
+      ]
+    }, {
+      id: 'authguard',
+      tag: { pt: 'SISTEMA 04 · IDENTIDADE E SEGURANÇA · INSPIRADO NO BRADESCO', en: 'SYSTEM 04 · IDENTITY AND SECURITY · INSPIRED BY BRADESCO', es: 'SISTEMA 04 · IDENTIDAD Y SEGURIDAD · INSPIRADO EN BRADESCO' },
+      name: 'AuthGuard',
+      summary: { pt: 'Plataforma de autenticação para canais digitais: login com OAuth2/OIDC, segundo fator e análise de risco, migrada para a Azure. Cada serviço valida o token sozinho — nenhum confia na rede.', en: 'Authentication platform for digital channels: login with OAuth2/OIDC, a second factor and risk analysis, migrated to Azure. Each service validates the token on its own — none trusts the network.', es: 'Plataforma de autenticación para canales digitales: login con OAuth2/OIDC, segundo factor y análisis de riesgo, migrada a Azure. Cada servicio valida el token por sí mismo — ninguno confía en la red.' },
+      stack: ['Java 17', 'Spring Boot 3', 'Spring Security', 'OAuth2 / OIDC', 'Redis', 'Azure', 'Docker'],
+      people: [
+        { name: { pt: 'Cliente', en: 'Customer', es: 'Cliente' }, desc: { pt: 'Entra pelo app ou internet banking.', en: 'Signs in through the app or internet banking.', es: 'Ingresa por la app o el banco en línea.' } },
+        { name: { pt: 'Time de segurança', en: 'Security team', es: 'Equipo de seguridad' }, desc: { pt: 'Define políticas e investiga eventos suspeitos.', en: 'Sets policies and investigates suspicious events.', es: 'Define políticas e investiga eventos sospechosos.' } }
+      ],
+      containers: [
+        { name: { pt: 'Servidor de autorização', en: 'Authorization server', es: 'Servidor de autorización' }, tech: 'Spring Authorization Server', desc: { pt: 'Emite tokens JWT e controla sessões.', en: 'Issues JWT tokens and manages sessions.', es: 'Emite tokens JWT y controla las sesiones.' } },
+        { name: { pt: 'Serviço de MFA', en: 'MFA service', es: 'Servicio de MFA' }, tech: 'Spring Boot', desc: { pt: 'Código OTP e confirmação por push.', en: 'OTP code and push confirmation.', es: 'Código OTP y confirmación por push.' } },
+        { name: { pt: 'Motor de risco', en: 'Risk engine', es: 'Motor de riesgo' }, tech: 'Spring Boot', desc: { pt: 'Pontua dispositivo, local e comportamento.', en: 'Scores device, location and behavior.', es: 'Puntúa dispositivo, ubicación y comportamiento.' } },
+        { name: { pt: 'Cache de sessões', en: 'Session cache', es: 'Caché de sesiones' }, tech: 'Redis', desc: { pt: 'Desafios de MFA e revogação de tokens.', en: 'MFA challenges and token revocation.', es: 'Desafíos de MFA y revocación de tokens.' } },
+        { name: { pt: 'Banco de credenciais', en: 'Credentials database', es: 'Base de datos de credenciales' }, tech: 'PostgreSQL', desc: { pt: 'Clientes, dispositivos e consentimentos.', en: 'Customers, devices and consents.', es: 'Clientes, dispositivos y consentimientos.' } }
+      ],
+      externals: [
+        { name: { pt: 'Azure Key Vault', en: 'Azure Key Vault', es: 'Azure Key Vault' }, desc: { pt: 'Guarda as chaves que assinam os tokens.', en: 'Stores the keys that sign the tokens.', es: 'Guarda las claves que firman los tokens.' } },
+        { name: { pt: 'APIs de negócio', en: 'Business APIs', es: 'APIs de negocio' }, desc: { pt: 'Validam o JWT antes de responder.', en: 'Validate the JWT before responding.', es: 'Validan el JWT antes de responder.' } },
+        { name: { pt: 'Provedor de push/SMS', en: 'Push/SMS provider', es: 'Proveedor de push/SMS' }, desc: { pt: 'Entrega o segundo fator.', en: 'Delivers the second factor.', es: 'Entrega el segundo factor.' } }
+      ],
+      rels: [
+        { path: { pt: 'Cliente → Servidor de autorização', en: 'Customer → Authorization server', es: 'Cliente → Servidor de autorización' }, what: { pt: 'Authorization Code + PKCE', en: 'Authorization Code + PKCE', es: 'Authorization Code + PKCE' } },
+        { path: { pt: 'Servidor de autorização → Motor de risco', en: 'Authorization server → Risk engine', es: 'Servidor de autorización → Motor de riesgo' }, what: { pt: 'Score do login', en: 'Login score', es: 'Score del login' } },
+        { path: { pt: 'Servidor de autorização → MFA', en: 'Authorization server → MFA', es: 'Servidor de autorización → MFA' }, what: { pt: 'Desafio quando o risco é alto', en: 'Challenge when risk is high', es: 'Desafío cuando el riesgo es alto' } },
+        { path: { pt: 'Servidor de autorização → Key Vault', en: 'Authorization server → Key Vault', es: 'Servidor de autorización → Key Vault' }, what: { pt: 'Assina os tokens', en: 'Signs the tokens', es: 'Firma los tokens' } },
+        { path: { pt: 'APIs de negócio → Servidor de autorização', en: 'Business APIs → Authorization server', es: 'APIs de negocio → Servidor de autorización' }, what: { pt: 'JWKS · chaves públicas', en: 'JWKS · public keys', es: 'JWKS · claves públicas' } }
+      ],
+      diagram: {
+        w: 1000, h: 580,
+        alt: { pt: 'Diagrama de arquitetura do AuthGuard na Azure', en: 'AuthGuard architecture diagram on Azure', es: 'Diagrama de arquitectura de AuthGuard en Azure' },
+        groups: [
+          { kind: 'region', x: 160, y: 20, w: 600, h: 540, labelAt: 'bottom', label: 'Azure · Brazil South' },
+          { kind: 'zone', x: 340, y: 40, w: 400, h: 480, label: 'AKS cluster' }
+        ],
+        nodes: [
+          { id: 'cli', icon: 'user', x: 40, y: 80, label: { pt: 'Cliente', en: 'Customer', es: 'Cliente' } },
+          { id: 'web', icon: 'browser', x: 40, y: 240, label: 'web-login', sub: 'SPA · PKCE' },
+          { id: 'fd', icon: 'lb', x: 220, y: 240, label: 'Azure Front Door', sub: 'WAF · TLS' },
+          { id: 'conta', icon: 'app', x: 220, y: 400, label: 'conta-api', sub: { pt: 'valida o JWT', en: 'validates the JWT', es: 'valida el JWT' } },
+          { id: 'auth', icon: 'app', x: 400, y: 240, label: { pt: 'Servidor de autorização', en: 'Authorization server', es: 'Servidor de autorización' }, sub: 'Spring Authorization Server' },
+          { id: 'risk', icon: 'app', x: 400, y: 80, label: { pt: 'Motor de risco', en: 'Risk engine', es: 'Motor de riesgo' }, sub: 'Spring Boot' },
+          { id: 'mfa', icon: 'app', x: 580, y: 240, label: { pt: 'Serviço de MFA', en: 'MFA service', es: 'Servicio de MFA' }, sub: 'Spring Boot' },
+          { id: 'vault', icon: 'vault', x: 580, y: 80, label: 'Azure Key Vault', sub: { pt: 'chaves de assinatura', en: 'signing keys', es: 'claves de firma' } },
+          { id: 'pg', icon: 'db', x: 400, y: 400, label: 'PostgreSQL', sub: { pt: 'credenciais', en: 'credentials', es: 'credenciales' } },
+          { id: 'redis', icon: 'cache', x: 580, y: 400, label: 'Redis', sub: { pt: 'desafios de MFA', en: 'MFA challenges', es: 'desafíos de MFA' } },
+          { id: 'push', icon: 'mail', x: 880, y: 240, label: { pt: 'Provedor de push/SMS', en: 'Push/SMS provider', es: 'Proveedor de push/SMS' } }
+        ],
+        edges: [
+          { from: 'cli', to: 'web', fs: 'b', ts: 't' },
+          { from: 'web', to: 'fd', label: 'HTTPS' },
+          { from: 'fd', to: 'auth', label: 'PKCE' },
+          { from: 'auth', to: 'risk', fs: 't', ts: 'b', label: { pt: 'score de risco', en: 'risk score', es: 'score de riesgo' } },
+          { from: 'auth', to: 'mfa', label: { pt: 'desafio MFA', en: 'MFA challenge', es: 'desafío MFA' } },
+          { from: 'auth', to: 'vault', mid: 520, label: { pt: 'assina o JWT', en: 'signs the JWT', es: 'firma el JWT' } },
+          { from: 'auth', to: 'pg', fs: 'b', ts: 't' },
+          { from: 'mfa', to: 'redis', fs: 'b', ts: 't', label: 'SETEX' },
+          { from: 'mfa', to: 'push', dashed: true, label: 'OTP · push/SMS' },
+          { from: 'conta', to: 'auth', fs: 'r', ts: 'l', mid: 310, dashed: true, label: 'JWKS' }
+        ]
+      },
+      tree: `docker-compose.yml
+auth-server/
+  Dockerfile
+  src/main/java/br/authguard/auth/
+    AuthorizationServerConfig.java
+    RiscoAuthenticationProvider.java
+    ChaveAssinaturaConfig.java
+  src/main/resources/
+    application.yml
+mfa-service/
+  src/main/java/br/authguard/mfa/
+    OtpService.java
+risk-engine/
+  src/main/java/br/authguard/risco/
+    MotorDeRisco.java
+conta-api/
+  src/main/java/br/authguard/
+    SecurityConfig.java
+    AudienceValidator.java
+    TransferenciaController.java
+web-login/
+  package.json
+  src/app/auth/
+    auth.config.ts
+    auth.interceptor.ts
+    login.component.ts
+    mfa.component.ts
+.github/workflows/
+  ci.yml`,
+      extra: {
+        'conta-api/src/main/java/br/authguard/AudienceValidator.java': `public class AudienceValidator implements OAuth2TokenValidator<Jwt> {
+
+    private final String audiencia;
+
+    public AudienceValidator(String audiencia) {
+        this.audiencia = audiencia;
+    }
+
+    @Override
+    public OAuth2TokenValidatorResult validate(Jwt jwt) {
+        if (jwt.getAudience().contains(audiencia)) {
+            return OAuth2TokenValidatorResult.success();
+        }
+        return OAuth2TokenValidatorResult.failure(new OAuth2Error(
+            "invalid_token", "Token emitido para outro público", null));
+    }
+}`,
+        'auth-server/src/main/java/br/authguard/auth/RiscoAuthenticationProvider.java': `@Component
+@RequiredArgsConstructor
+public class RiscoAuthenticationProvider implements AuthenticationProvider {
+
+    private final DaoAuthenticationProvider senha;
+    private final MotorDeRiscoClient risco;
+    private final MfaClient mfa;
+
+    @Override
+    public Authentication authenticate(Authentication tentativa) {
+        Authentication autenticado = senha.authenticate(tentativa);   // usuário e senha
+        Contexto ctx = Contexto.de(tentativa.getDetails());           // dispositivo, IP, horário
+
+        Score score = risco.avaliar(autenticado.getName(), ctx);
+        if (score.alto()) {
+            // não bloqueia: pede o segundo fator
+            throw new MfaNecessarioException(mfa.iniciarDesafio(autenticado.getName()));
+        }
+        return autenticado;
+    }
+
+    @Override
+    public boolean supports(Class<?> tipo) {
+        return UsernamePasswordAuthenticationToken.class.isAssignableFrom(tipo);
+    }
+}`,
+        'auth-server/src/main/resources/application.yml': `server:
+  port: 9000
+
+spring:
+  datasource:
+    url: \${SPRING_DATASOURCE_URL}
+  data:
+    redis:
+      host: \${SPRING_DATA_REDIS_HOST}
+
+authguard:
+  token:
+    access-ttl: 5m          # curto: revogação vale rápido
+    refresh-ttl: 8h
+  chave-assinatura:
+    fonte: \${SIGNING_KEY_SOURCE}     # local-dev | azure-key-vault
+    vault-uri: \${AZURE_KEYVAULT_URI:}`,
+        'auth-server/Dockerfile': `FROM eclipse-temurin:17-jdk AS build
+WORKDIR /app
+COPY . .
+RUN ./mvnw -q package -DskipTests
+
+# imagem final sem shell, rodando como usuário não root
+FROM gcr.io/distroless/java17-debian12:nonroot
+COPY --from=build /app/target/auth-server.jar /app/app.jar
+EXPOSE 9000
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]`,
+        '.github/workflows/ci.yml': `name: ci
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - run: ./mvnw -B verify
+      - name: Análise de dependências vulneráveis
+        run: ./mvnw -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7`,
+        'web-login/package.json': `{
+  "name": "authguard-web-login",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ng serve --port 4200",
+    "build": "ng build --configuration production",
+    "test": "ng test --watch=false"
+  },
+  "dependencies": {
+    "@angular/core": "^18.2.0",
+    "@angular/common": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "angular-oauth2-oidc": "^17.0.2",
+    "rxjs": "~7.8.0"
+  }
+}`,
+        'web-login/src/app/auth/auth.config.ts': `import { AuthConfig } from 'angular-oauth2-oidc';
+
+// Authorization Code + PKCE: o SPA nunca recebe o token na URL nem guarda segredo
+export const authConfig: AuthConfig = {
+  issuer: 'http://localhost:9000',          // auth-server (OIDC discovery)
+  clientId: 'canais-web',
+  redirectUri: window.location.origin + '/callback',
+  responseType: 'code',                      // fluxo code, não implicit
+  scope: 'openid account:read transfer:write',
+  useSilentRefresh: false,
+  showDebugInformation: false,
+  requireHttps: true,                        // em dev local: false via environment
+  strictDiscoveryDocumentValidation: true
+};
+
+// PKCE é ativado automaticamente pela lib quando responseType = 'code'
+// (code_challenge S256 gerado em cada login).`,
+        'web-login/src/app/auth/auth.interceptor.ts': `import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { OAuthService } from 'angular-oauth2-oidc';
+
+// só as APIs de negócio recebem o token; terceiros e o próprio IdP nunca
+const API_URLS = ['http://localhost:8080/', '/api/'];
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const oauth = inject(OAuthService);
+  const paraApi = API_URLS.some(base => req.url.startsWith(base));
+
+  if (!paraApi || !oauth.hasValidAccessToken()) {
+    return next(req);
+  }
+
+  return next(req.clone({
+    setHeaders: { Authorization: 'Bearer ' + oauth.getAccessToken() }
+  }));
+};`,
+        'web-login/src/app/auth/login.component.ts': `import { Component, inject } from '@angular/core';
+import { OAuthService } from 'angular-oauth2-oidc';
+import { authConfig } from './auth.config';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  template: '<button (click)="entrar()">Entrar com AuthGuard</button>'
+})
+export class LoginComponent {
+  private oauth = inject(OAuthService);
+
+  constructor() {
+    this.oauth.configure(authConfig);
+    this.oauth.loadDiscoveryDocumentAndTryLogin();   // trata o retorno do /callback
+  }
+
+  entrar(): void {
+    this.oauth.initCodeFlow();                       // redireciona ao auth-server
+  }
+}`,
+        'web-login/src/app/auth/mfa.component.ts': `import { Component, EventEmitter, Output } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-mfa',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  template: '<label>Código de 6 dígitos</label>' +
+    '<input [formControl]="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">' +
+    '<button (click)="confirmar()" [disabled]="otp.invalid">Confirmar</button>' +
+    '@if (erro) { <p role="alert">{{ erro }}</p> }'
+})
+export class MfaComponent {
+  @Output() verificado = new EventEmitter<string>();
+
+  otp = new FormControl('', [Validators.required, Validators.pattern(/^\\d{6}$/)]);
+  erro = '';
+
+  confirmar(): void {
+    if (this.otp.invalid) {
+      this.erro = 'Informe os 6 dígitos do aplicativo autenticador.';
+      return;
+    }
+    // a validação real é no mfa-service; aqui só se entrega o código
+    this.verificado.emit(this.otp.value!);
+  }
+}`
+      },
+      codeFile: 'conta-api/src/main/java/br/authguard/SecurityConfig.java',
+      codeNote: { pt: 'API de negócio como resource server', en: 'business API as a resource server', es: 'API de negocio como resource server' },
+      code: `@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain api(HttpSecurity http) throws Exception {
+        return http
+            .csrf(csrf -> csrf.disable())                 // API stateless, sem cookie de sessão
+            .sessionManagement(s -> s.sessionCreationPolicy(STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers(HttpMethod.POST, "/transferencias/**").hasAuthority("SCOPE_transfer:write")
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(o -> o.jwt(jwt -> jwt.jwtAuthenticationConverter(escopos())))
+            .build();
+    }
+
+    @Bean
+    JwtDecoder jwtDecoder(@Value("\${auth.issuer}") String issuer) {
+        NimbusJwtDecoder decoder = (NimbusJwtDecoder) JwtDecoders.fromIssuerLocation(issuer);
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
+            JwtValidators.createDefaultWithIssuer(issuer),
+            new AudienceValidator("canais-digitais")));    // token de outro público é recusado
+        return decoder;
+    }
+
+    private JwtAuthenticationConverter escopos() {
+        JwtGrantedAuthoritiesConverter scopes = new JwtGrantedAuthoritiesConverter();
+        scopes.setAuthorityPrefix("SCOPE_");
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(scopes);
+        return converter;
+    }
+}`,
+      compose: `services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: authguard
+      POSTGRES_USER: authguard
+      POSTGRES_PASSWORD: authguard
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authguard"]
+      interval: 5s
+
+  redis:
+    image: redis:7-alpine
+
+  auth-server:
+    build: ./auth-server
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/authguard
+      SPRING_DATA_REDIS_HOST: redis
+      RISK_URL: http://risk-engine:8080
+      MFA_URL: http://mfa-service:8080
+      SIGNING_KEY_SOURCE: local-dev    # em produção: Azure Key Vault
+    ports:
+      - "9000:9000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  mfa-service:
+    build: ./mfa-service
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+
+  risk-engine:
+    build: ./risk-engine
+
+  conta-api:                       # API de negócio protegida
+    build: ./conta-api
+    environment:
+      AUTH_ISSUER: http://auth-server:9000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-server
+
+  web-login:                       # SPA Angular servido pelo nginx
+    build: ./web-login
+    ports:
+      - "4200:80"
+    depends_on:
+      - auth-server`,
+      learned: [
+        { pt: 'Segurança é requisito de arquitetura, não um filtro no fim.', en: 'Security is an architecture requirement, not a filter at the end.', es: 'La seguridad es un requisito de arquitectura, no un filtro al final.' },
+        { pt: 'OAuth2/OIDC, JWT, escopos e audiência na prática.', en: 'OAuth2/OIDC, JWT, scopes and audience in practice.', es: 'OAuth2/OIDC, JWT, scopes y audiencia en la práctica.' },
+        { pt: 'Migração para a Azure com segredos fora do código.', en: 'Migration to Azure with secrets kept out of the code.', es: 'Migración a Azure con secretos fuera del código.' },
+        { pt: 'Ajudar o time a aplicar práticas de arquitetura de software.', en: 'Helping the team apply software architecture practices.', es: 'Ayudar al equipo a aplicar prácticas de arquitectura de software.' }
+      ]
+    }];
+  }
+
+  getLang() {
+    if (this.state && this.state.lang) return this.state.lang;
+    try {
+      const v = window.localStorage.getItem('jp-portfolio-lang');
+      if (v === 'pt' || v === 'en' || v === 'es') return v;
+    } catch (e) {}
+    return 'pt';
+  }
+
+  setLang(l) {
+    try { window.localStorage.setItem('jp-portfolio-lang', l); } catch (e) {}
+    this.setState({ lang: l });
+  }
+
+  langVals(lang) {
+    const on = { bd: '#E6EDF3', bg: '#1A2330' };
+    const off = { bd: '#2A3441', bg: 'transparent' };
+    const o = {};
+    ['pt', 'en', 'es'].forEach((c) => {
+      const k = c.charAt(0).toUpperCase() + c.slice(1);
+      const s = lang === c ? on : off;
+      o[c + 'Bd'] = s.bd;
+      o[c + 'Bg'] = s.bg;
+      o[c + 'Pressed'] = String(lang === c);
+      o['pick' + k] = () => this.setLang(c);
+    });
+    return o;
+  }
+
+  // resolves a {pt,en,es} object to the current language; anything else is returned as is
+  tr(x, lang) {
+    if (x && typeof x === 'object' && !Array.isArray(x) && x.pt !== undefined) return x[lang] || x.pt;
+    return x;
+  }
+
+  ui() {
+    return {
+      pt: {
+        back: '← Evolução', navJunior: 'Júnior', navPleno: 'Pleno', navSenior: 'Sênior', navInterview: 'Entrevista',
+        langLabel: 'Idioma', artifacts: 'Artefatos do sistema',
+        diagram: 'Diagrama', code: 'Código', infra: 'Infra', app: 'Aplicação',
+        diagramLabel: 'DIAGRAMA DE ARQUITETURA',
+        diagramFlow: 'linha contínua: chamada síncrona · tracejada: assíncrona / agendada',
+        people: 'PESSOAS', boundary: 'FRONTEIRA', externals: 'SISTEMAS EXTERNOS', relations: 'RELAÇÕES',
+        tree: 'ÁRVORE DO PROJETO', treeHint: 'arquivos em destaque abrem ao clicar', filesLabel: 'Arquivos do projeto',
+        infraHint: 'infra local · docker compose up -d',
+        learned: 'O que esse sistema me ensinou'
+      },
+      en: {
+        back: '← Evolution', navJunior: 'Junior', navPleno: 'Mid-level', navSenior: 'Senior', navInterview: 'Interview',
+        langLabel: 'Language', artifacts: 'System artifacts',
+        diagram: 'Diagram', code: 'Code', infra: 'Infra', app: 'App',
+        diagramLabel: 'ARCHITECTURE DIAGRAM',
+        diagramFlow: 'solid line: synchronous call · dashed: asynchronous / scheduled',
+        people: 'PEOPLE', boundary: 'BOUNDARY', externals: 'EXTERNAL SYSTEMS', relations: 'RELATIONSHIPS',
+        tree: 'PROJECT TREE', treeHint: 'highlighted files open on click', filesLabel: 'Project files',
+        infraHint: 'local infra · docker compose up -d',
+        learned: 'What this system taught me'
+      },
+      es: {
+        back: '← Evolución', navJunior: 'Júnior', navPleno: 'Semi-sénior', navSenior: 'Sénior', navInterview: 'Entrevista',
+        langLabel: 'Idioma', artifacts: 'Artefactos del sistema',
+        diagram: 'Diagrama', code: 'Código', infra: 'Infra', app: 'Aplicación',
+        diagramLabel: 'DIAGRAMA DE ARQUITECTURA',
+        diagramFlow: 'línea continua: llamada síncrona · discontinua: asíncrona / programada',
+        people: 'PERSONAS', boundary: 'FRONTERA', externals: 'SISTEMAS EXTERNOS', relations: 'RELACIONES',
+        tree: 'ÁRBOL DEL PROYECTO', treeHint: 'los archivos resaltados se abren al hacer clic', filesLabel: 'Archivos del proyecto',
+        infraHint: 'infra local · docker compose up -d',
+        learned: 'Lo que este sistema me enseñó'
+      }
+    };
+  }
+
+  buildDiagram(dg, tr, A) {
+    if (!dg) return { w: 10, h: 10, alt: '', groups: [], segs: [], heads: [], labels: [], nodes: [] };
+    const W = 56, LBL = 100;
+    const kinds = ['user', 'browser', 'phone', 'web', 'app', 'lb', 'gateway', 'db', 'cache', 'queue', 'bucket', 'lambda', 'vault', 'mail', 'metrics', 'logs', 'trace', 'dashboard', 'alert', 'job', 'file', 'cloud'];
+    const colors = { user: '#4B5A6E', browser: '#4B5A6E', phone: '#4B5A6E', web: '#E8890C', app: '#1C96A4', lb: '#3949AB', gateway: '#4F46E5', db: '#7C3AED', cache: '#9D3BD8', queue: '#C93A62', bucket: '#2563EB', lambda: '#E0650E', vault: '#0B7FB8', mail: '#7A7A4E', metrics: '#5E9711', logs: '#0E8F63', trace: '#0E8F63', dashboard: '#0E8F63', alert: '#C62828', job: '#0D8579', file: '#5B6B7F', cloud: '#5B6B7F' };
+    const byId = {};
+    dg.nodes.forEach((n) => { byId[n.id] = n; });
+    const nodes = dg.nodes.map((n) => {
+      const o = { lx: n.x + W / 2 - 80, y: n.y, label: tr(n.label), sub: n.sub ? tr(n.sub) : '', color: colors[n.icon] || '#4B5A6E' };
+      kinds.forEach((k) => { o['i_' + k] = n.icon === k; });
+      return o;
+    });
+    const anchor = (n, side) => side === 'r' ? { x: n.x + W, y: n.y + W / 2 }
+      : side === 'l' ? { x: n.x, y: n.y + W / 2 }
+      : side === 't' ? { x: n.x + W / 2, y: n.y }
+      : { x: n.x + W / 2, y: n.y + LBL };
+    const segs = [], heads = [], labels = [];
+    (dg.edges || []).forEach((e) => {
+      const a = byId[e.from], b = byId[e.to];
+      if (!a || !b) return;
+      const fs = e.fs || 'r', ts = e.ts || 'l';
+      const S = anchor(a, fs), E = anchor(b, ts);
+      const hs = fs === 'r' || fs === 'l', he = ts === 'r' || ts === 'l';
+      let pts;
+      if (e.via) pts = [S].concat(e.via, [E]);
+      else if (hs && he) {
+        const mx = e.mid !== undefined ? e.mid : Math.round((S.x + E.x) / 2);
+        pts = Math.abs(S.y - E.y) < 1 ? [S, E] : [S, { x: mx, y: S.y }, { x: mx, y: E.y }, E];
+      } else if (!hs && !he) {
+        const my = e.mid !== undefined ? e.mid : Math.round((S.y + E.y) / 2);
+        pts = Math.abs(S.x - E.x) < 1 ? [S, E] : [S, { x: S.x, y: my }, { x: E.x, y: my }, E];
+      } else if (hs) pts = [S, { x: E.x, y: S.y }, E];
+      else pts = [S, { x: S.x, y: E.y }, E];
+      const col = e.dashed ? '#8A97A6' : '#C9D3DD';
+      const line = (e.dashed ? '2px dashed ' : '2px solid ') + col;
+      let best = null, bestLen = -1;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p = pts[i], q = pts[i + 1];
+        const horiz = Math.abs(p.y - q.y) < 1;
+        const len = horiz ? Math.abs(p.x - q.x) : Math.abs(p.y - q.y);
+        if (len < 1) continue;
+        if (horiz) segs.push({ x: Math.min(p.x, q.x), y: p.y - 1, w: len, h: 0, bt: line, bl: '0px solid transparent' });
+        else segs.push({ x: p.x - 1, y: Math.min(p.y, q.y), w: 0, h: len, bt: '0px solid transparent', bl: line });
+        if (len > bestLen) { bestLen = len; best = { p, q, horiz }; }
+      }
+      const P = pts[pts.length - 2];
+      const T = 'transparent';
+      if (Math.abs(P.y - E.y) < 1) {
+        if (E.x > P.x) heads.push({ x: E.x - 11, y: E.y - 6, bw: '6px 0 6px 11px', bc: T + ' ' + T + ' ' + T + ' ' + col });
+        else heads.push({ x: E.x, y: E.y - 6, bw: '6px 11px 6px 0', bc: T + ' ' + col + ' ' + T + ' ' + T });
+      } else if (E.y > P.y) heads.push({ x: E.x - 6, y: E.y - 11, bw: '11px 6px 0 6px', bc: col + ' ' + T + ' ' + T + ' ' + T });
+      else heads.push({ x: E.x - 6, y: E.y, bw: '0 6px 11px 6px', bc: T + ' ' + T + ' ' + col + ' ' + T });
+      if (e.label && best) {
+        const mx = (best.p.x + best.q.x) / 2, my = (best.p.y + best.q.y) / 2;
+        if (best.horiz) labels.push({ x: Math.round(mx - 90), y: Math.round(my - 22), w: 180, align: 'center', text: tr(e.label) });
+        else labels.push({ x: Math.round(mx + 8), y: Math.round(my - 8), w: 180, align: 'left', text: tr(e.label) });
+      }
+    });
+    const gstyle = { region: ['2px dashed #5B6B7F', '#9AA7B4'], zone: ['2px dashed ' + A, A], tier: ['1.5px dashed #4A5868', '#9AA7B4'] };
+    const groups = (dg.groups || []).map((g) => {
+      const st = gstyle[g.kind] || gstyle.tier;
+      return { x: g.x, y: g.y, w: g.w, h: g.h, border: st[0], color: st[1], label: tr(g.label), ly: g.labelAt === 'bottom' ? g.h - 26 : 8 };
+    });
+    return { w: dg.w, h: dg.h, alt: tr(dg.alt || ''), groups, segs, heads, labels, nodes };
+  }
+
+  treeRows(s, files, sel, pickFile, A) {
+    const rows = [];
+    const stack = [];
+    s.tree.split('\n').forEach((line) => {
+      const name = line.trim();
+      if (!name) return;
+      const depth = (line.length - line.replace(/^ +/, '').length) / 2;
+      stack.length = depth;
+      const isDir = name.slice(-1) === '/';
+      const path = stack.join('') + name;
+      if (isDir) stack.push(name);
+      const clickable = !isDir && files[path] !== undefined;
+      const current = clickable && path === sel;
+      rows.push({
+        label: isDir ? name.slice(0, -1) : name,
+        icon: isDir ? '▾' : (clickable ? '›' : ''),
+        pad: 10 + depth * 16,
+        clickable: clickable,
+        plain: !clickable,
+        current: current ? 'true' : 'false',
+        bg: current ? '#1A2330' : 'transparent',
+        fg: current ? A : (clickable ? '#E6EDF3' : (isDir ? '#9AA7B4' : '#7D8896')),
+        pick: () => pickFile(path)
+      });
+    });
+    return rows;
+  }
+
+  renderVals() {
+    const A = '#FBBF24';
+    const lang = this.getLang();
+    const tr = (x) => this.tr(x, lang);
+    const pg = this.pageText();
+    const p = {
+      phase: tr(pg.phase), h1: tr(pg.h1), intro: tr(pg.intro),
+      chips: pg.chips.map(tr), prevLabel: tr(pg.prevLabel), nextLabel: tr(pg.nextLabel)
+    };
+    const views = (this.state && this.state.views) || {};
+    const chosen = (this.state && this.state.files) || {};
+    const set = (id, v) => this.setState({ views: Object.assign({}, views, { [id]: v }) });
+    const look = (on) => on ? { bg: A, fg: '#0B0F14', bd: A } : { bg: '#0B0F14', fg: '#C9D3DD', bd: '#2A3441' };
+    const systems = this.systemsData().map((s) => {
+      const v = views[s.id] || 'c4';
+      const a = look(v === 'c4'), b = look(v === 'code'), c = look(v === 'compose'), d = look(v === 'app');
+      const files = Object.assign({}, s.extra || {});
+      files[s.codeFile] = s.code;
+      files['docker-compose.yml'] = s.compose;
+      const sel = files[chosen[s.id]] !== undefined ? chosen[s.id] : s.codeFile;
+      const pickFile = (p) => this.setState({ files: Object.assign({}, chosen, { [s.id]: p }) });
+      return Object.assign({}, s, {
+        tag: tr(s.tag),
+        summary: tr(s.summary),
+        people: s.people.map((x) => ({ name: tr(x.name), desc: tr(x.desc) })),
+        containers: s.containers.map((x) => ({ name: tr(x.name), tech: x.tech, desc: tr(x.desc) })),
+        externals: s.externals.map((x) => ({ name: tr(x.name), desc: tr(x.desc) })),
+        rels: s.rels.map((x) => ({ path: tr(x.path), what: tr(x.what) })),
+        learned: s.learned.map(tr),
+        dg: this.buildDiagram(s.diagram, tr, A),
+        treeRows: this.treeRows(s, files, sel, pickFile, A),
+        currentPath: sel,
+        currentContent: files[sel],
+        currentNote: sel === s.codeFile ? tr(s.codeNote) : '',
+        isC4: v === 'c4', isCode: v === 'code', isCompose: v === 'compose', isApp: v === 'app',
+        pApp: String(v === 'app'), bgApp: d.bg, fgApp: d.fg, bdApp: d.bd,
+        app_logitrack: s.id === 'logitrack',
+        app_fingov: s.id === 'fingov',
+        app_investhub: s.id === 'investhub',
+        app_authguard: s.id === 'authguard',
+        app_cardflow: s.id === 'cardflow',
+        app_sentinela: s.id === 'sentinela',
+        pC4: String(v === 'c4'), pCode: String(v === 'code'), pCompose: String(v === 'compose'),
+        bgC4: a.bg, fgC4: a.fg, bdC4: a.bd,
+        bgCode: b.bg, fgCode: b.fg, bdCode: b.bd,
+        bgCompose: c.bg, fgCompose: c.fg, bdCompose: c.bd,
+        showC4: () => set(s.id, 'c4'),
+        showCode: () => set(s.id, 'code'),
+        showCompose: () => set(s.id, 'compose'),
+        showApp: () => set(s.id, 'app')
+      });
+    });
+    return { systems, p, langCode: lang, t: this.ui()[lang], lang: this.langVals(lang) };
+  }
+}
+</script>
+</body>
+</html>

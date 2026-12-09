@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perguntas de entrevista — STAR</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0F14}
+a{color:#E6EDF3;text-decoration:none}a:hover{color:#FFFFFF;text-decoration:underline}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
+<div style="max-width: 1100px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 48px">
+
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px">
+<a href="Main.dc.html" style="padding: 12px 0; font-weight: 500">{{t.navBack}}</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJr}}</a>
+<a href="Pleno.dc.html" style="padding: 12px 14px">{{t.navMid}}</a>
+<a href="Senior.dc.html" style="padding: 12px 14px">{{t.navSr}}</a>
+<a href="Entrevista.dc.html" style="padding: 12px 14px; font-weight: 600; text-decoration: underline">{{t.navInterview}}</a>
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+</div>
+</div>
+</nav>
+
+<header style="display: flex; flex-direction: column; gap: 20px; max-width: 860px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #9AA7B4">{{t.kicker}}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.03em">{{t.h1}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B5C0CB">{{t.intro}}</p>
+</header>
+
+<section aria-label="{{t.starAria}}" style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #121922; border: 1px solid #222C38"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #2DD4BF">{{t.sLetter}}</span><b style="font-weight: 600">{{t.sTitle}}</b><span style="font-size: 14px; color: #9AA7B4; line-height: 1.5">{{t.sDesc}}</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #121922; border: 1px solid #222C38"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FBBF24">{{t.tLetter}}</span><b style="font-weight: 600">{{t.tTitle}}</b><span style="font-size: 14px; color: #9AA7B4; line-height: 1.5">{{t.tDesc}}</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #121922; border: 1px solid #222C38"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #A78BFA">{{t.aLetter}}</span><b style="font-weight: 600">{{t.aTitle}}</b><span style="font-size: 14px; color: #9AA7B4; line-height: 1.5">{{t.aDesc}}</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #121922; border: 1px solid #222C38"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #F472B6">{{t.rLetter}}</span><b style="font-weight: 600">{{t.rTitle}}</b><span style="font-size: 14px; color: #9AA7B4; line-height: 1.5">{{t.rDesc}}</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+<article style="border-radius: 16px; background: #121922; border: 1px solid #222C38; overflow: hidden">
+<button type="button" onClick="{{it.toggle}}" aria-expanded="{{it.expanded}}" style="width: 100%; min-height: 76px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: transparent; border: 0; color: #E6EDF3; text-align: left; font: inherit">
+<span style="flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1A2330; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{it.accent}}">{{it.num}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.3">{{it.q}}</span><span style="font-size: 13px; color: #9AA7B4">{{it.where}}</span></span>
+<span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #9AA7B4" aria-hidden="true">{{it.sign}}</span>
+</button>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 4px 24px 28px">
+<p style="margin: 0; padding: 16px 18px; border-radius: 12px; background: #0B0F14; font-size: 16px; line-height: 1.6; color: #E6EDF3"><b style="font-weight: 600; color: {{it.accent}}">{{t.pitchLabel}}</b>{{it.pitch}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; background: #1A2330"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">{{t.sLabel}}</span><span style="font-size: 14px; line-height: 1.55; color: #C9D3DD">{{it.s}}</span></div>
+<div style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; background: #1A2330"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FBBF24">{{t.tLabel}}</span><span style="font-size: 14px; line-height: 1.55; color: #C9D3DD">{{it.t}}</span></div>
+<div style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; background: #1A2330"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A78BFA">{{t.aLabel}}</span><span style="font-size: 14px; line-height: 1.55; color: #C9D3DD">{{it.a}}</span></div>
+<div style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; background: #1A2330"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F472B6">{{t.rLabel}}</span><span style="font-size: 14px; line-height: 1.55; color: #C9D3DD">{{it.r}}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="flex: 1 1 420px; font-size: 15px; line-height: 1.55; color: #B5C0CB"><b style="font-weight: 600; color: #E6EDF3">{{t.lessonLabel}}</b>{{it.lesson}}</span>
+<a href="{{it.link}}" style="padding: 12px 0; font-weight: 600; font-size: 15px; color: {{it.accent}}">{{it.linkLabel}} →</a>
+</div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</section>
+
+
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; border-top: 1px solid #222C38; font-size: 15px">
+<a href="Senior.dc.html" style="padding: 12px 0">{{t.footPrev}}</a>
+<a href="Main.dc.html" style="padding: 12px 0; font-weight: 600">{{t.footBack}}</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  getLang() {
+    if (this.state && this.state.lang) return this.state.lang;
+    try {
+      const v = window.localStorage.getItem('jp-portfolio-lang');
+      if (v === 'pt' || v === 'en' || v === 'es') return v;
+    } catch (e) {}
+    return 'pt';
+  }
+
+  setLang(l) {
+    try { window.localStorage.setItem('jp-portfolio-lang', l); } catch (e) {}
+    this.setState({ lang: l });
+  }
+
+  langVals(lang) {
+    const on = { bd: '#E6EDF3', bg: '#1A2330' };
+    const off = { bd: '#2A3441', bg: 'transparent' };
+    const o = {};
+    ['pt', 'en', 'es'].forEach((c) => {
+      const k = c.charAt(0).toUpperCase() + c.slice(1);
+      const s = lang === c ? on : off;
+      o[c + 'Bd'] = s.bd;
+      o[c + 'Bg'] = s.bg;
+      o[c + 'Pressed'] = String(lang === c);
+      o['pick' + k] = () => this.setLang(c);
+    });
+    return o;
+  }
+
+  // resolves a {pt,en,es} object to the current language; anything else is returned as is
+  tr(x, lang) {
+    if (x && typeof x === 'object' && !Array.isArray(x) && x.pt !== undefined) return x[lang] || x.pt;
+    return x;
+  }
+
+  ui() {
+    return {
+      pt: {
+        langLabel: 'Idioma',
+        navBack: '← Evolução', navJr: 'Júnior', navMid: 'Pleno', navSr: 'Sênior', navInterview: 'Entrevista',
+        kicker: 'PERGUNTAS FREQUENTES · MÉTODO STAR',
+        h1: 'O que me perguntam em toda entrevista',
+        intro: 'Projeto mais difícil, maior aprendizado, o que eu fiz de fato. Cada resposta segue o STAR e aponta para o sistema de referência onde a história acontece.',
+        starAria: 'O método STAR',
+        sLetter: 'S', sTitle: 'Situação', sDesc: 'O contexto: empresa, sistema e o problema.',
+        tLetter: 'T', tTitle: 'Tarefa', tDesc: 'O que era responsabilidade minha.',
+        aLetter: 'A', aTitle: 'Ação', aDesc: 'O que eu fiz — na primeira pessoa.',
+        rLetter: 'R', rTitle: 'Resultado', rDesc: 'O impacto, de preferência com número.',
+        pitchLabel: 'Em 30 segundos: ',
+        sLabel: 'S · SITUAÇÃO', tLabel: 'T · TAREFA', aLabel: 'A · AÇÃO', rLabel: 'R · RESULTADO',
+        lessonLabel: 'O que eu levo disso: ',
+        footPrev: '← Fase Sênior', footBack: 'Voltar à evolução'
+      },
+      en: {
+        langLabel: 'Language',
+        navBack: '← Evolution', navJr: 'Junior', navMid: 'Mid-level', navSr: 'Senior', navInterview: 'Interview',
+        kicker: 'FREQUENT QUESTIONS · STAR METHOD',
+        h1: 'What I get asked in every interview',
+        intro: 'Hardest project, biggest lesson, what I actually did. Each answer follows STAR and points to the reference system where the story takes place.',
+        starAria: 'The STAR method',
+        sLetter: 'S', sTitle: 'Situation', sDesc: 'The context: company, system and the problem.',
+        tLetter: 'T', tTitle: 'Task', tDesc: 'What I was responsible for.',
+        aLetter: 'A', aTitle: 'Action', aDesc: 'What I did — in the first person.',
+        rLetter: 'R', rTitle: 'Result', rDesc: 'The impact, preferably with a number.',
+        pitchLabel: 'In 30 seconds: ',
+        sLabel: 'S · SITUATION', tLabel: 'T · TASK', aLabel: 'A · ACTION', rLabel: 'R · RESULT',
+        lessonLabel: 'What I take from it: ',
+        footPrev: '← Senior phase', footBack: 'Back to evolution'
+      },
+      es: {
+        langLabel: 'Idioma',
+        navBack: '← Evolución', navJr: 'Júnior', navMid: 'Semi-sénior', navSr: 'Sénior', navInterview: 'Entrevista',
+        kicker: 'PREGUNTAS FRECUENTES · MÉTODO STAR',
+        h1: 'Lo que me preguntan en toda entrevista',
+        intro: 'El proyecto más difícil, el mayor aprendizaje, lo que hice de verdad. Cada respuesta sigue el STAR y apunta al sistema de referencia donde ocurre la historia.',
+        starAria: 'El método STAR',
+        sLetter: 'S', sTitle: 'Situación', sDesc: 'El contexto: empresa, sistema y el problema.',
+        tLetter: 'T', tTitle: 'Tarea', tDesc: 'Lo que era responsabilidad mía.',
+        aLetter: 'A', aTitle: 'Acción', aDesc: 'Lo que hice — en primera persona.',
+        rLetter: 'R', rTitle: 'Resultado', rDesc: 'El impacto, de preferencia con un número.',
+        pitchLabel: 'En 30 segundos: ',
+        sLabel: 'S · SITUACIÓN', tLabel: 'T · TAREA', aLabel: 'A · ACCIÓN', rLabel: 'R · RESULTADO',
+        lessonLabel: 'Lo que me llevo de esto: ',
+        footPrev: '← Fase Sénior', footBack: 'Volver a la evolución'
+      }
+    };
+  }
+
+  data() {
+    return [{
+      id: 'dificil', accent: '#FBBF24',
+      q: {
+        pt: 'Qual foi o projeto mais difícil da sua carreira?',
+        en: 'What was the hardest project of your career?',
+        es: '¿Cuál fue el proyecto más difícil de tu carrera?'
+      },
+      where: {
+        pt: 'Pleno · Itaú Unibanco · sistema de referência InvestHub',
+        en: 'Mid-level · Itaú Unibanco · reference system InvestHub',
+        es: 'Semi-sénior · Itaú Unibanco · sistema de referencia InvestHub'
+      },
+      link: 'Pleno.dc.html',
+      linkLabel: { pt: 'Ver o InvestHub', en: 'See InvestHub', es: 'Ver InvestHub' },
+      pitch: {
+        pt: 'Ajudar a migrar sistemas de investimento de um legado on-premises para a AWS com o negócio rodando: dinheiro de cliente, pouco teste automatizado e nenhuma janela para big bang.',
+        en: 'Helping migrate investment systems from an on-premises legacy to AWS while the business kept running: client money, little automated testing and no window for a big bang.',
+        es: 'Ayudar a migrar sistemas de inversión de un legado on-premises a AWS con el negocio en marcha: dinero de clientes, pocas pruebas automatizadas y ninguna ventana para un big bang.'
+      },
+      s: {
+        pt: 'Os sistemas de investimento rodavam num monólito antigo, com deploys pelo Jenkins da plataforma legada, longos e arriscados. O cadastro de cotista levava até 7 dias, e os clientes operavam todos os dias.',
+        en: 'The investment systems ran on an old monolith, deployed through the legacy platform\'s Jenkins in long, risky releases. Unitholder registration took up to 7 days, and clients operated every day.',
+        es: 'Los sistemas de inversión corrían en un monolito antiguo, con despliegues por el Jenkins de la plataforma legada, largos y riesgosos. El registro de cuotista tardaba hasta 7 días, y los clientes operaban todos los días.'
+      },
+      t: {
+        pt: 'O backlog da migração já estava definido pelo time. Minha parte era executá-lo: construir e dar suporte aos sistemas de investimento e levar partes do legado para a AWS sem parar a operação e sem divergência nas posições.',
+        en: 'The migration backlog had already been defined by the team. My part was to execute it: build and support the investment systems and move parts of the legacy to AWS without stopping operations and without discrepancies in positions.',
+        es: 'El backlog de la migración ya estaba definido por el equipo. Mi parte era ejecutarlo: construir y dar soporte a los sistemas de inversión y llevar partes del legado a AWS sin detener la operación y sin divergencias en las posiciones.'
+      },
+      a: {
+        pt: 'Executei o backlog item a item, atrás do Amazon API Gateway (strangler fig): construí serviços novos em Spring Boot, entre eles o fluxo de cadastro de cotista com assinatura digital, levei a geração de informes para Lambda gravando no S3 e comparei o legado com o novo antes de virar cada rota. Também participei da troca do deploy: do Jenkins da plataforma legada para pipelines no GitHub, com a infraestrutura na AWS descrita em Terraform.',
+        en: 'I executed the backlog item by item, behind Amazon API Gateway (strangler fig): I built new Spring Boot services, including the unitholder registration flow with digital signature, moved report generation to Lambda writing to S3, and compared the legacy with the new system before switching each route. I also took part in replacing the deployment process: from the legacy platform\'s Jenkins to GitHub pipelines, with the AWS infrastructure described in Terraform.',
+        es: 'Ejecuté el backlog ítem por ítem, detrás de Amazon API Gateway (strangler fig): construí servicios nuevos en Spring Boot, entre ellos el flujo de registro de cuotista con firma digital, llevé la generación de informes a Lambda guardando en S3 y comparé el legado con lo nuevo antes de cambiar cada ruta. También participé en el cambio de despliegue: del Jenkins de la plataforma legada a pipelines en GitHub, con la infraestructura en AWS descrita en Terraform.'
+      },
+      r: {
+        pt: 'O cadastro de cotista, que levava até 7 dias, passou a ser concluído em horas, já com a assinatura digital. O deploy saiu do Jenkins da plataforma legada e virou pipeline no GitHub publicando na AWS via Terraform, sem parar a operação.',
+        en: 'Unitholder registration, which used to take up to 7 days, now completes in hours, digital signature included. Deployment moved from the legacy platform\'s Jenkins to a GitHub pipeline deploying to AWS through Terraform, with no downtime.',
+        es: 'El registro de cuotista, que tardaba hasta 7 días, pasó a completarse en horas, ya con la firma digital. El despliegue salió del Jenkins de la plataforma legada y pasó a un pipeline en GitHub que publica en AWS vía Terraform, sin detener la operación.'
+      },
+      lesson: {
+        pt: 'Migração boa é chata: pequena, reversível e comparada com o legado antes de cada virada.',
+        en: 'A good migration is boring: small, reversible and compared with the legacy before each switch.',
+        es: 'Una buena migración es aburrida: pequeña, reversible y comparada con el legado antes de cada cambio.'
+      }
+    }, {
+      id: 'aprendizado', accent: '#A78BFA',
+      q: {
+        pt: 'Qual foi o seu maior aprendizado?',
+        en: 'What was your biggest lesson?',
+        es: '¿Cuál fue tu mayor aprendizaje?'
+      },
+      where: {
+        pt: 'Pleno · Bradesco · sistema de referência AuthGuard',
+        en: 'Mid-level · Bradesco · reference system AuthGuard',
+        es: 'Semi-sénior · Bradesco · sistema de referencia AuthGuard'
+      },
+      link: 'Pleno.dc.html',
+      linkLabel: { pt: 'Ver o AuthGuard', en: 'See AuthGuard', es: 'Ver AuthGuard' },
+      pitch: {
+        pt: 'Que crescer na carreira não é só técnico: é ajudar o time a decidir melhor. Aprendi isso como analista pleno no Bradesco, trabalhando com autenticação e segurança digital, onde uma decisão ruim custa caro.',
+        en: 'That growing in my career is not only technical: it is helping the team decide better. I learned this as a mid-level analyst at Bradesco, working on authentication and digital security, where a bad decision is expensive.',
+        es: 'Que crecer en la carrera no es solo técnico: es ayudar al equipo a decidir mejor. Lo aprendí como analista semi-sénior en Bradesco, trabajando con autenticación y seguridad digital, donde una mala decisión sale cara.'
+      },
+      s: {
+        pt: 'No time de Segurança Digital e Identidade, os fluxos de autenticação estavam sendo migrados para a Azure e cada parte tinha decisões de arquitetura próprias.',
+        en: 'On the Digital Security and Identity team, authentication flows were being migrated to Azure and each part had its own architecture decisions.',
+        es: 'En el equipo de Seguridad Digital e Identidad, los flujos de autenticación se estaban migrando a Azure y cada parte tenía decisiones de arquitectura propias.'
+      },
+      t: {
+        pt: 'Desenvolver fluxos de autenticação e segurança, migrar sistemas para a Azure e ajudar o time a aplicar práticas de arquitetura de software.',
+        en: 'Develop authentication and security flows, migrate systems to Azure and help the team apply software architecture practices.',
+        es: 'Desarrollar flujos de autenticación y seguridad, migrar sistemas a Azure y ayudar al equipo a aplicar prácticas de arquitectura de software.'
+      },
+      a: {
+        pt: 'Levei para a mesa padrões de OAuth2/OIDC (escopos, audiência, validação de token em cada serviço), tirei segredos do código e propus discutir o desenho antes de implementar, usando o que estudava na pós em sistemas distribuídos.',
+        en: 'I brought OAuth2/OIDC patterns to the table (scopes, audience, token validation in every service), removed secrets from the code and proposed discussing the design before implementing, using what I was studying in my postgraduate program on distributed systems.',
+        es: 'Llevé a la mesa patrones de OAuth2/OIDC (scopes, audiencia, validación de token en cada servicio), saqué los secretos del código y propuse discutir el diseño antes de implementar, usando lo que estudiaba en el posgrado sobre sistemas distribuidos.'
+      },
+      r: {
+        pt: 'Os fluxos de autenticação foram migrados para a Azure com um padrão único de validação de token entre os serviços e sem segredos no código. O time passou a revisar a arquitetura antes de escrever código, o que reduziu retrabalho nas entregas seguintes.',
+        en: 'The authentication flows were migrated to Azure with a single token-validation standard across services and no secrets in the code. The team started reviewing architecture before writing code, which reduced rework in the following deliveries.',
+        es: 'Los flujos de autenticación se migraron a Azure con un estándar único de validación de token entre los servicios y sin secretos en el código. El equipo pasó a revisar la arquitectura antes de escribir código, lo que redujo el retrabajo en las entregas siguientes.'
+      },
+      lesson: {
+        pt: 'Código bom escala uma feature; uma prática de time bem adotada escala todas as próximas.',
+        en: 'Good code scales one feature; a well-adopted team practice scales every one that follows.',
+        es: 'Un buen código escala una funcionalidad; una práctica de equipo bien adoptada escala todas las siguientes.'
+      }
+    }, {
+      id: 'fiz', accent: '#A78BFA',
+      q: {
+        pt: 'O que você fez, concretamente, no último projeto?',
+        en: 'What did you concretely do on your last project?',
+        es: '¿Qué hiciste, concretamente, en tu último proyecto?'
+      },
+      where: {
+        pt: 'Sênior · Inter · sistema de referência CardFlow',
+        en: 'Senior · Inter · reference system CardFlow',
+        es: 'Sénior · Inter · sistema de referencia CardFlow'
+      },
+      link: 'Senior.dc.html',
+      linkLabel: { pt: 'Ver o CardFlow', en: 'See CardFlow', es: 'Ver CardFlow' },
+      pitch: {
+        pt: 'Construí serviços Java e Spring Boot para um produto de cartão de crédito, cobrindo o onboarding do cliente e a habilitação do cartão.',
+        en: 'I built Java and Spring Boot services for a credit card product, covering customer onboarding and card activation.',
+        es: 'Construí servicios en Java y Spring Boot para un producto de tarjeta de crédito, cubriendo el onboarding del cliente y la habilitación de la tarjeta.'
+      },
+      s: {
+        pt: 'O produto de cartão precisava levar o cliente da proposta ao cartão habilitado passando por várias etapas e sistemas.',
+        en: 'The card product had to take the customer from application to an activated card through several steps and systems.',
+        es: 'El producto de tarjeta tenía que llevar al cliente de la propuesta a la tarjeta habilitada pasando por varias etapas y sistemas.'
+      },
+      t: {
+        pt: 'Eu era responsável por serviços dos fluxos de onboarding e de habilitação do cartão.',
+        en: 'I was responsible for services in the onboarding and card activation flows.',
+        es: 'Yo era responsable de servicios de los flujos de onboarding y de habilitación de la tarjeta.'
+      },
+      a: {
+        pt: 'Implementei os serviços em Java e Spring Boot, tratei cada etapa como passível de falha e reprocessamento (sem emitir nem habilitar em dobro) e cobri as regras com testes em JUnit e Mockito. As etapas conversavam por eventos no Kafka, com chave de idempotência em cada mensagem.',
+        en: 'I implemented the services in Java and Spring Boot, treated every step as able to fail and be reprocessed (never issuing or activating twice) and covered the rules with JUnit and Mockito tests. The steps talked through Kafka events, with an idempotency key on every message.',
+        es: 'Implementé los servicios en Java y Spring Boot, traté cada etapa como susceptible de fallar y reprocesarse (sin emitir ni habilitar dos veces) y cubrí las reglas con pruebas en JUnit y Mockito. Las etapas se comunicaban por eventos en Kafka, con clave de idempotencia en cada mensaje.'
+      },
+      r: {
+        pt: 'Os fluxos de onboarding e de habilitação do cartão foram entregues em produção. Uma etapa que falhava passou a ser reprocessada com segurança, sem cartão emitido ou habilitado em dobro e sem intervenção manual.',
+        en: 'The onboarding and card activation flows were delivered to production. A failed step could now be safely reprocessed, with no card issued or activated twice and no manual intervention.',
+        es: 'Los flujos de onboarding y de habilitación de la tarjeta se entregaron en producción. Una etapa que fallaba pasó a reprocesarse con seguridad, sin tarjeta emitida o habilitada dos veces y sin intervención manual.'
+      },
+      lesson: {
+        pt: 'Em fluxo financeiro, desenho primeiro o caminho da falha; o caminho feliz vem quase de graça.',
+        en: 'In a financial flow, I design the failure path first; the happy path comes almost for free.',
+        es: 'En un flujo financiero, diseño primero el camino del fallo; el camino feliz viene casi gratis.'
+      }
+    }, {
+      id: 'promocao', accent: '#FBBF24',
+      q: {
+        pt: 'Conte sobre um momento de crescimento na carreira.',
+        en: 'Tell me about a moment of growth in your career.',
+        es: 'Cuéntame sobre un momento de crecimiento en tu carrera.'
+      },
+      where: {
+        pt: 'Pleno → Sênior · Cast Group · sistema de referência FinGov',
+        en: 'Mid-level → Senior · Cast Group · reference system FinGov',
+        es: 'Semi-sénior → Sénior · Cast Group · sistema de referencia FinGov'
+      },
+      link: 'Pleno.dc.html',
+      linkLabel: { pt: 'Ver o FinGov', en: 'See FinGov', es: 'Ver FinGov' },
+      pitch: {
+        pt: 'Na Cast Group fui promovido de pleno a sênior desenvolvendo um sistema de gestão financeira do setor público.',
+        en: 'At Cast Group I was promoted from mid-level to senior while developing a public-sector financial management system.',
+        es: 'En Cast Group fui promovido de semi-sénior a sénior desarrollando un sistema de gestión financiera del sector público.'
+      },
+      s: {
+        pt: 'Um sistema de gestão financeira pública em Java, Spring MVC e Wicket, com regras orçamentárias complexas e pouca margem para erro.',
+        en: 'A public financial management system in Java, Spring MVC and Wicket, with complex budget rules and little margin for error.',
+        es: 'Un sistema de gestión financiera pública en Java, Spring MVC y Wicket, con reglas presupuestarias complejas y poco margen de error.'
+      },
+      t: {
+        pt: 'Entregar features nessas regras sem criar regressões num sistema que muita gente usava.',
+        en: 'Deliver features within those rules without creating regressions in a system many people used.',
+        es: 'Entregar funcionalidades dentro de esas reglas sin crear regresiones en un sistema que mucha gente usaba.'
+      },
+      a: {
+        pt: 'Separei a regra de negócio da tela expondo APIs REST, cobri os cálculos com testes e ajudei colegas em revisões de código.',
+        en: 'I separated the business rules from the UI by exposing REST APIs, covered the calculations with tests and helped colleagues in code reviews.',
+        es: 'Separé la regla de negocio de la pantalla exponiendo APIs REST, cubrí los cálculos con pruebas y ayudé a colegas en revisiones de código.'
+      },
+      r: {
+        pt: 'Fui promovido de pleno a sênior em menos de um ano de empresa (mai 2020 – abr 2021). As regras orçamentárias passaram a ter testes automatizados, e as APIs REST permitiram evoluir a regra sem mexer nas telas.',
+        en: 'I was promoted from mid-level to senior in less than a year at the company (May 2020 – Apr 2021). The budget rules gained automated tests, and the REST APIs made it possible to evolve the rules without touching the screens.',
+        es: 'Fui promovido de semi-sénior a sénior en menos de un año en la empresa (may 2020 – abr 2021). Las reglas presupuestarias pasaron a tener pruebas automatizadas, y las APIs REST permitieron evolucionar la regla sin tocar las pantallas.'
+      },
+      lesson: {
+        pt: 'Senioridade aparece quando o seu código deixa o dos outros mais seguro.',
+        en: 'Seniority shows when your code makes other people\'s code safer.',
+        es: 'La seniority aparece cuando tu código vuelve más seguro el de los demás.'
+      }
+    }, {
+      id: 'legado', accent: '#2DD4BF',
+      q: {
+        pt: 'Como você lida com sistemas legados?',
+        en: 'How do you deal with legacy systems?',
+        es: '¿Cómo manejas los sistemas legados?'
+      },
+      where: {
+        pt: 'Júnior e Sênior · Accenture e Ebix · sistema de referência LogiTrack',
+        en: 'Junior and Senior · Accenture and Ebix · reference system LogiTrack',
+        es: 'Júnior y Sénior · Accenture y Ebix · sistema de referencia LogiTrack'
+      },
+      link: 'Junior.dc.html',
+      linkLabel: { pt: 'Ver o LogiTrack', en: 'See LogiTrack', es: 'Ver LogiTrack' },
+      pitch: {
+        pt: 'Comecei a carreira mantendo legado na Accenture e voltei a ele na Ebix, modernizando sistemas de seguros em Java, Spring MVC e Apache Struts.',
+        en: 'I started my career maintaining legacy code at Accenture and returned to it at Ebix, modernizing insurance systems in Java, Spring MVC and Apache Struts.',
+        es: 'Comencé mi carrera manteniendo legado en Accenture y volví a él en Ebix, modernizando sistemas de seguros en Java, Spring MVC y Apache Struts.'
+      },
+      s: {
+        pt: 'Sistemas de seguros antigos e críticos, com partes em Struts e quase nenhuma documentação.',
+        en: 'Old, critical insurance systems, with parts in Struts and almost no documentation.',
+        es: 'Sistemas de seguros antiguos y críticos, con partes en Struts y casi sin documentación.'
+      },
+      t: {
+        pt: 'Construir features novas e modernizar o que fosse possível sem quebrar o que já funcionava.',
+        en: 'Build new features and modernize what I could without breaking what already worked.',
+        es: 'Construir funcionalidades nuevas y modernizar lo que fuera posible sin romper lo que ya funcionaba.'
+      },
+      a: {
+        pt: 'Antes de mudar, entendia o comportamento atual e o protegia com testes. Isolava a mudança e migrava pedaços de Struts para Spring MVC aos poucos, em vez de reescrever tudo.',
+        en: 'Before changing anything, I understood the current behavior and protected it with tests. I isolated the change and migrated pieces of Struts to Spring MVC gradually, instead of rewriting everything.',
+        es: 'Antes de cambiar, entendía el comportamiento actual y lo protegía con pruebas. Aislaba el cambio y migraba pedazos de Struts a Spring MVC poco a poco, en lugar de reescribir todo.'
+      },
+      r: {
+        pt: 'Entreguei features novas nos sistemas de seguros e nas aplicações de logística sem quebrar o que já funcionava, e partes de Struts foram migradas para Spring MVC sem uma reescrita completa nem parada da operação.',
+        en: 'I delivered new features in the insurance systems and logistics applications without breaking what already worked, and parts of Struts were migrated to Spring MVC without a full rewrite or operational downtime.',
+        es: 'Entregué funcionalidades nuevas en los sistemas de seguros y en las aplicaciones de logística sin romper lo que ya funcionaba, y partes de Struts se migraron a Spring MVC sin una reescritura completa ni detener la operación.'
+      },
+      lesson: {
+        pt: 'Legado é código que dá dinheiro: respeito primeiro, refatoração depois.',
+        en: 'Legacy is code that makes money: respect first, refactoring later.',
+        es: 'El legado es código que genera dinero: respeto primero, refactorización después.'
+      }
+    }, {
+      id: 'resiliencia', accent: '#A78BFA',
+      q: {
+        pt: 'Como você garante resiliência e observabilidade em produção?',
+        en: 'How do you ensure resilience and observability in production?',
+        es: '¿Cómo garantizas resiliencia y observabilidad en producción?'
+      },
+      where: {
+        pt: 'Sênior · incidente em produção · sistema de referência Sentinela',
+        en: 'Senior · production incident · reference system Sentinela',
+        es: 'Sénior · incidente en producción · sistema de referencia Sentinela'
+      },
+      link: 'Senior.dc.html',
+      linkLabel: { pt: 'Ver o Sentinela', en: 'See Sentinela', es: 'Ver Sentinela' },
+      pitch: {
+        pt: 'Decido antes como o sistema vai falhar. O que mais usei: fallback, retry com backoff e circuit breaker em toda chamada externa, além de timeout. E instrumento para descobrir o problema em minutos: métricas, logs e traces ligados pelo mesmo trace id.',
+        en: 'I decide up front how the system will fail. What I used most: fallback, retry with backoff and circuit breaker on every external call, plus a timeout. And I instrument it to find the problem in minutes: metrics, logs and traces tied together by the same trace id.',
+        es: 'Decido de antemano cómo va a fallar el sistema. Lo que más usé: fallback, retry con backoff y circuit breaker en toda llamada externa, además de timeout. E instrumento para descubrir el problema en minutos: métricas, logs y traces unidos por el mismo trace id.'
+      },
+      s: {
+        pt: 'Uma dependência externa de um fluxo financeiro ficou lenta. As threads do serviço esgotaram e derrubaram até as rotas que não dependiam dela.',
+        en: 'An external dependency of a financial flow became slow. The service\'s threads were exhausted and took down even the routes that did not depend on it.',
+        es: 'Una dependencia externa de un flujo financiero se volvió lenta. Los threads del servicio se agotaron y tumbaron incluso las rutas que no dependían de ella.'
+      },
+      t: {
+        pt: 'Restabelecer o serviço e impedir que a falha de uma dependência voltasse a se espalhar.',
+        en: 'Restore the service and keep a dependency failure from spreading again.',
+        es: 'Restablecer el servicio e impedir que la falla de una dependencia volviera a propagarse.'
+      },
+      a: {
+        pt: 'Apliquei o que mais uso em resiliência: fallback, retry com backoff e circuit breaker (Resilience4j). Isolei a dependência com circuit breaker e fallback, adicionei retry com backoff e jitter, timeout e separei recursos por integração. Instrumentei o fluxo com métricas RED, traces distribuídos e logs estruturados com trace id, e criei alertas por SLO em vez de alertas de CPU.',
+        en: 'I applied what I use most for resilience: fallback, retry with backoff and circuit breaker (Resilience4j). I isolated the dependency with a circuit breaker and fallback, added retry with backoff and jitter, a timeout, and separated resources per integration. I instrumented the flow with RED metrics, distributed traces and structured logs with trace id, and created SLO-based alerts instead of CPU alerts.',
+        es: 'Apliqué lo que más uso en resiliencia: fallback, retry con backoff y circuit breaker (Resilience4j). Aislé la dependencia con circuit breaker y fallback, agregué retry con backoff y jitter, timeout y separé recursos por integración. Instrumenté el flujo con métricas RED, traces distribuidos y logs estructurados con trace id, y creé alertas por SLO en lugar de alertas de CPU.'
+      },
+      r: {
+        pt: 'A falha da dependência deixou de derrubar as outras rotas. O problema passou a ser detectado pelo alerta de SLO em minutos, antes da reclamação do cliente, e o trace id levava direto à chamada lenta. Na instabilidade seguinte, o fluxo degradou para análise manual em vez de cair.',
+        en: 'The dependency failure no longer took down the other routes. The problem was now detected by the SLO alert within minutes, before customers complained, and the trace id led straight to the slow call. In the next instability, the flow degraded to manual review instead of going down.',
+        es: 'La falla de la dependencia dejó de tumbar las otras rutas. El problema pasó a detectarse por la alerta de SLO en minutos, antes del reclamo del cliente, y el trace id llevaba directo a la llamada lenta. En la siguiente inestabilidad, el flujo se degradó a análisis manual en lugar de caerse.'
+      },
+      lesson: {
+        pt: 'Resiliência é escolher como falhar; observabilidade é saber onde falhou antes do cliente perceber.',
+        en: 'Resilience is choosing how to fail; observability is knowing where it failed before the customer notices.',
+        es: 'Resiliencia es elegir cómo fallar; observabilidad es saber dónde falló antes de que el cliente lo note.'
+      }
+    }];
+  }
+
+  renderVals() {
+    const lang = this.getLang();
+    const open = (this.state && this.state.open !== undefined) ? this.state.open : 'dificil';
+    const FIELDS = ['q', 'where', 'linkLabel', 'pitch', 's', 't', 'a', 'r', 'lesson'];
+    const items = this.data().map((it, i) => {
+      const isOpen = open === it.id;
+      const tr = {};
+      FIELDS.forEach((k) => { tr[k] = this.tr(it[k], lang); });
+      return Object.assign({}, it, tr, {
+        num: '0' + (i + 1),
+        open: isOpen,
+        expanded: String(isOpen),
+        sign: isOpen ? '−' : '+',
+        toggle: () => this.setState({ open: isOpen ? null : it.id })
+      });
+    });
+    return { items, t: this.ui()[lang], lang: this.langVals(lang) };
+  }
+}
+</script>
+</body>
+</html>

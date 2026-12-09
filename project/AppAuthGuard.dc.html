@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AuthGuard — aplicação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #E6EDF3; background: #0B0F14; padding: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #A78BFA">{{t.title}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB; border: 1px solid #2A3441; border-radius: 999px; padding: 5px 12px">{{t.badge}}</div>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><li aria-current="{{s.current}}" style="font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font-weight: 600">{{s.label}}</li></sc-for>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+
+<div style="flex: 1 1 420px; min-width: 0; background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.s1}}</div>
+<label style="display: flex; flex-direction: column; gap: 4px; color: #B5C0CB; font-size: 12px">{{t.user}}<input type="text" value="{{user}}" onChange="{{onUser}}" style="min-height: 40px; box-sizing: border-box; padding: 6px 10px; border-radius: 10px; border: 1px solid #2A3441; background: #0B0F14; color: #E6EDF3; font-family: 'JetBrains Mono', monospace; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; color: #B5C0CB; font-size: 12px">{{t.pass}}<input type="password" value="{{pass}}" onChange="{{onPass}}" style="min-height: 40px; box-sizing: border-box; padding: 6px 10px; border-radius: 10px; border: 1px solid #2A3441; background: #0B0F14; color: #E6EDF3; font-family: 'JetBrains Mono', monospace; font-size: 14px"></label>
+<div role="group" aria-label="{{t.ctxLbl}}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="color: #B5C0CB; font-size: 12px">{{t.ctxLbl}}</span>
+<sc-for list="{{ctxs}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, system-ui, sans-serif; font-size: 13px">{{c.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #F87171">{{err}}</div></sc-if>
+<div><button type="button" onClick="{{doLogin}}" style="min-height: 40px; padding: 8px 18px; border-radius: 10px; border: 0; background: #A78BFA; color: #0B0F14; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 14px">{{t.enter}}</button></div>
+</sc-if>
+
+<sc-if value="{{isRisk}}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.s2}}</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #B5C0CB"><span>{{t.score}}</span><span style="font-family: 'JetBrains Mono', monospace; color: {{riskColor}}">{{score}} / 100 · {{riskLevel}}</span></div>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{score}}" style="height: 12px; background: #1A2330; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{scorePct}}; background: {{riskColor}}"></div></div>
+<ul style="margin: 0; padding-left: 18px; color: #E6EDF3; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><li>{{r.text}}</li></sc-for></ul>
+<div style="color: #B5C0CB">{{policy}}</div>
+<div><button type="button" onClick="{{doContinue}}" style="min-height: 40px; padding: 8px 18px; border-radius: 10px; border: 0; background: #A78BFA; color: #0B0F14; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 14px">{{t.next}}</button></div>
+</sc-if>
+
+<sc-if value="{{isMfa}}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.s3}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 0 0 auto; width: 190px; box-sizing: border-box; background: #0B0F14; border: 2px solid #2A3441; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center">
+<div style="font-size: 11px; color: #B5C0CB">{{t.phone}}</div>
+<div style="font-size: 12px; color: #E6EDF3; text-align: center">{{t.pushMsg}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; letter-spacing: 3px; color: #A78BFA">{{code}}</div>
+<button type="button" onClick="{{approve}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid #A78BFA; background: transparent; color: #A78BFA; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 13px">{{t.approve}}</button>
+</div>
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div role="group" aria-label="{{t.typed}}" style="display: flex; gap: 6px"><sc-for list="{{slots}}" as="d" hint-placeholder-count="6"><div style="width: 32px; height: 40px; box-sizing: border-box; border: 1px solid #2A3441; border-radius: 8px; background: #070A0E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 18px">{{d.ch}}</div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><sc-for list="{{keys}}" as="k" hint-placeholder-count="11"><button type="button" onClick="{{k.press}}" aria-label="{{k.aria}}" style="width: 66px; min-height: 40px; border-radius: 10px; border: 1px solid #2A3441; background: #1A2330; color: #E6EDF3; font-family: 'JetBrains Mono', monospace; font-size: 15px">{{k.label}}</button></sc-for></div>
+<div style="color: #B5C0CB; font-size: 12px; font-family: 'JetBrains Mono', monospace">{{t.attempts}}: {{attempts}} / 3</div>
+</div>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #F87171">{{err}}</div></sc-if>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F87171; border: 1px solid #F87171; border-radius: 10px; padding: 10px">{{t.blocked}}<br>SETEX mfa:block:cliente.demo 900 1</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isToken}}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.s4}}</div>
+<div style="font-size: 12px; color: #B5C0CB">JWT header</div>
+<pre style="margin: 0; background: #070A0E; border: 1px solid #222C38; border-radius: 10px; padding: 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{jwtHeader}}</pre>
+<div style="font-size: 12px; color: #B5C0CB">JWT claims</div>
+<pre style="margin: 0; background: #070A0E; border: 1px solid #222C38; border-radius: 10px; padding: 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{jwtClaims}}</pre>
+<div style="font-size: 12px; color: #B5C0CB; font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere">{{signed}}</div>
+<div><button type="button" onClick="{{doContinue}}" style="min-height: 40px; padding: 8px 18px; border-radius: 10px; border: 0; background: #A78BFA; color: #0B0F14; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 14px">{{t.next}}</button></div>
+</sc-if>
+
+<sc-if value="{{isApi}}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.s5}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{apis}}" as="a" hint-placeholder-count="3"><button type="button" onClick="{{a.call}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid #A78BFA; background: transparent; color: #E6EDF3; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{a.label}}</button></sc-for></div>
+<sc-if value="{{hasApi}}" hint-placeholder-val="{{ false }}">
+<div style="background: #070A0E; border: 1px solid #222C38; border-radius: 10px; padding: 12px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5">
+<div style="color: {{api.color}}; font-weight: 500">HTTP {{api.status}} {{api.reason}}</div>
+<sc-if value="{{api.hasWww}}" hint-placeholder-val="{{ false }}"><div style="color: #B5C0CB">WWW-Authenticate: {{api.www}}</div></sc-if>
+<pre style="margin: 6px 0 0; white-space: pre-wrap; color: #E6EDF3">{{api.json}}</pre>
+</div>
+</sc-if>
+</sc-if>
+
+</div>
+
+<div style="flex: 1 1 320px; min-width: 0; background: #070A0E; border: 1px solid #222C38; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{t.logTitle}}</div>
+<button type="button" onClick="{{reset}}" style="min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid #2A3441; background: transparent; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; font-size: 13px">{{t.reset}}</button>
+</div>
+<div style="max-height: 420px; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55">
+<sc-if value="{{noLog}}" hint-placeholder-val="{{ false }}"><div style="color: #B5C0CB; font-family: Inter, system-ui, sans-serif">{{t.logEmpty}}</div></sc-if>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3"><div style="display: flex; gap: 8px"><span style="flex: 0 0 auto; color: #A78BFA">[{{l.c}}]</span><span style="min-width: 0; color: #E6EDF3; overflow-wrap: anywhere">{{l.m}}</span></div></sc-for>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1050,"height":760}}'>
+class Component extends DCLogic {
+  ui() {
+    return {
+      pt: { title: 'AuthGuard · Autorização OAuth2/OIDC', badge: 'Simulação no navegador · sem backend', st1: '1 Login', st2: '2 Risco', st3: '3 MFA', st4: '4 Token', st5: '5 Chamar API', s1: 'Login (Authorization Code + PKCE)', s2: 'Avaliação de risco', s3: 'Verificação em dois fatores', s4: 'Token emitido', s5: 'Chamar API de negócio', user: 'Usuário', pass: 'Senha (qualquer valor)', ctxLbl: 'Contexto', enter: 'Entrar', score: 'Pontuação de risco', next: 'Continuar', phone: 'Celular do cliente', pushMsg: 'AuthGuard: confirme este código', approve: 'Aprovar no celular', typed: 'Código digitado', attempts: 'Tentativas', blocked: 'Conta bloqueada por 15 min após 3 erros.', logTitle: 'Log por container', logEmpty: 'Nenhum evento ainda.', reset: 'Reiniciar', c_auth: 'Servidor de autorização', c_risk: 'Motor de risco', c_mfa: 'Serviço de MFA', c_redis: 'Redis', c_pg: 'PostgreSQL', c_kv: 'Azure Key Vault', c_api: 'conta-api', c_push: 'Provedor push/SMS' },
+      en: { title: 'AuthGuard · OAuth2/OIDC authorization', badge: 'Browser simulation · no backend', st1: '1 Login', st2: '2 Risk', st3: '3 MFA', st4: '4 Token', st5: '5 Call API', s1: 'Login (Authorization Code + PKCE)', s2: 'Risk assessment', s3: 'Two-factor verification', s4: 'Issued token', s5: 'Call business API', user: 'User', pass: 'Password (any value)', ctxLbl: 'Context', enter: 'Sign in', score: 'Risk score', next: 'Continue', phone: 'Customer phone', pushMsg: 'AuthGuard: confirm this code', approve: 'Approve on phone', typed: 'Typed code', attempts: 'Attempts', blocked: 'Account locked for 15 min after 3 failures.', logTitle: 'Log per container', logEmpty: 'No events yet.', reset: 'Reset', c_auth: 'Authorization server', c_risk: 'Risk engine', c_mfa: 'MFA service', c_redis: 'Redis', c_pg: 'PostgreSQL', c_kv: 'Azure Key Vault', c_api: 'conta-api', c_push: 'Push/SMS provider' },
+      es: { title: 'AuthGuard · Autorización OAuth2/OIDC', badge: 'Simulación en el navegador · sin backend', st1: '1 Login', st2: '2 Riesgo', st3: '3 MFA', st4: '4 Token', st5: '5 Llamar API', s1: 'Login (Authorization Code + PKCE)', s2: 'Evaluación de riesgo', s3: 'Verificación en dos factores', s4: 'Token emitido', s5: 'Llamar API de negocio', user: 'Usuario', pass: 'Contraseña (cualquier valor)', ctxLbl: 'Contexto', enter: 'Entrar', score: 'Puntuación de riesgo', next: 'Continuar', phone: 'Celular del cliente', pushMsg: 'AuthGuard: confirma este código', approve: 'Aprobar en el celular', typed: 'Código ingresado', attempts: 'Intentos', blocked: 'Cuenta bloqueada por 15 min tras 3 errores.', logTitle: 'Log por contenedor', logEmpty: 'Ningún evento aún.', reset: 'Reiniciar', c_auth: 'Servidor de autorización', c_risk: 'Motor de riesgo', c_mfa: 'Servicio de MFA', c_redis: 'Redis', c_pg: 'PostgreSQL', c_kv: 'Azure Key Vault', c_api: 'conta-api', c_push: 'Proveedor push/SMS' }
+    };
+  }
+  m(pt, en, es) { return { pt: pt, en: en, es: es }; }
+  tr(x, lang) { return (x && typeof x === 'object' && x.pt !== undefined) ? (x[lang] || x.pt) : x; }
+  hash(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; }
+  ctxData() {
+    return {
+      known: { label: this.m('Dispositivo conhecido · Recife', 'Known device · Recife', 'Dispositivo conocido · Recife'), score: 12, reasons: [this.m('Dispositivo reconhecido (fingerprint ok) +2', 'Recognized device (fingerprint ok) +2', 'Dispositivo reconocido (fingerprint ok) +2'), this.m('Localização habitual: Recife +4', 'Usual location: Recife +4', 'Ubicación habitual: Recife +4'), this.m('Horário típico +6', 'Typical time of day +6', 'Horario típico +6')] },
+      newdev: { label: this.m('Dispositivo novo · São Paulo', 'New device · São Paulo', 'Dispositivo nuevo · São Paulo'), score: 58, reasons: [this.m('Dispositivo nunca visto +32', 'Device never seen +32', 'Dispositivo nunca visto +32'), this.m('Cidade fora do padrão: São Paulo +18', 'Unusual city: São Paulo +18', 'Ciudad fuera del patrón: São Paulo +18'), this.m('Horário típico +8', 'Typical time of day +8', 'Horario típico +8')] },
+      unusual: { label: this.m('País incomum · madrugada', 'Unusual country · late night', 'País inusual · madrugada'), score: 91, reasons: [this.m('País incomum +45', 'Unusual country +45', 'País inusual +45'), this.m('Madrugada (03:12) +26', 'Late night (03:12) +26', 'Madrugada (03:12) +26'), this.m('IP em lista de reputação ruim +20', 'IP on a bad-reputation list +20', 'IP en lista de mala reputación +20')] }
+    };
+  }
+  keyId(ctx, user, n) { return (this.hash(ctx + user + n) % 0xffffff).toString(16).padStart(6, '0'); }
+  add(st, entries) { return entries.slice().reverse().concat(st.log || []).slice(0, 80); }
+  fresh() { return { step: 'login', ctx: 'known', user: 'cliente.demo', pass: '', err: null, score: 0, code: '', cid: '', typed: '', attempts: 0, blocked: false, mfa: false, apiRes: null, log: [], nChal: 0 }; }
+  cur() { return Object.assign(this.fresh(), this.state || {}); }
+  login() {
+    const st = this.cur();
+    const user = (st.user || '').trim();
+    if (!user || !(st.pass || '').length) { this.setState({ err: this.m('Informe usuário e senha.', 'Enter user and password.', 'Ingresa usuario y contraseña.') }); return; }
+    const d = this.ctxData()[st.ctx];
+    const L = [
+      { c: 'auth', m: 'GET /oauth2/authorize?response_type=code&client_id=canais-digitais&code_challenge_method=S256' },
+      { c: 'pg', m: "SELECT id, password_hash FROM users WHERE username = '" + user + "'" },
+      { c: 'auth', m: this.m('Credenciais válidas (BCrypt)', 'Credentials valid (BCrypt)', 'Credenciales válidas (BCrypt)') },
+      { c: 'risk', m: 'POST /risk/evaluate {user:"' + user + '", ctx:"' + st.ctx + '"} → score=' + d.score }
+    ];
+    this.setState({ step: 'risk', user: user, err: null, score: d.score, log: this.add(st, L) });
+  }
+  cont() {
+    const st = this.cur();
+    if (st.step === 'risk') {
+      if (st.score <= 30) { this.issue(st, false, [{ c: 'auth', m: this.m('score baixo: MFA dispensado', 'low score: MFA skipped', 'puntuación baja: MFA omitido') }]); return; }
+      const n = st.nChal + 1;
+      const code = String(100000 + this.hash(st.ctx + 'otp' + n) % 900000);
+      const cid = this.keyId(st.ctx, st.user, n);
+      const L = [
+        { c: 'auth', m: this.m('score ' + st.score + ' > 30: exigir MFA (step-up)', 'score ' + st.score + ' > 30: require MFA (step-up)', 'puntuación ' + st.score + ' > 30: exigir MFA (step-up)') },
+        { c: 'mfa', m: 'POST /mfa/challenge {user:"' + st.user + '"}' },
+        { c: 'redis', m: 'SETEX mfa:challenge:' + cid + ' 120 sha256(code)  # EX 120' },
+        { c: 'push', m: this.m('push enviado ao celular do cliente', 'push sent to the customer phone', 'push enviado al celular del cliente') }
+      ];
+      this.setState({ step: 'mfa', code: code, typed: '', attempts: 0, blocked: false, err: null, nChal: n, cid: cid, log: this.add(st, L) });
+      return;
+    }
+    if (st.step === 'token') this.setState({ step: 'api' });
+  }
+  fail(st) {
+    const att = st.attempts + 1;
+    const L = [{ c: 'mfa', m: this.m('código inválido (' + att + '/3)', 'invalid code (' + att + '/3)', 'código inválido (' + att + '/3)') }, { c: 'redis', m: 'INCR mfa:attempts:' + st.user + ' → ' + att }];
+    if (att >= 3) {
+      L.push({ c: 'redis', m: 'SETEX mfa:block:' + st.user + ' 900 1' });
+      L.push({ c: 'auth', m: this.m('login bloqueado', 'login blocked', 'login bloqueado') });
+      this.setState({ attempts: att, blocked: true, typed: '', err: this.m('Código incorreto. Tentativas esgotadas.', 'Wrong code. No attempts left.', 'Código incorrecto. Intentos agotados.'), log: this.add(st, L) });
+    } else {
+      this.setState({ attempts: att, typed: '', err: this.m('Código incorreto (' + att + '/3).', 'Wrong code (' + att + '/3).', 'Código incorrecto (' + att + '/3).'), log: this.add(st, L) });
+    }
+  }
+  press(d) {
+    const st = this.cur();
+    if (st.blocked || st.step !== 'mfa') return;
+    const typed = (st.typed + d).slice(0, 6);
+    if (typed.length < 6) { this.setState({ typed: typed, err: null }); return; }
+    if (typed === st.code) this.issue(st, true, [{ c: 'mfa', m: this.m('código confirmado', 'code confirmed', 'código confirmado') }, { c: 'redis', m: 'DEL mfa:challenge:' + st.cid }]);
+    else this.fail(st);
+  }
+  approve() {
+    const st = this.cur();
+    if (st.blocked || st.step !== 'mfa') return;
+    this.issue(st, true, [{ c: 'push', m: this.m('aprovado no app do celular', 'approved in the phone app', 'aprobado en la app del celular') }, { c: 'mfa', m: this.m('desafio concluído', 'challenge completed', 'desafío completado') }, { c: 'redis', m: 'DEL mfa:challenge:' + st.cid }]);
+  }
+  backspace() { const st = this.cur(); this.setState({ typed: st.typed.slice(0, -1) }); }
+  issue(st, mfa, pre) {
+    const L = pre.slice();
+    L.push({ c: 'auth', m: 'POST /oauth2/token grant_type=authorization_code (code_verifier ok)' });
+    L.push({ c: 'kv', m: 'POST /keys/authguard-signing/sign alg=RS256 → kid kv-authguard-2026-01' });
+    L.push({ c: 'redis', m: 'SETEX session:' + this.keyId(st.ctx, st.user, 's') + ' 28800 {user,acr}' });
+    L.push({ c: 'pg', m: "INSERT INTO audit_log (event, username, acr) VALUES ('TOKEN_ISSUED', '" + st.user + "', '" + (mfa ? 'mfa' : 'pwd') + "')" });
+    this.setState({ step: 'token', mfa: mfa, blocked: false, err: null, apiRes: null, log: this.add(st, L) });
+  }
+  claims(st) {
+    const iat = 1767225600;
+    return { iss: 'https://auth.authguard.example', sub: 'usr_' + this.hash(st.user).toString(16), aud: 'canais-digitais', scope: st.mfa ? 'openid account:read transfer:write' : 'openid account:read', iat: iat, exp: iat + 300, acr: st.mfa ? 'urn:authguard:acr:mfa' : 'urn:authguard:acr:pwd', amr: st.mfa ? ['pwd', 'otp'] : ['pwd'] };
+  }
+  callApi(which) {
+    const st = this.cur();
+    const L = [];
+    const a = (c, msg) => L.push({ c: c, m: msg });
+    const jwks = 'GET /oauth2/jwks (cache) → kid kv-authguard-2026-01';
+    let res;
+    if (which === 'bo') {
+      a('api', 'GET /contas/saldo · Authorization: Bearer <aud=backoffice>');
+      a('auth', jwks);
+      a('api', this.m('audiência inválida: esperado "canais-digitais" → 401', 'invalid audience: expected "canais-digitais" → 401', 'audiencia inválida: se esperaba "canais-digitais" → 401'));
+      res = { status: 401, reason: 'Unauthorized', www: 'Bearer error="invalid_token", error_description="Invalid audience"', body: { error: 'invalid_token' } };
+    } else if (which === 'saldo') {
+      a('api', 'GET /contas/saldo · Authorization: Bearer <aud=canais-digitais>');
+      a('auth', jwks);
+      a('api', this.m('assinatura, aud e exp ok · escopo account:read presente → 200', 'signature, aud and exp ok · scope account:read present → 200', 'firma, aud y exp ok · scope account:read presente → 200'));
+      res = { status: 200, reason: 'OK', body: { conta: '0001-9', saldo: 12480.35, moeda: 'BRL' } };
+    } else if (st.mfa) {
+      a('api', 'POST /transferencias · Authorization: Bearer <aud=canais-digitais>');
+      a('auth', jwks);
+      a('api', this.m('escopo transfer:write presente, acr=mfa → 201', 'scope transfer:write present, acr=mfa → 201', 'scope transfer:write presente, acr=mfa → 201'));
+      res = { status: 201, reason: 'Created', body: { id: 'tr_' + this.hash(st.user + 'tr').toString(16), valor: 250, status: 'ACCEPTED' } };
+    } else {
+      a('api', 'POST /transferencias · Authorization: Bearer <aud=canais-digitais>');
+      a('auth', jwks);
+      a('api', this.m('falta escopo transfer:write (sem MFA) → 403', 'missing scope transfer:write (no MFA) → 403', 'falta scope transfer:write (sin MFA) → 403'));
+      res = { status: 403, reason: 'Forbidden', www: 'Bearer error="insufficient_scope", scope="transfer:write"', body: { error: 'insufficient_scope', hint: this.m('Reinicie com o contexto "Dispositivo novo" para passar pelo MFA.', 'Restart with the "New device" context to go through MFA.', 'Reinicia con el contexto "Dispositivo nuevo" para pasar por MFA.') } };
+    }
+    this.setState({ apiRes: res, log: this.add(st, L) });
+  }
+  doReset() { this.setState(this.fresh()); }
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const st = this.cur();
+    const t = this.ui()[lang];
+    const tr = (x) => this.tr(x, lang);
+    const order = ['login', 'risk', 'mfa', 'token', 'api'];
+    const idx = order.indexOf(st.step);
+    const ctxD = this.ctxData();
+    const on = { bg: '#A78BFA', bd: '#A78BFA', fg: '#0B0F14' };
+    const off = { bg: 'transparent', bd: '#2A3441', fg: '#E6EDF3' };
+    const lvl = st.score <= 30 ? 'low' : (st.score <= 75 ? 'mid' : 'high');
+    const lvlTxt = { low: this.m('baixo', 'low', 'bajo'), mid: this.m('médio', 'medium', 'medio'), high: this.m('alto', 'high', 'alto') }[lvl];
+    const pol = { low: this.m('Política: risco baixo, segue direto para o token.', 'Policy: low risk, goes straight to the token.', 'Política: riesgo bajo, pasa directo al token.'), mid: this.m('Política: risco médio, exige MFA por push.', 'Policy: medium risk, requires push MFA.', 'Política: riesgo medio, exige MFA por push.'), high: this.m('Política: risco alto, exige MFA e registra alerta.', 'Policy: high risk, requires MFA and raises an alert.', 'Política: riesgo alto, exige MFA y registra alerta.') }[lvl];
+    const color = { low: '#34D399', mid: '#FBBF24', high: '#F87171' }[lvl];
+    const ap = st.apiRes;
+    const api = ap ? { status: ap.status, reason: ap.reason, color: ap.status < 300 ? '#34D399' : '#F87171', hasWww: !!ap.www, www: ap.www || '', json: JSON.stringify(Object.assign({}, ap.body, ap.body.hint ? { hint: tr(ap.body.hint) } : {}), null, 2) } : {};
+    const claims = this.claims(st);
+    let enc = '';
+    try { enc = btoa(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'kv-authguard-2026-01' })).replace(/=+$/, '') + '.' + btoa(JSON.stringify(claims)).slice(0, 18) + '…'; } catch (e) { enc = ''; }
+    const log = st.log.map((e) => ({ c: t['c_' + e.c], m: tr(e.m) }));
+    const typed = st.typed;
+    return {
+      t: t,
+      steps: order.map((k, i) => ({ label: t['st' + (i + 1)], bg: i === idx ? on.bg : (i < idx ? '#1A2330' : 'transparent'), bd: i <= idx ? '#A78BFA' : '#2A3441', fg: i === idx ? '#0B0F14' : '#E6EDF3', current: i === idx ? 'step' : 'false' })),
+      isLogin: st.step === 'login', isRisk: st.step === 'risk', isMfa: st.step === 'mfa', isToken: st.step === 'token', isApi: st.step === 'api',
+      user: st.user, pass: st.pass, onUser: (e) => this.setState({ user: e.target.value }), onPass: (e) => this.setState({ pass: e.target.value }),
+      ctxs: Object.keys(ctxD).map((k) => { const s = st.ctx === k ? on : off; return { label: tr(ctxD[k].label), pressed: String(st.ctx === k), bg: s.bg, bd: s.bd, fg: s.fg, pick: () => this.setState({ ctx: k }) }; }),
+      hasErr: !!st.err, err: tr(st.err) || '',
+      doLogin: () => this.login(), doContinue: () => this.cont(),
+      score: st.score, scorePct: st.score + '%', riskColor: color, riskLevel: tr(lvlTxt), policy: tr(pol),
+      reasons: ctxD[st.ctx].reasons.map((r) => ({ text: tr(r) })),
+      code: st.code, attempts: st.attempts, blocked: st.blocked,
+      slots: [0, 1, 2, 3, 4, 5].map((i) => ({ ch: i < typed.length ? '•' : '' })),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0'].map((k) => ({ label: k, aria: k === '⌫' ? 'Backspace' : k, press: () => (k === '⌫' ? this.backspace() : this.press(k)) })),
+      approve: () => this.approve(),
+      jwtHeader: JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'kv-authguard-2026-01' }, null, 2), jwtClaims: JSON.stringify(claims, null, 2),
+      signed: tr(this.m('assinado com chave do Key Vault (kid kv-authguard-2026-01)', 'signed with a Key Vault key (kid kv-authguard-2026-01)', 'firmado con clave de Key Vault (kid kv-authguard-2026-01)')) + (enc ? ' · ' + enc : ''),
+      apis: [{ label: 'GET /contas/saldo', call: () => this.callApi('saldo') }, { label: 'POST /transferencias', call: () => this.callApi('tr') }, { label: tr(this.m('token de outro público (aud=backoffice)', 'token for another audience (aud=backoffice)', 'token de otro público (aud=backoffice)')), call: () => this.callApi('bo') }],
+      hasApi: !!ap, api: api,
+      log: log, noLog: log.length === 0,
+      reset: () => this.doReset()
+    };
+  }
+}
+</script>
+</body>
+</html>

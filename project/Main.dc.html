@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio — João Pedro Tavares</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0F14}
+a{color:#E6EDF3;text-decoration:none}a:hover{color:#FFFFFF;text-decoration:underline}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 88px">
+
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="https://www.linkedin.com/in/jptavares" target="_blank" rel="noopener" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: #E6EDF3; text-decoration: none">jp.tavares</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px">
+<a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJr}}</a>
+<a href="Pleno.dc.html" style="padding: 12px 14px">{{t.navMid}}</a>
+<a href="Senior.dc.html" style="padding: 12px 14px">{{t.navSr}}</a>
+<a href="Entrevista.dc.html" style="padding: 12px 14px">{{t.navInterview}}</a>
+<a href="https://www.linkedin.com/in/jptavares" target="_blank" rel="noopener" style="padding: 12px 14px; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"></rect><path fill="#FFFFFF" d="M7.1 9.6H4.6V19h2.5V9.6zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.6-1.4-4.2-3.6-4.2-1.3 0-2.2.7-2.6 1.4V9.6h-2.4V19h2.5v-4.9c0-1.3.6-2.2 1.7-2.2 1.1 0 1.6.8 1.6 2.2V19h2.8v-5.4z"></path></svg>{{t.navLinkedin}}</a>
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+</div>
+</div>
+</nav>
+
+<header style="display: flex; flex-direction: column; gap: 24px; max-width: 900px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #9AA7B4">{{t.kicker}}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1.04; letter-spacing: -0.03em">{{t.h1}}</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #B5C0CB; max-width: 760px">{{t.intro}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#evolucao" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #E6EDF3; color: #0B0F14; font-weight: 600; font-size: 15px">{{t.btnTrail}}</a>
+<a href="Senior.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #2A3441; font-weight: 500; font-size: 15px">{{t.btnSenior}}</a>
+</div>
+</header>
+
+<section id="evolucao" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">{{t.trailTitle}}</h2>
+<p style="margin: 0; color: #9AA7B4; font-size: 16px">{{t.trailSub}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+<a href="Junior.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #2DD4BF; text-decoration: none; color: #E6EDF3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2DD4BF">{{t.p1Period}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p1Name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p1Desc}}</span>
+<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p1Arch}}</b></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #0F2A2A; color: #5EEAD4">LogiTrack</span></span>
+<span style="font-weight: 600; font-size: 15px; color: #2DD4BF">{{t.open}}</span>
+</a>
+
+<a href="Pleno.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #FBBF24; text-decoration: none; color: #E6EDF3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FBBF24">{{t.p2Period}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p2Name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p2Desc}}</span>
+<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p2Arch}}</b></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">FinGov</span><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">InvestHub</span></span>
+<span style="font-weight: 600; font-size: 15px; color: #FBBF24">{{t.open}}</span>
+</a>
+
+<a href="Senior.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #A78BFA; text-decoration: none; color: #E6EDF3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A78BFA">{{t.p3Period}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p3Name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p3Desc}}</span>
+<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p3Arch}}</b></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">AuthGuard</span><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">CardFlow</span><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">Sentinela</span></span>
+<span style="font-weight: 600; font-size: 15px; color: #A78BFA">{{t.open}}</span>
+</a>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">{{t.cmpTitle}}</h2>
+<p style="margin: 0; color: #9AA7B4; font-size: 16px">{{t.cmpSub}}</p>
+</div>
+<div style="overflow-x: auto; border: 1px solid #222C38; border-radius: 16px">
+<div style="min-width: 860px; display: flex; flex-direction: column; font-size: 15px; line-height: 1.5">
+<div style="display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); background: #121922">
+<div style="padding: 16px 20px; color: #9AA7B4; font-size: 13px">{{t.thDim}}</div>
+<div style="padding: 16px 20px; color: #2DD4BF; font-weight: 600">{{t.p1Name}}</div>
+<div style="padding: 16px 20px; color: #FBBF24; font-weight: 600">{{t.p2Name}}</div>
+<div style="padding: 16px 20px; color: #A78BFA; font-weight: 600">{{t.p3Name}}</div>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); border-top: 1px solid #222C38">
+<div style="padding: 16px 20px; color: #9AA7B4">{{r.d}}</div>
+<div style="padding: 16px 20px">{{r.j}}</div>
+<div style="padding: 16px 20px">{{r.m}}</div>
+<div style="padding: 16px 20px">{{r.s}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{t.stackTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D3DD">
+<sc-for list="{{skills}}" as="sk" hint-placeholder-count="12"><span style="padding: 6px 12px; border-radius: 8px; background: #1A2330">{{sk}}</span></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{t.eduTitle}}</h2>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600">{{t.edu1}}</b><span style="color: #9AA7B4; font-size: 15px">PUC Minas · 2024</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600">{{t.edu2}}</b><span style="color: #9AA7B4; font-size: 15px">Faculdade Senac · 2021</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600">{{t.langsTitle}}</b><span style="color: #9AA7B4; font-size: 15px">{{t.langsVal}}</span></div>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; border-top: 1px solid #222C38; color: #9AA7B4; font-size: 14px">
+<span>{{t.footer}}</span>
+<a href="https://www.linkedin.com/in/jptavares" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"></rect><path fill="#FFFFFF" d="M7.1 9.6H4.6V19h2.5V9.6zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.6-1.4-4.2-3.6-4.2-1.3 0-2.2.7-2.6 1.4V9.6h-2.4V19h2.5v-4.9c0-1.3.6-2.2 1.7-2.2 1.1 0 1.6.8 1.6 2.2V19h2.8v-5.4z"></path></svg>linkedin.com/in/jptavares</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  getLang() {
+    if (this.state && this.state.lang) return this.state.lang;
+    try {
+      const v = window.localStorage.getItem('jp-portfolio-lang');
+      if (v === 'pt' || v === 'en' || v === 'es') return v;
+    } catch (e) {}
+    return 'pt';
+  }
+
+  setLang(l) {
+    try { window.localStorage.setItem('jp-portfolio-lang', l); } catch (e) {}
+    this.setState({ lang: l });
+  }
+
+  langVals(lang) {
+    const on = { bd: '#E6EDF3', bg: '#1A2330' };
+    const off = { bd: '#2A3441', bg: 'transparent' };
+    const o = {};
+    ['pt', 'en', 'es'].forEach((c) => {
+      const k = c.charAt(0).toUpperCase() + c.slice(1);
+      const s = lang === c ? on : off;
+      o[c + 'Bd'] = s.bd;
+      o[c + 'Bg'] = s.bg;
+      o[c + 'Pressed'] = String(lang === c);
+      o['pick' + k] = () => this.setLang(c);
+    });
+    return o;
+  }
+
+  // resolves a {pt,en,es} object to the current language; anything else is returned as is
+  tr(x, lang) {
+    if (x && typeof x === 'object' && !Array.isArray(x) && x.pt !== undefined) return x[lang] || x.pt;
+    return x;
+  }
+
+  ui() {
+    return {
+      pt: {
+        langLabel: 'Idioma',
+        navJr: 'Júnior', navMid: 'Pleno', navSr: 'Sênior', navInterview: 'Entrevista', navLinkedin: 'LinkedIn',
+        kicker: 'ENGENHEIRO DE SOFTWARE SÊNIOR · 7+ ANOS · PAULISTA/PE',
+        h1: 'De monólitos legados a plataformas distribuídas.',
+        intro: 'Sou João Pedro Tavares da Silva. Construo e modernizo sistemas, com experiência em bancos, seguradoras e setor público, usando Java, Spring Boot, microsserviços e nuvem (AWS e Azure). Aqui cada fase da carreira vira um sistema de referência — com diagrama de arquitetura, código-fonte e infra — para mostrar como meu jeito de desenhar software evoluiu.',
+        btnTrail: 'Ver a evolução', btnSenior: 'Ir direto para o Sênior',
+        trailTitle: 'Evolução',
+        trailSub: 'Três fases, seis sistemas. Abra uma fase e use os ícones Diagrama, Código e Infra de cada sistema.',
+        p1Period: 'FASE 1 · 2018 – 2020', p1Name: 'Júnior',
+        p1Desc: 'Accenture. Manutenção de aplicações legadas de logística e features para serviços financeiros. Aprendi a ler código dos outros antes de escrever o meu.',
+        archLabel: 'Arquitetura:', p1Arch: 'monólito MVC',
+        p2Period: 'FASE 2 · 2020 – 2026', p2Name: 'Pleno',
+        p2Desc: 'Cast Group (promovido a sênior), Ebix (sênior), Itaú Unibanco (pleno) e Bradesco (pleno). APIs REST no setor público, seguros legados, a migração de sistemas de investimento para a AWS e identidade digital migrada para a Azure.',
+        p2Arch: 'APIs + estrangulamento do legado',
+        p3Period: 'FASE 3 · 2026 – HOJE', p3Name: 'Sênior',
+        p3Desc: 'Inter (sênior). Onboarding e habilitação de cartão orientados a eventos, com idempotência, resiliência e observabilidade de ponta a ponta.',
+        p3Arch: 'microsserviços orientados a eventos',
+        open: 'Abrir sistemas →',
+        cmpTitle: 'Como o jeito de desenhar mudou',
+        cmpSub: 'A mesma pergunta — “como eu construo isso?” — respondida em três momentos.',
+        thDim: 'DIMENSÃO',
+        stackTitle: 'Stack', eduTitle: 'Formação',
+        edu1: 'Especialização em Arquitetura de Sistemas Distribuídos',
+        edu2: 'Análise e Desenvolvimento de Sistemas',
+        langsTitle: 'Idiomas', langsVal: 'Português (nativo) · Inglês (intermediário)',
+        footer: 'Os sistemas aqui são reconstruções didáticas: nomes fictícios, nenhum código proprietário.'
+      },
+      en: {
+        langLabel: 'Language',
+        navJr: 'Junior', navMid: 'Mid-level', navSr: 'Senior', navInterview: 'Interview', navLinkedin: 'LinkedIn',
+        kicker: 'SENIOR SOFTWARE ENGINEER · 7+ YEARS · PAULISTA/PE',
+        h1: 'From legacy monoliths to distributed platforms.',
+        intro: 'I am João Pedro Tavares da Silva. I build and modernize systems, with experience in banks, insurers and the public sector, using Java, Spring Boot, microservices and the cloud (AWS and Azure). Here each stage of my career becomes a reference system — with an architecture diagram, source code and infrastructure — to show how my approach to designing software has evolved.',
+        btnTrail: 'See the evolution', btnSenior: 'Jump straight to Senior',
+        trailTitle: 'Evolution',
+        trailSub: 'Three stages, six systems. Open a stage and use the Diagram, Code and Infra icons on each system.',
+        p1Period: 'PHASE 1 · 2018 – 2020', p1Name: 'Junior',
+        p1Desc: 'Accenture. Maintaining legacy logistics applications and building features for financial services. I learned to read other people\'s code before writing my own.',
+        archLabel: 'Architecture:', p1Arch: 'MVC monolith',
+        p2Period: 'PHASE 2 · 2020 – 2026', p2Name: 'Mid-level',
+        p2Desc: 'Cast Group (promoted to senior), Ebix (senior), Itaú Unibanco (mid-level) and Bradesco (mid-level). REST APIs in the public sector, legacy insurance systems, the migration of investment systems to AWS and digital identity migrated to Azure.',
+        p2Arch: 'APIs + legacy strangulation',
+        p3Period: 'PHASE 3 · 2026 – PRESENT', p3Name: 'Senior',
+        p3Desc: 'Inter (senior). Event-driven card onboarding and activation, with idempotency and end-to-end resilience and observability.',
+        p3Arch: 'event-driven microservices',
+        open: 'Open systems →',
+        cmpTitle: 'How my design approach changed',
+        cmpSub: 'The same question — “how do I build this?” — answered at three points in time.',
+        thDim: 'DIMENSION',
+        stackTitle: 'Stack', eduTitle: 'Education',
+        edu1: 'Specialization in Distributed Systems Architecture',
+        edu2: 'Systems Analysis and Development',
+        langsTitle: 'Languages', langsVal: 'Portuguese (native) · English (intermediate)',
+        footer: 'The systems here are didactic reconstructions: fictional names, no proprietary code.'
+      },
+      es: {
+        langLabel: 'Idioma',
+        navJr: 'Júnior', navMid: 'Semi-sénior', navSr: 'Sénior', navInterview: 'Entrevista', navLinkedin: 'LinkedIn',
+        kicker: 'INGENIERO DE SOFTWARE SÉNIOR · 7+ AÑOS · PAULISTA/PE',
+        h1: 'De monolitos heredados a plataformas distribuidas.',
+        intro: 'Soy João Pedro Tavares da Silva. Construyo y modernizo sistemas, con experiencia en bancos, aseguradoras y el sector público, usando Java, Spring Boot, microservicios y nube (AWS y Azure). Aquí cada etapa de mi carrera se convierte en un sistema de referencia — con diagrama de arquitectura, código fuente e infraestructura — para mostrar cómo evolucionó mi forma de diseñar software.',
+        btnTrail: 'Ver la evolución', btnSenior: 'Ir directo a Sénior',
+        trailTitle: 'Evolución',
+        trailSub: 'Tres etapas, seis sistemas. Abre una etapa y usa los íconos Diagrama, Código e Infra de cada sistema.',
+        p1Period: 'FASE 1 · 2018 – 2020', p1Name: 'Júnior',
+        p1Desc: 'Accenture. Mantenimiento de aplicaciones heredadas de logística y funcionalidades para servicios financieros. Aprendí a leer el código de otros antes de escribir el mío.',
+        archLabel: 'Arquitectura:', p1Arch: 'monolito MVC',
+        p2Period: 'FASE 2 · 2020 – 2026', p2Name: 'Semi-sénior',
+        p2Desc: 'Cast Group (promovido a sénior), Ebix (sénior), Itaú Unibanco (semi-sénior) y Bradesco (semi-sénior). APIs REST en el sector público, seguros heredados, la migración de sistemas de inversión a AWS e identidad digital migrada a Azure.',
+        p2Arch: 'APIs + estrangulamiento del sistema heredado',
+        p3Period: 'FASE 3 · 2026 – HOY', p3Name: 'Sénior',
+        p3Desc: 'Inter (sénior). Onboarding y habilitación de tarjetas orientados a eventos, con idempotencia, resiliencia y observabilidad de punta a punta.',
+        p3Arch: 'microservicios orientados a eventos',
+        open: 'Abrir sistemas →',
+        cmpTitle: 'Cómo cambió mi forma de diseñar',
+        cmpSub: 'La misma pregunta — “¿cómo construyo esto?” — respondida en tres momentos.',
+        thDim: 'DIMENSIÓN',
+        stackTitle: 'Stack', eduTitle: 'Formación',
+        edu1: 'Especialización en Arquitectura de Sistemas Distribuidos',
+        edu2: 'Análisis y Desarrollo de Sistemas',
+        langsTitle: 'Idiomas', langsVal: 'Portugués (nativo) · Inglés (intermedio)',
+        footer: 'Los sistemas aquí son reconstrucciones didácticas: nombres ficticios, ningún código propietario.'
+      }
+    };
+  }
+
+  rows() {
+    return [
+      { pt: { d: 'Arquitetura', j: 'Monólito MVC num servidor de aplicação', m: 'APIs REST e estrangulamento gradual do legado', s: 'Microsserviços orientados a eventos' },
+        en: { d: 'Architecture', j: 'MVC monolith on an application server', m: 'REST APIs and gradual strangulation of the legacy system', s: 'Event-driven microservices' },
+        es: { d: 'Arquitectura', j: 'Monolito MVC en un servidor de aplicaciones', m: 'APIs REST y estrangulamiento gradual del sistema heredado', s: 'Microservicios orientados a eventos' } },
+      { pt: { d: 'Dados', j: 'Um Oracle compartilhado, SQL escrito à mão', m: 'Oracle e DB2 com arquivos movidos para S3', s: 'Banco por serviço, Kafka e outbox' },
+        en: { d: 'Data', j: 'One shared Oracle database, hand-written SQL', m: 'Oracle and DB2 with files moved to S3', s: 'Database per service, Kafka and outbox' },
+        es: { d: 'Datos', j: 'Un Oracle compartido, SQL escrito a mano', m: 'Oracle y DB2 con archivos movidos a S3', s: 'Base de datos por servicio, Kafka y outbox' } },
+      { pt: { d: 'Entrega', j: 'Deploy de WAR feito em janela', m: 'Do Jenkins legado ao GitHub Actions + Terraform na AWS; deploy na Azure', s: 'CI/CD com containers e deploy independente por serviço' },
+        en: { d: 'Delivery', j: 'WAR deployments done in maintenance windows', m: 'From legacy Jenkins to GitHub Actions + Terraform on AWS; deployments on Azure', s: 'CI/CD with containers and independent deployment per service' },
+        es: { d: 'Entrega', j: 'Despliegue de WAR en ventana de mantenimiento', m: 'Del Jenkins legado a GitHub Actions + Terraform en AWS; despliegue en Azure', s: 'CI/CD con contenedores y despliegue independiente por servicio' } },
+      { pt: { d: 'Qualidade', j: 'Correção de bugs guiada por chamados', m: 'JUnit, Mockito e MockMvc no dia a dia; segurança com OAuth2 / OIDC', s: 'Idempotência e falhas tratadas desde o desenho' },
+        en: { d: 'Quality', j: 'Bug fixing driven by support tickets', m: 'JUnit, Mockito and MockMvc as daily practice; security with OAuth2 / OIDC', s: 'Idempotency and failures handled from the design' },
+        es: { d: 'Calidad', j: 'Corrección de errores guiada por tickets', m: 'JUnit, Mockito y MockMvc en el día a día; seguridad con OAuth2 / OIDC', s: 'Idempotencia y fallas tratadas desde el diseño' } },
+      { pt: { d: 'Resiliência', j: 'Reinício manual quando algo travava', m: 'Retry pontual e reprocessamento de arquivos', s: 'Fallback, retry com backoff e circuit breaker (Resilience4j) + dead-letter' },
+        en: { d: 'Resilience', j: 'Manual restart when something hung', m: 'Targeted retries and file reprocessing', s: 'Fallback, retry with backoff and circuit breaker (Resilience4j) + dead-letter' },
+        es: { d: 'Resiliencia', j: 'Reinicio manual cuando algo se colgaba', m: 'Reintentos puntuales y reprocesamiento de archivos', s: 'Fallback, reintentos con backoff y circuit breaker (Resilience4j) + dead-letter' } },
+      { pt: { d: 'Observabilidade', j: 'Logs em arquivo no próprio servidor', m: 'Logs centralizados e métricas na AWS', s: 'Métricas, logs e traces ligados por trace id (OpenTelemetry)' },
+        en: { d: 'Observability', j: 'Log files on the server itself', m: 'Centralized logs and metrics on AWS', s: 'Metrics, logs and traces linked by trace id (OpenTelemetry)' },
+        es: { d: 'Observabilidad', j: 'Logs en archivos en el propio servidor', m: 'Logs centralizados y métricas en AWS', s: 'Métricas, logs y trazas enlazados por trace id (OpenTelemetry)' } },
+      { pt: { d: 'Papel no time', j: 'Executar tarefas bem definidas', m: 'Dono de features e de migrações', s: 'Decisões de arquitetura e mentoria' },
+        en: { d: 'Role on the team', j: 'Executing well-defined tasks', m: 'Owner of features and migrations', s: 'Architecture decisions and mentoring' },
+        es: { d: 'Rol en el equipo', j: 'Ejecutar tareas bien definidas', m: 'Responsable de funcionalidades y migraciones', s: 'Decisiones de arquitectura y mentoría' } }
+    ];
+  }
+
+  skillList() {
+    return [
+      'Java', 'Spring Boot', 'Spring MVC', 'Node.js', 'REST',
+      { pt: 'Microsserviços', en: 'Microservices', es: 'Microservicios' },
+      'Kafka', 'AWS', 'Azure', 'Docker', 'Oracle', 'DB2', 'MongoDB', 'Jenkins', 'GitHub Actions', 'Terraform', 'JUnit', 'Mockito', 'Angular', 'Scrum'
+    ];
+  }
+
+  renderVals() {
+    const lang = this.getLang();
+    return {
+      skills: this.skillList().map((x) => this.tr(x, lang)),
+      rows: this.rows().map((r) => this.tr(r, lang)),
+      t: this.ui()[lang],
+      lang: this.langVals(lang)
+    };
+  }
+
+}
+</script>
+</body>
+</html>

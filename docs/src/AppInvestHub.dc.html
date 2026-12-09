@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>InvestHub — aplicação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #E6EDF3; background: #0B0F14; padding: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FBBF24">{{t.title}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB; border: 1px solid #2A3441; border-radius: 999px; padding: 5px 12px">{{t.badge}}</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+
+<div style="flex: 1 1 420px; min-width: 0; background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.routesTitle}}</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="text-align: left; color: #B5C0CB"><th style="padding: 6px 8px; font-weight: 500">{{t.colPath}}</th><th style="padding: 6px 8px; font-weight: 500">{{t.colBackend}}</th><th style="padding: 6px 8px; font-weight: 500">{{t.colSwitch}}</th></tr></thead>
+<tbody>
+<sc-for list="{{routes}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #222C38">
+<td style="padding: 6px 8px; font-family: 'JetBrains Mono', monospace">{{r.path}}</td>
+<td style="padding: 6px 8px; color: #B5C0CB">{{r.backend}}</td>
+<td style="padding: 6px 8px"><button type="button" onClick="{{r.toggle}}" aria-pressed="{{r.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600">{{r.label}}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; color: #B5C0CB; font-size: 12px; margin-bottom: 6px"><span>{{t.meterTitle}}</span><span style="font-family: 'JetBrains Mono', monospace">{{meterText}}</span></div>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="{{meterNow}}" style="height: 10px; background: #1A2330; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{meterPct}}; background: #FBBF24"></div></div>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{t.sendTitle}}</div>
+<div role="group" aria-label="{{t.routeLbl}}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="color: #B5C0CB; font-size: 12px">{{t.routeLbl}}</span>
+<sc-for list="{{pickRoutes}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{p.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="{{t.clientLbl}}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="color: #B5C0CB; font-size: 12px">{{t.clientLbl}}</span>
+<sc-for list="{{pickClients}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font-family: Inter, system-ui, sans-serif; font-size: 13px">{{p.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{send}}" style="min-height: 40px; padding: 8px 18px; border-radius: 10px; border: 0; background: #FBBF24; color: #0B0F14; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 14px">{{t.send}}</button>
+<button type="button" onClick="{{informe}}" style="min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid #FBBF24; background: transparent; color: #FBBF24; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 14px">{{t.informeBtn}}</button>
+</div>
+<div style="background: #070A0E; border: 1px solid #222C38; border-radius: 10px; padding: 12px; min-width: 0; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5">
+<sc-if value="{{noResp}}" hint-placeholder-val="{{ false }}"><div style="color: #B5C0CB; font-family: Inter, system-ui, sans-serif">{{t.respEmpty}}</div></sc-if>
+<sc-if value="{{hasResp}}" hint-placeholder-val="{{ true }}">
+<div style="color: #FBBF24">{{t.backend}}: {{resp.backend}}</div>
+<div style="color: #E6EDF3">{{t.latency}}: {{resp.lat}} ms</div>
+<sc-if value="{{resp.parallel}}" hint-placeholder-val="{{ true }}">
+<div style="color: #E6EDF3">{{t.shadow}}: {{resp.shadowLat}} ms</div>
+<div style="color: {{resp.divColor}}; font-weight: 500">{{t.divergence}}: {{resp.div}}</div>
+<div style="color: {{resp.divColor}}; font-family: Inter, system-ui, sans-serif">{{resp.note}}</div>
+</sc-if>
+<sc-if value="{{resp.legacyOnly}}" hint-placeholder-val="{{ false }}"><div style="color: #B5C0CB; font-family: Inter, system-ui, sans-serif">{{t.noParallel}}</div></sc-if>
+<pre style="margin: 6px 0 0; color: #E6EDF3; white-space: pre-wrap">{{resp.json}}</pre>
+</sc-if>
+</div>
+</div>
+</div>
+
+<sc-if value="{{hasInf}}" hint-placeholder-val="{{ false }}">
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; color: #E6EDF3">{{t.informeTitle}}</div>
+<div style="color: #FBBF24">PutObject {{inf.key}}</div>
+<div style="color: #B5C0CB">{{t.sse}}: AES256 · {{t.size}}: {{inf.size}} · {{inf.start}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<button type="button" onClick="{{download}}" style="min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid #FBBF24; background: #FBBF24; color: #0B0F14; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 13px">{{t.dlBtn}}</button>
+<sc-if value="{{hasUrl}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{useExpired}}" style="min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid #F87171; background: transparent; color: #F87171; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 13px">{{t.expBtn}}</button></sc-if>
+</div>
+<sc-if value="{{hasUrl}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; color: #E6EDF3">{{t.urlTitle}} · <span style="color: #34D399">{{t.expNote}}</span></div>
+<div style="color: #B5C0CB; overflow-wrap: anywhere; word-break: break-all">{{urlText}}</div>
+<div style="color: #B5C0CB; font-family: Inter, system-ui, sans-serif">{{t.urlHint}}</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="background: #070A0E; border: 1px solid #222C38; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{t.logTitle}}</div>
+<button type="button" onClick="{{reset}}" style="min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid #2A3441; background: transparent; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; font-size: 13px">{{t.reset}}</button>
+</div>
+<div style="max-height: 230px; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55">
+<sc-if value="{{noLog}}" hint-placeholder-val="{{ false }}"><div style="color: #B5C0CB; font-family: Inter, system-ui, sans-serif">{{t.logEmpty}}</div></sc-if>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3"><div style="display: flex; gap: 8px; white-space: pre-wrap"><span style="flex: 0 0 auto; color: #FBBF24">[{{l.c}}]</span><span style="min-width: 0; color: #E6EDF3; overflow-wrap: anywhere">{{l.m}}</span></div></sc-for>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1050,"height":900}}'>
+class Component extends DCLogic {
+  ui() {
+    return {
+      pt: { title: 'InvestHub · API Gateway strangler-fig', badge: 'Simulação no navegador · sem backend', routesTitle: 'Rotas do API Gateway', colPath: 'Rota', colBackend: 'Atende', colSwitch: 'Legado ↔ Novo serviço', meterTitle: 'Migração', sendTitle: 'Enviar requisição', routeLbl: 'Rota', clientLbl: 'Cliente', send: 'Enviar', informeBtn: 'Gerar informe de rendimentos 2023', respEmpty: 'Escolha rota e cliente e clique em Enviar.', backend: 'Respondeu', latency: 'Latência', shadow: 'Latência do legado (sombra)', divergence: 'divergência', noParallel: 'Rota ainda no legado: sem execução paralela.', informeTitle: 'Informe de rendimentos 2023', sse: 'SSE', size: 'tamanho', logTitle: 'Log por container', logEmpty: 'Nenhum evento ainda.', reset: 'Reiniciar', c_gw: 'Gateway', c_new: 'Serviço de posições', c_leg: 'Monólito legado', c_lam: 'Gerador de informes', c_s3: 'Armazenamento', c_db2: 'DB2 corporativo', c_cus: 'Custodiante', c_brw: 'Navegador', legacy: 'Legado', newSvc: 'Novo serviço', dlBtn: 'Baixar informe', expBtn: 'Usar URL depois de expirar', urlTitle: 'URL pré-assinada (GET)', expNote: 'expira em 5 min', urlHint: 'O PDF é baixado direto do S3; a API só assina a URL.' },
+      en: { title: 'InvestHub · Strangler-fig API Gateway', badge: 'Browser simulation · no backend', routesTitle: 'API Gateway routes', colPath: 'Route', colBackend: 'Served by', colSwitch: 'Legacy ↔ New service', meterTitle: 'Migration', sendTitle: 'Send request', routeLbl: 'Route', clientLbl: 'Client', send: 'Send', informeBtn: 'Generate 2023 income statement', respEmpty: 'Pick a route and a client, then click Send.', backend: 'Answered by', latency: 'Latency', shadow: 'Legacy latency (shadow)', divergence: 'divergence', noParallel: 'Route still on legacy: no parallel run.', informeTitle: '2023 income statement', sse: 'SSE', size: 'size', logTitle: 'Log per container', logEmpty: 'No events yet.', reset: 'Reset', c_gw: 'Gateway', c_new: 'Positions service', c_leg: 'Legacy monolith', c_lam: 'Statement generator', c_s3: 'Storage', c_db2: 'Corporate DB2', c_cus: 'Custodian', c_brw: 'Browser', legacy: 'Legacy', newSvc: 'New service', dlBtn: 'Download statement', expBtn: 'Use URL after it expires', urlTitle: 'Presigned URL (GET)', expNote: 'expires in 5 min', urlHint: 'The PDF is downloaded straight from S3; the API only signs the URL.' },
+      es: { title: 'InvestHub · API Gateway strangler-fig', badge: 'Simulación en el navegador · sin backend', routesTitle: 'Rutas del API Gateway', colPath: 'Ruta', colBackend: 'Atiende', colSwitch: 'Legado ↔ Nuevo servicio', meterTitle: 'Migración', sendTitle: 'Enviar solicitud', routeLbl: 'Ruta', clientLbl: 'Cliente', send: 'Enviar', informeBtn: 'Generar informe de rendimientos 2023', respEmpty: 'Elige ruta y cliente y haz clic en Enviar.', backend: 'Respondió', latency: 'Latencia', shadow: 'Latencia del legado (sombra)', divergence: 'divergencia', noParallel: 'Ruta aún en el legado: sin ejecución paralela.', informeTitle: 'Informe de rendimientos 2023', sse: 'SSE', size: 'tamaño', logTitle: 'Log por contenedor', logEmpty: 'Ningún evento aún.', reset: 'Reiniciar', c_gw: 'Gateway', c_new: 'Servicio de posiciones', c_leg: 'Monolito legado', c_lam: 'Generador de informes', c_s3: 'Almacenamiento', c_db2: 'DB2 corporativo', c_cus: 'Custodio', c_brw: 'Navegador', legacy: 'Legado', newSvc: 'Nuevo servicio', dlBtn: 'Descargar informe', expBtn: 'Usar URL después de expirar', urlTitle: 'URL prefirmada (GET)', expNote: 'expira en 5 min', urlHint: 'El PDF se descarga directo de S3; la API solo firma la URL.' }
+    };
+  }
+  m(pt, en, es) { return { pt: pt, en: en, es: es }; }
+  tr(x, lang) { return (x && typeof x === 'object' && x.pt !== undefined) ? (x[lang] || x.pt) : x; }
+  hash(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; }
+  routeIds() { return ['posicoes', 'extratos', 'ordens', 'cadastro']; }
+  initRoutes() { return { posicoes: true, extratos: false, ordens: false, cadastro: false }; }
+  clients() {
+    return [
+      { id: 'INV-1042', nome: 'Marina Albuquerque', total: 184250.9, saldo: 18420.55, lanc: 14, ord: 2, perfil: 'MODERATE', ativos: [{ ticker: 'PETR4', qtd: 300 }, { ticker: 'TESOURO-IPCA-2035', qtd: 12 }] },
+      { id: 'INV-2087', nome: 'Rafael Tavares', total: 92310.4, saldo: 6310.2, lanc: 9, ord: 0, perfil: 'CONSERVATIVE', ativos: [{ ticker: 'CDB-INTER-120', qtd: 4 }, { ticker: 'HGLG11', qtd: 85 }] },
+      { id: 'INV-3310', nome: 'Helena Duarte', total: 407880.0, saldo: 31220.75, lanc: 27, ord: 5, perfil: 'AGGRESSIVE', bad: true, ativos: [{ ticker: 'VALE3', qtd: 700 }, { ticker: 'IVVB11', qtd: 150 }] }
+    ];
+  }
+  bodyOf(rid, cl, be) {
+    if (rid === 'posicoes') return { cliente: cl.id, total: cl.total, ativos: cl.ativos };
+    if (rid === 'extratos') return { cliente: cl.id, periodo: '2023-12', saldoDisponivel: (be === 'new' && cl.bad) ? Number((cl.saldo - 18).toFixed(2)) : cl.saldo, lancamentos: cl.lanc };
+    if (rid === 'ordens') return { cliente: cl.id, abertas: cl.ord, ultima: { ativo: cl.ativos[0].ticker, lado: 'BUY', qtd: 100 } };
+    return { cliente: cl.id, nome: cl.nome, perfil: cl.perfil };
+  }
+  sql(rid, id) {
+    const t = { posicoes: 'posicao', extratos: 'lancamento', ordens: 'ordem', cadastro: 'cliente' }[rid];
+    return "SELECT * FROM " + t + " WHERE cliente_id = '" + id + "' FETCH FIRST 50 ROWS ONLY";
+  }
+  pushLog(st, entries) { return entries.concat(st.log || []).slice(0, 60); }
+  toggle(rid) {
+    const st = this.state || {};
+    const routes = Object.assign({}, st.routes || this.initRoutes());
+    routes[rid] = !routes[rid];
+    const to = routes[rid];
+    this.setState({ routes: routes, log: this.pushLog(st, [{ c: 'gw', m: this.m('API Gateway · deploy stage prod · /' + rid + ' → ' + (to ? 'novo serviço' : 'monólito legado'), 'API Gateway · deploy stage prod · /' + rid + ' → ' + (to ? 'new service' : 'legacy monolith'), 'API Gateway · deploy stage prod · /' + rid + ' → ' + (to ? 'nuevo servicio' : 'monolito legado')) }]) });
+  }
+  doSend() {
+    const st = this.state || {};
+    const routes = st.routes || this.initRoutes();
+    const rid = st.selR || 'posicoes';
+    const cl = this.clients().find((c) => c.id === (st.selC || 'INV-1042'));
+    const mig = !!routes[rid];
+    const be = mig ? 'new' : 'leg';
+    const L = [];
+    const add = (c, m) => L.push({ c: c, m: m });
+    const lat = (b) => (b === 'new' ? 90 + this.hash(rid + cl.id + 'N') % 51 : 850 + this.hash(rid + cl.id + 'L') % 351);
+    add('gw', 'GET /' + rid + '?cliente=' + cl.id);
+    add('gw', this.m('Rota /' + rid + ' → ' + (mig ? 'Serviço de posições' : 'Monólito legado') + ' (proxy_pass)', 'Route /' + rid + ' → ' + (mig ? 'Positions service' : 'Legacy monolith') + ' (proxy_pass)', 'Ruta /' + rid + ' → ' + (mig ? 'Servicio de posiciones' : 'Monolito legado') + ' (proxy_pass)'));
+    add(be, mig ? 'Spring Boot: GET /' + rid + ' → JdbcTemplate' : 'Servlet /' + rid + ' → EJB → JDBC');
+    add('db2', this.sql(rid, cl.id));
+    if (rid === 'posicoes') add('cus', 'GET /v2/saldos?cliente=' + cl.id + ' → 200');
+    const resp = { backendKey: be, lat: lat(be), json: JSON.stringify(this.bodyOf(rid, cl, be), null, 2), parallel: false, legacyOnly: !mig };
+    if (mig) {
+      const lb = this.bodyOf(rid, cl, 'leg'), nb = this.bodyOf(rid, cl, 'new');
+      const diff = Object.keys(lb).filter((k) => JSON.stringify(lb[k]) !== JSON.stringify(nb[k]));
+      resp.parallel = true; resp.shadowLat = lat('leg'); resp.div = diff.length;
+      add('gw', this.m('execução paralela: espelhando a requisição para o legado e comparando', 'parallel run: mirroring the request to legacy and comparing', 'ejecución paralela: espejando la solicitud al legado y comparando'));
+      add('leg', this.m('resposta sombra em ' + resp.shadowLat + ' ms', 'shadow response in ' + resp.shadowLat + ' ms', 'respuesta sombra en ' + resp.shadowLat + ' ms'));
+      if (diff.length) {
+        const f = diff[0];
+        resp.diff = f; resp.lv = lb[f]; resp.nv = nb[f];
+        add('gw', this.m('divergência: ' + diff.length + ' · campo ' + f + ' (legado ' + lb[f] + ' ≠ novo ' + nb[f] + ')', 'divergence: ' + diff.length + ' · field ' + f + ' (legacy ' + lb[f] + ' ≠ new ' + nb[f] + ')', 'divergencia: ' + diff.length + ' · campo ' + f + ' (legado ' + lb[f] + ' ≠ nuevo ' + nb[f] + ')'));
+      } else add('gw', 'divergência: 0');
+    }
+    this.setState({ resp: resp, log: this.pushLog(st, L.reverse()) });
+  }
+  doInforme() {
+    const st = this.state || {};
+    const routes = st.routes || this.initRoutes();
+    const cl = this.clients().find((c) => c.id === (st.selC || 'INV-1042'));
+    const n = (st.nInf || 0) + 1;
+    const cold = !st.warm;
+    const rq = this.hash(cl.id + n).toString(16).padStart(8, '0') + '-4c1e';
+    const dur = 300 + this.hash(cl.id + 'd' + n) % 300;
+    const init = 600 + this.hash(cl.id + 'i') % 400;
+    const size = (120 + this.hash(cl.id + 's') % 260) + ' KB';
+    const key = 's3://investhub-informes/informes/2023/' + cl.id + '.pdf';
+    const L = [];
+    const add = (c, m) => L.push({ c: c, m: m });
+    add('lam', cold ? this.m('INIT_START cold start · Init Duration: ' + init + ' ms', 'INIT_START cold start · Init Duration: ' + init + ' ms', 'INIT_START arranque en frío · Init Duration: ' + init + ' ms') : this.m('invocação warm: ambiente reutilizado, sem INIT', 'warm invocation: environment reused, no INIT', 'invocación warm: entorno reutilizado, sin INIT'));
+    add('lam', 'START RequestId: ' + rq + ' Version: $LATEST');
+    add(routes.posicoes ? 'new' : 'leg', 'GET /posicoes?cliente=' + cl.id + ' → 200');
+    add('db2', this.sql('posicoes', cl.id));
+    add('s3', 'PutObject ' + key + ' · SSE AES256 · ' + size);
+    add('lam', 'END RequestId: ' + rq + ' · Duration: ' + dur + ' ms');
+    this.setState({ inf: { key: key, size: size, start: cold ? 'cold start' : 'warm', cid: cl.id }, url: null, warm: true, nInf: n, log: this.pushLog(st, L.reverse()) });
+  }
+  presign(cid) {
+    let sig = '';
+    let h = cid; for (let i = 0; i < 8; i++) { h = this.hash(h + '|sig|' + i).toString(16).padStart(8, '0'); sig += h; }
+    const cred = encodeURIComponent('AKIAIOSFODNN7EXAMPLE/20231215/sa-east-1/s3/aws4_request');
+    return 'https://investhub-informes.s3.sa-east-1.amazonaws.com/informes/2023/' + cid + '.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=' + cred + '&X-Amz-Date=20231215T143000Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=' + sig;
+  }
+  doDownload() {
+    const st = this.state || {};
+    if (!st.inf) return;
+    const url = this.presign(st.inf.cid);
+    const L = [];
+    const add = (c, m) => L.push({ c: c, m: m });
+    add('new', 'GET /v2/informes/2023/url → S3Presigner.presignGetObject (5 min)');
+    add('brw', this.m('GET (URL pré-assinada) → 200 OK · application/pdf · direto do S3, sem passar pela API', 'GET (presigned URL) → 200 OK · application/pdf · straight from S3, not through the API', 'GET (URL prefirmada) → 200 OK · application/pdf · directo desde S3, sin pasar por la API'));
+    this.setState({ url: url, log: this.pushLog(st, L.reverse()) });
+  }
+  doExpired() {
+    const st = this.state || {};
+    if (!st.url) return;
+    this.setState({ log: this.pushLog(st, [{ c: 'brw', m: this.m('GET (URL pré-assinada, após 5 min) → 403 AccessDenied · Request has expired', 'GET (presigned URL, after 5 min) → 403 AccessDenied · Request has expired', 'GET (URL prefirmada, tras 5 min) → 403 AccessDenied · Request has expired') }]) });
+  }
+  doReset() { this.setState({ routes: this.initRoutes(), selR: 'posicoes', selC: 'INV-1042', resp: null, inf: null, url: null, log: [], warm: false, nInf: 0 }); }
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const st = this.state || {};
+    const t = this.ui()[lang];
+    const routes = st.routes || this.initRoutes();
+    const selR = st.selR || 'posicoes';
+    const selC = st.selC || 'INV-1042';
+    const on = { bg: '#FBBF24', bd: '#FBBF24', fg: '#0B0F14' };
+    const off = { bg: 'transparent', bd: '#2A3441', fg: '#E6EDF3' };
+    const n = this.routeIds().filter((r) => routes[r]).length;
+    const r0 = st.resp;
+    let resp = null;
+    if (r0) {
+      const bad = r0.parallel && r0.div > 0;
+      resp = { backend: r0.backendKey === 'new' ? t.c_new : t.c_leg, lat: r0.lat, json: r0.json, parallel: r0.parallel, legacyOnly: r0.legacyOnly, shadowLat: r0.shadowLat, div: r0.div, divColor: bad ? '#F87171' : '#34D399' };
+      if (r0.parallel) resp.note = bad
+        ? this.tr(this.m('Campo ' + r0.diff + ': legado ' + r0.lv + ' ≠ novo ' + r0.nv + '. NÃO vire esta rota ainda.', 'Field ' + r0.diff + ': legacy ' + r0.lv + ' ≠ new ' + r0.nv + '. Do NOT flip this route yet.', 'Campo ' + r0.diff + ': legado ' + r0.lv + ' ≠ nuevo ' + r0.nv + '. NO cambies esta ruta todavía.'), lang)
+        : this.tr(this.m('Respostas idênticas: seguro manter a rota no novo serviço.', 'Identical responses: safe to keep the route on the new service.', 'Respuestas idénticas: seguro mantener la ruta en el nuevo servicio.'), lang);
+    }
+    const log = (st.log || []).map((e) => ({ c: t['c_' + e.c], m: this.tr(e.m, lang) }));
+    const inf = st.inf || { key: '', size: '', start: '' };
+    return {
+      t: t,
+      routes: this.routeIds().map((id) => { const mg = !!routes[id]; const s = mg ? on : off; return { path: '/' + id, backend: mg ? t.c_new : t.c_leg, label: mg ? t.newSvc : t.legacy, pressed: String(mg), bg: s.bg, bd: s.bd, fg: s.fg, toggle: () => this.toggle(id) }; }),
+      pickRoutes: this.routeIds().map((id) => { const s = id === selR ? on : off; return { label: '/' + id, pressed: String(id === selR), bg: s.bg, bd: s.bd, fg: s.fg, pick: () => this.setState({ selR: id }) }; }),
+      pickClients: this.clients().map((c) => { const s = c.id === selC ? on : off; return { label: c.nome, pressed: String(c.id === selC), bg: s.bg, bd: s.bd, fg: s.fg, pick: () => this.setState({ selC: c.id }) }; }),
+      meterText: n + ' / 4', meterNow: n, meterPct: (n * 25) + '%',
+      hasResp: !!resp, noResp: !resp, resp: resp || {},
+      hasInf: !!st.inf, inf: inf, hasUrl: !!(st.inf && st.url), urlText: (st.inf && st.url) ? st.url : '',
+      log: log, noLog: log.length === 0,
+      send: () => this.doSend(), informe: () => this.doInforme(), download: () => this.doDownload(), useExpired: () => this.doExpired(), reset: () => this.doReset()
+    };
+  }
+}
+</script>
+</body>
+</html>

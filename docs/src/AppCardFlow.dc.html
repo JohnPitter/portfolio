@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CardFlow — aplicação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #E6EDF3; background: #0B0F14; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M2 10h20M6 15h4"></path></svg>
+{{t.title}}</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB; border: 1px solid #2A3441; border-radius: 999px; padding: 4px 10px">{{t.badge}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px; color: #A78BFA">{{t.appTitle}}</div>
+<div style="font-size: 13px; color: #B5C0CB" id="cf-lbl">{{t.applicant}}</div>
+<div role="group" aria-labelledby="cf-lbl" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{applicants}}" as="a" hint-placeholder-count="3">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="min-height: 44px; text-align: left; padding: 6px 12px; border-radius: 10px; border: 1px solid {{a.bd}}; background: {{a.bg}}; color: #E6EDF3; font-family: inherit; font-size: 13px; opacity: {{a.op}}">
+<span style="font-weight: 600">{{a.name}}</span> <span style="color: #B5C0CB">· {{a.desc}}</span></button>
+</sc-for>
+</div>
+<button type="button" onClick="{{send}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #A78BFA; color: #0B0F14; font-weight: 600; font-family: inherit; font-size: 14px; opacity: {{sendOp}}">{{t.send}}</button>
+<div style="display: flex; flex-direction: column; gap: 0; padding-top: 4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 30px">
+<span style="width: 14px; height: 14px; border-radius: 999px; background: {{s.dot}}; border: 2px solid {{s.ring}}; flex: none"></span>
+<span style="font-size: 14px; color: {{s.color}}; font-weight: {{s.weight}}">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #B5C0CB">{{t.limitLbl}}: <span style="color: #E6EDF3; font-family: 'JetBrains Mono', monospace">{{limitTxt}}</span></div>
+<button type="button" onClick="{{unlock}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #A78BFA; background: transparent; color: #E6EDF3; font-weight: 600; font-family: inherit; font-size: 14px; opacity: {{unlockOp}}">{{t.unlock}}</button>
+</div>
+
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; color: #B5C0CB">{{t.failures}}</div>
+<button type="button" onClick="{{toggleDup}}" aria-pressed="{{dupPressed}}" style="min-height: 44px; text-align: left; padding: 6px 12px; border-radius: 10px; border: 1px solid {{dupBd}}; background: {{dupBg}}; color: #E6EDF3; font-family: inherit; font-size: 13px">{{t.dup}}</button>
+<button type="button" onClick="{{toggleDown}}" aria-pressed="{{downPressed}}" style="min-height: 44px; text-align: left; padding: 6px 12px; border-radius: 10px; border: 1px solid {{downBd}}; background: {{downBg}}; color: #E6EDF3; font-family: inherit; font-size: 13px">{{t.down}}</button>
+<button type="button" onClick="{{replay}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #2A3441; background: #1A2330; color: #E6EDF3; font-family: inherit; font-size: 13px; opacity: {{replayOp}}">{{t.replay}}</button>
+</div>
+</div>
+
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{next}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #A78BFA; color: #0B0F14; font-weight: 600; font-family: inherit; font-size: 14px; opacity: {{nextOp}}">{{t.next}}</button>
+<button type="button" onClick="{{runAll}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #A78BFA; background: transparent; color: #E6EDF3; font-weight: 600; font-family: inherit; font-size: 14px; opacity: {{nextOp}}">{{t.runAll}}</button>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3441; background: #1A2330; color: #E6EDF3; font-family: inherit; font-size: 14px">{{t.reset}}</button>
+</div>
+<div style="font-size: 13px; color: #B5C0CB; min-height: 18px" aria-live="polite">{{hint}}</div>
+
+<div style="background: #121922; border: 1px solid #222C38; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px; color: #A78BFA">Kafka</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB">propostas.v1</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px">
+<sc-for list="{{chipsP}}" as="c" hint-placeholder-count="2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #1A2330; border: 1px solid #A78BFA; border-radius: 8px; padding: 4px 8px">{{c.type}} · {{c.id}} · {{c.po}}</span></sc-for>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB">cartoes.v1</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px">
+<sc-for list="{{chipsC}}" as="c" hint-placeholder-count="2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #1A2330; border: 1px solid #2DD4BF; border-radius: 8px; padding: 4px 8px">{{c.type}} · {{c.id}} · {{c.po}}</span></sc-for>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB">propostas.v1.dlt</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px">
+<sc-for list="{{chipsD}}" as="c" hint-placeholder-count="1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #1A2330; border: 1px solid #FBBF24; border-radius: 8px; padding: 4px 8px; color: #FBBF24">{{c.type}} · {{c.id}} · {{c.po}} {{c.note}}</span></sc-for>
+</div>
+<div style="font-size: 13px; color: #B5C0CB">{{t.cardsIssued}}: <span style="font-family: 'JetBrains Mono', monospace; color: #E6EDF3; font-size: 15px; font-weight: 600">{{cards}}</span></div>
+</div>
+
+<div style="background: #070A0E; border: 1px solid #222C38; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #B5C0CB">{{t.logTitle}}</div>
+<div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{logs}}" as="l" hint-placeholder-count="4">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere"><span style="color: {{l.color}}; font-weight: 500">[{{l.svc}}]</span> <span style="color: #E6EDF3">{{l.text}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":760}}'>
+class Component extends DCLogic {
+  ui() {
+    return {
+      pt: {
+        title: 'CardFlow — abertura de cartão', badge: 'Simulação no navegador · sem backend',
+        appTitle: 'App do cliente', applicant: 'Escolha o solicitante', send: 'Enviar proposta',
+        limitLbl: 'Limite', unlock: 'Desbloquear cartão', failures: 'Falhas injetadas',
+        dup: 'Reentregar evento duplicado', down: 'Processadora fora do ar', replay: 'Reprocessar DLT',
+        next: 'Próximo evento', runAll: 'Executar tudo', reset: 'Reiniciar', cardsIssued: 'Cartões emitidos',
+        logTitle: 'Log dos serviços', replayed: '(reprocessado)',
+        s1: 'Proposta enviada', s2: 'Em análise', s3: 'Aprovada', s4: 'Cartão emitido', s5: 'Cartão habilitado', sNo: 'Recusada',
+        h0: 'Escolha um solicitante e envie a proposta.', h1: 'Clique em "Próximo evento" para avançar o pipeline.',
+        hDlt: 'Evento na DLT. Desligue "Processadora fora do ar" e reprocesse.', hUnlock: 'Cartão emitido. Desbloqueie no app.', hDone: 'Fluxo concluído.',
+        none: 'sem limite', 
+        names: ['Marina Alves', 'Carlos Souza', 'Rafael Lima'], descs: ['score 780 · limite alto', 'score 640 · limite baixo', 'score 310 · reprovado'],
+        lg: {
+          sub: 'POST /propostas ({0}) → 202 Accepted', subdb: 'db.propostas.insertOne + db.outbox.insertOne (mesma transação)',
+          relay: 'outbox relay publica {0} em propostas.v1 [p{1}@{2}] eventId={3}',
+          cons: 'consome {0} (eventId={1})', bureau: 'GET /bureau/score → score {0}',
+          ok: 'score {0} ≥ 600 → aprova com limite R$ {1}', no: 'score {0} < 600 → recusa',
+          pub: 'publica {0} em {1} [p{2}@{3}] eventId={4}',
+          find: 'db.eventos_processados.findOne({_id: "{0}"}) → null', proc: 'POST /processadora/cartoes → 201 (cartão •••• {0})',
+          fhit: 'db.eventos_processados.findOne({_id: "{0}"}) → {_id: "{0}"}',
+          ins: 'db.eventos_processados.insertOne({_id: "{0}"})', retry: 'processadora 503 — tentativa {0}/3 falhou, backoff {1} ms',
+          dlt: 'tentativas esgotadas → envia {0} para propostas.v1.dlt [p{1}@{2}]',
+          dup: 'evento {0} duplicado, ignorando (nenhum cartão novo)', dupin: 'broker reentrega {0} (at-least-once)',
+          push: 'push enviado: {0}', enable: 'PATCH /processadora/cartoes/{0}/habilitar → 200',
+          rfail: 'reprocessa {0} da DLT: processadora ainda fora do ar — evento segue na DLT', rin: 'reprocessar DLT: reentrega {0} ao consumidor de cartões',
+          p1: 'Proposta recusada. Tente outro perfil.', p2: 'Seu cartão foi emitido. Desbloqueie no app.', p3: 'Cartão habilitado. Pode usar!'
+        }
+      },
+      en: {
+        title: 'CardFlow — card onboarding', badge: 'In-browser simulation · no backend',
+        appTitle: 'Customer app', applicant: 'Pick an applicant', send: 'Submit proposal',
+        limitLbl: 'Limit', unlock: 'Unlock card', failures: 'Injected failures',
+        dup: 'Redeliver duplicate event', down: 'Card processor down', replay: 'Reprocess DLT',
+        next: 'Next event', runAll: 'Run all', reset: 'Reset', cardsIssued: 'Cards issued',
+        logTitle: 'Service log', replayed: '(replayed)',
+        s1: 'Proposal sent', s2: 'Under review', s3: 'Approved', s4: 'Card issued', s5: 'Card enabled', sNo: 'Declined',
+        h0: 'Pick an applicant and submit the proposal.', h1: 'Click "Next event" to advance the pipeline.',
+        hDlt: 'Event is in the DLT. Turn off "Card processor down" and reprocess.', hUnlock: 'Card issued. Unlock it in the app.', hDone: 'Flow complete.',
+        none: 'no limit',
+        names: ['Marina Alves', 'Carlos Souza', 'Rafael Lima'], descs: ['score 780 · high limit', 'score 640 · low limit', 'score 310 · declined'],
+        lg: {
+          sub: 'POST /propostas ({0}) → 202 Accepted', subdb: 'db.propostas.insertOne + db.outbox.insertOne (same transaction)',
+          relay: 'outbox relay publishes {0} to propostas.v1 [p{1}@{2}] eventId={3}',
+          cons: 'consumes {0} (eventId={1})', bureau: 'GET /bureau/score → score {0}',
+          ok: 'score {0} ≥ 600 → approve with limit R$ {1}', no: 'score {0} < 600 → decline',
+          pub: 'publishes {0} to {1} [p{2}@{3}] eventId={4}',
+          find: 'db.eventos_processados.findOne({_id: "{0}"}) → null', proc: 'POST /processadora/cartoes → 201 (card •••• {0})',
+          fhit: 'db.eventos_processados.findOne({_id: "{0}"}) → {_id: "{0}"}',
+          ins: 'db.eventos_processados.insertOne({_id: "{0}"})', retry: 'processor 503 — attempt {0}/3 failed, backoff {1} ms',
+          dlt: 'retries exhausted → sends {0} to propostas.v1.dlt [p{1}@{2}]',
+          dup: 'event {0} duplicate, ignoring (no new card)', dupin: 'broker redelivers {0} (at-least-once)',
+          push: 'push sent: {0}', enable: 'PATCH /processadora/cartoes/{0}/habilitar → 200',
+          rfail: 'replays {0} from DLT: processor still down — event stays in the DLT', rin: 'reprocess DLT: redelivers {0} to the cards consumer',
+          p1: 'Proposal declined. Try another profile.', p2: 'Your card was issued. Unlock it in the app.', p3: 'Card enabled. Ready to use!'
+        }
+      },
+      es: {
+        title: 'CardFlow — alta de tarjeta', badge: 'Simulación en el navegador · sin backend',
+        appTitle: 'App del cliente', applicant: 'Elige al solicitante', send: 'Enviar propuesta',
+        limitLbl: 'Límite', unlock: 'Desbloquear tarjeta', failures: 'Fallos inyectados',
+        dup: 'Reentregar evento duplicado', down: 'Procesadora fuera de servicio', replay: 'Reprocesar DLT',
+        next: 'Siguiente evento', runAll: 'Ejecutar todo', reset: 'Reiniciar', cardsIssued: 'Tarjetas emitidas',
+        logTitle: 'Log de los servicios', replayed: '(reprocesado)',
+        s1: 'Propuesta enviada', s2: 'En análisis', s3: 'Aprobada', s4: 'Tarjeta emitida', s5: 'Tarjeta habilitada', sNo: 'Rechazada',
+        h0: 'Elige un solicitante y envía la propuesta.', h1: 'Haz clic en "Siguiente evento" para avanzar el pipeline.',
+        hDlt: 'Evento en la DLT. Apaga "Procesadora fuera de servicio" y reprocesa.', hUnlock: 'Tarjeta emitida. Desbloquéala en la app.', hDone: 'Flujo completado.',
+        none: 'sin límite',
+        names: ['Marina Alves', 'Carlos Souza', 'Rafael Lima'], descs: ['score 780 · límite alto', 'score 640 · límite bajo', 'score 310 · rechazado'],
+        lg: {
+          sub: 'POST /propostas ({0}) → 202 Accepted', subdb: 'db.propostas.insertOne + db.outbox.insertOne (misma transacción)',
+          relay: 'outbox relay publica {0} en propostas.v1 [p{1}@{2}] eventId={3}',
+          cons: 'consume {0} (eventId={1})', bureau: 'GET /bureau/score → score {0}',
+          ok: 'score {0} ≥ 600 → aprueba con límite R$ {1}', no: 'score {0} < 600 → rechaza',
+          pub: 'publica {0} en {1} [p{2}@{3}] eventId={4}',
+          find: 'db.eventos_processados.findOne({_id: "{0}"}) → null', proc: 'POST /processadora/cartoes → 201 (tarjeta •••• {0})',
+          fhit: 'db.eventos_processados.findOne({_id: "{0}"}) → {_id: "{0}"}',
+          ins: 'db.eventos_processados.insertOne({_id: "{0}"})', retry: 'procesadora 503 — intento {0}/3 falló, backoff {1} ms',
+          dlt: 'reintentos agotados → envía {0} a propostas.v1.dlt [p{1}@{2}]',
+          dup: 'evento {0} duplicado, ignorando (ninguna tarjeta nueva)', dupin: 'broker reentrega {0} (at-least-once)',
+          push: 'push enviado: {0}', enable: 'PATCH /processadora/cartoes/{0}/habilitar → 200',
+          rfail: 'reprocesa {0} desde la DLT: procesadora aún fuera de servicio — el evento sigue en la DLT', rin: 'reprocesar DLT: reentrega {0} al consumidor de tarjetas',
+          p1: 'Propuesta rechazada. Prueba otro perfil.', p2: 'Tu tarjeta fue emitida. Desbloquéala en la app.', p3: 'Tarjeta habilitada. ¡Lista para usar!'
+        }
+      }
+    };
+  }
+
+  init() {
+    return { appI: 0, phase: 'idle', status: 0, events: [], logs: [], off: { p: 0, c: 0, d: 0 }, seq: 0,
+      cards: 0, dup: false, down: false, dlt: null, dltReplayed: false, dupPending: false, decided: '', ev: null };
+  }
+
+  data() {
+    return [
+      { score: 780, limit: 12000, last4: '4821' },
+      { score: 640, limit: 1500, last4: '7305' },
+      { score: 310, limit: 0, last4: '0000' }
+    ];
+  }
+
+  hex(n) { return ((Math.imul(n + 7, 2654435761) >>> 0).toString(16) + '00000000').slice(0, 4); }
+
+  emit(s, topic, type) {
+    const n = s.seq++;
+    const ev = { topic: topic, type: type, id: this.hex(n), part: s.appI % 3, off: s.off[topic]++ };
+    s.events.push(ev);
+    return ev;
+  }
+
+  log(s, svc, k, a) { s.logs.push({ svc: svc, k: k, a: a || [] }); }
+
+  topicName(c) { return c === 'p' ? 'propostas.v1' : (c === 'c' ? 'cartoes.v1' : 'propostas.v1.dlt'); }
+
+  isBlocked(s) { return ['idle', 'notified', 'done', 'dlt'].indexOf(s.phase) >= 0; }
+
+  step(s) {
+    const d = this.data()[s.appI];
+    if (s.phase === 'submitted') {
+      s.ev = this.emit(s, 'p', 'PropostaCriada');
+      this.log(s, 'Onboarding API', 'relay', ['PropostaCriada', s.ev.part, s.ev.off, s.ev.id]);
+      s.phase = 'relayed';
+    } else if (s.phase === 'relayed') {
+      s.status = 2;
+      this.log(s, 'Serviço de análise', 'cons', ['PropostaCriada', s.ev.id]);
+      this.log(s, 'Serviço de análise', 'bureau', [d.score]);
+      s.phase = 'analyzing';
+    } else if (s.phase === 'analyzing') {
+      if (d.limit > 0) {
+        this.log(s, 'Serviço de análise', 'ok', [d.score, d.limit]);
+        s.ev = this.emit(s, 'p', 'PropostaAprovada');
+        s.status = 3;
+        s.decided = 'ok';
+      } else {
+        this.log(s, 'Serviço de análise', 'no', [d.score]);
+        s.ev = this.emit(s, 'p', 'PropostaRecusada');
+        s.status = -1;
+        s.decided = 'no';
+      }
+      this.log(s, 'Serviço de análise', 'pub', [s.ev.type, 'propostas.v1', s.ev.part, s.ev.off, s.ev.id]);
+      s.phase = 'decided';
+    } else if (s.phase === 'decided') {
+      if (s.decided === 'no') {
+        this.log(s, 'Notificações', 'cons', ['PropostaRecusada', s.ev.id]);
+        this.log(s, 'Notificações', 'push', ['@p1']);
+        s.phase = 'done';
+      } else {
+        this.issue(s, s.ev, false);
+      }
+    } else if (s.phase === 'carded') {
+      if (s.dupPending) {
+        this.log(s, 'Serviço de cartões', 'dupin', [s.ev.id]);
+        this.log(s, 'Serviço de cartões', 'fhit', [s.ev.id]);
+        this.log(s, 'Serviço de cartões', 'dup', [s.ev.id]);
+        s.dupPending = false;
+      } else {
+        this.log(s, 'Notificações', 'cons', ['CartaoEmitido', s.cev.id]);
+        this.log(s, 'Notificações', 'push', ['@p2']);
+        s.phase = 'notified';
+      }
+    }
+    return s;
+  }
+
+  issue(s, ev, replay) {
+    const d = this.data()[s.appI];
+    this.log(s, 'Serviço de cartões', 'cons', [ev.type, ev.id]);
+    this.log(s, 'Serviço de cartões', 'find', [ev.id]);
+    if (s.down) {
+      const bo = [500, 1000, 2000];
+      for (let i = 0; i < 3; i++) this.log(s, 'Serviço de cartões', 'retry', [i + 1, bo[i]]);
+      if (replay) {
+        this.log(s, 'Serviço de cartões', 'rfail', [ev.id]);
+        return;
+      }
+      const de = this.emit(s, 'd', 'PropostaAprovada');
+      de.id = ev.id;
+      s.dlt = de;
+      s.dltReplayed = false;
+      this.log(s, 'Serviço de cartões', 'dlt', [ev.id, de.part, de.off]);
+      s.phase = 'dlt';
+      return;
+    }
+    this.log(s, 'Processadora', 'proc', [d.last4]);
+    this.log(s, 'Serviço de cartões', 'ins', [ev.id]);
+    s.cards += 1;
+    s.cev = this.emit(s, 'c', 'CartaoEmitido');
+    this.log(s, 'Serviço de cartões', 'pub', ['CartaoEmitido', 'cartoes.v1', s.cev.part, s.cev.off, s.cev.id]);
+    s.status = 4;
+    s.dupPending = !replay && s.dup;
+    s.phase = 'carded';
+    if (replay) { s.dltReplayed = true; }
+  }
+
+  mutate(fn) {
+    const cur = this.state || {};
+    const s = JSON.parse(JSON.stringify(Object.assign(this.init(), cur)));
+    fn(s);
+    this.setState(s);
+  }
+
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const t = this.ui()[lang];
+    const st = Object.assign(this.init(), this.state || {});
+    const data = this.data();
+    const d = data[st.appI];
+    const fmt = (str, a) => str.replace(/\{(\d)\}/g, (m, i) => String(a[Number(i)]));
+    const svcColor = { 'Onboarding API': '#A78BFA', 'Serviço de análise': '#60A5FA', 'Serviço de cartões': '#2DD4BF', 'Notificações': '#FBBF24', 'Processadora': '#F472B6' };
+    const started = st.phase !== 'idle';
+    const blocked = this.isBlocked(st);
+
+    const applicants = data.map((x, i) => ({
+      name: t.names[i], desc: t.descs[i],
+      pressed: st.appI === i ? 'true' : 'false',
+      bd: st.appI === i ? '#A78BFA' : '#2A3441', bg: st.appI === i ? '#1A2330' : 'transparent',
+      op: started && st.appI !== i ? 0.5 : 1,
+      pick: () => { if (!started) this.mutate((s) => { s.appI = i; }); }
+    }));
+
+    const labels = [t.s1, t.s2, t.s3, t.s4, t.s5];
+    const declined = st.status === -1;
+    const stepDefs = declined ? [t.s1, t.s2, t.sNo] : labels;
+    const reached = declined ? 3 : st.status;
+    const steps = stepDefs.map((lab, i) => {
+      const done = i + 1 <= reached;
+      const cur = i + 1 === reached;
+      const bad = declined && i === 2;
+      return {
+        label: lab,
+        dot: done ? (bad ? '#F87171' : '#A78BFA') : 'transparent',
+        ring: done ? (bad ? '#F87171' : '#A78BFA') : '#2A3441',
+        color: done ? '#E6EDF3' : '#9AA7B4', weight: cur ? 600 : 400
+      };
+    });
+
+    const logs = st.logs.map((l) => {
+      let text = fmt(t.lg[l.k], l.a);
+      text = text.replace(/@(p\d)/g, (m, k) => t.lg[k]);
+      return { svc: l.svc, color: svcColor[l.svc] || '#B5C0CB', text: text };
+    });
+    const chips = (c) => st.events.filter((e) => e.topic === c).map((e) => ({
+      type: e.type, id: e.id, po: 'p' + e.part + '@' + e.off,
+      note: c === 'd' && st.dltReplayed ? t.replayed : ''
+    }));
+
+    let hint = t.h0;
+    if (started) hint = t.h1;
+    if (st.phase === 'dlt') hint = t.hDlt;
+    if (st.phase === 'notified') hint = t.hUnlock;
+    if (st.phase === 'done') hint = t.hDone;
+
+    const canUnlock = st.phase === 'notified';
+    const canReplay = !!st.dlt && !st.dltReplayed && st.phase === 'dlt';
+
+    return {
+      t: t, applicants: applicants, steps: steps, logs: logs,
+      chipsP: chips('p'), chipsC: chips('c'), chipsD: chips('d'),
+      cards: st.cards, hint: hint,
+      limitTxt: st.status >= 3 && d.limit > 0 ? 'R$ ' + d.limit : t.none,
+      sendOp: started ? 0.4 : 1, nextOp: blocked ? 0.4 : 1, unlockOp: canUnlock ? 1 : 0.4, replayOp: canReplay ? 1 : 0.4,
+      dupPressed: st.dup ? 'true' : 'false', dupBd: st.dup ? '#A78BFA' : '#2A3441', dupBg: st.dup ? '#2A2347' : 'transparent',
+      downPressed: st.down ? 'true' : 'false', downBd: st.down ? '#F87171' : '#2A3441', downBg: st.down ? '#3A1F24' : 'transparent',
+      toggleDup: () => this.mutate((s) => { s.dup = !s.dup; }),
+      toggleDown: () => this.mutate((s) => { s.down = !s.down; }),
+      send: () => this.mutate((s) => {
+        if (s.phase !== 'idle') return;
+        s.status = 1; s.phase = 'submitted';
+        this.log(s, 'Onboarding API', 'sub', [t.names[s.appI]]);
+        this.log(s, 'Onboarding API', 'subdb', []);
+      }),
+      next: () => this.mutate((s) => { if (!this.isBlocked(s)) this.step(s); }),
+      runAll: () => this.mutate((s) => { let n = 0; while (!this.isBlocked(s) && n++ < 20) this.step(s); }),
+      unlock: () => this.mutate((s) => {
+        if (s.phase !== 'notified') return;
+        const ev = this.emit(s, 'c', 'CartaoHabilitado');
+        this.log(s, 'Serviço de cartões', 'enable', [this.data()[s.appI].last4]);
+        this.log(s, 'Serviço de cartões', 'pub', ['CartaoHabilitado', 'cartoes.v1', ev.part, ev.off, ev.id]);
+        this.log(s, 'Notificações', 'push', ['@p3']);
+        s.status = 5; s.phase = 'done';
+      }),
+      replay: () => this.mutate((s) => {
+        if (s.phase !== 'dlt' || !s.dlt) return;
+        this.log(s, 'Serviço de cartões', 'rin', [s.dlt.id]);
+        this.issue(s, s.dlt, true);
+      }),
+      reset: () => this.setState(this.init())
+    };
+  }
+}
+</script>
+</body>
+</html>

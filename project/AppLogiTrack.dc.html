@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>LogiTrack — aplicação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #E6EDF3; background: #0B0F14; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path><path d="M12 11v10"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">{{t.title}}</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B5C0CB; border: 1px solid #2A3441; border-radius: 999px; padding: 5px 12px; background: #121922">{{t.badge}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<div style="flex: 1 1 400px; min-width: 0; background: #F3F4F6; color: #1F2937; border-radius: 14px; overflow: hidden; border: 1px solid #2A3441">
+<div style="background: #E5E7EB; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #374151; border-bottom: 1px solid #D1D5DB">{{t.url}}</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #111827">{{t.h1}}</h2>
+
+<div role="group" aria-label="{{t.filterLabel}}" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 40px; padding: 6px 12px; border-radius: 8px; font: 500 13px Inter, sans-serif; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}">{{f.label}} ({{f.count}})</button>
+</sc-for>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid #D1D5DB; border-radius: 8px; background: #FFFFFF">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 300px">
+<thead><tr style="background: #E5E7EB; text-align: left">
+<th style="padding: 8px 12px; font-weight: 600">{{t.colCode}}</th>
+<th style="padding: 8px 12px; font-weight: 600">{{t.colDest}}</th>
+<th style="padding: 8px 12px; font-weight: 600">{{t.colStatus}}</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #E5E7EB">
+<td style="padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{r.code}}</td>
+<td style="padding: 8px 12px">{{r.dest}}</td>
+<td style="padding: 8px 12px"><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.bg}}; color: {{r.fg}}">{{r.label}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px; color: #4B5563; font-size: 13px">{{t.empty}}</div></sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 12px; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px">
+<label for="lt-dest" style="font-size: 13px; font-weight: 600; color: #374151">{{t.destLabel}}</label>
+<select id="lt-dest" value="{{dest}}" onChange="{{onDest}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #9CA3AF; padding: 0 8px; font: 14px Inter, sans-serif; background: #FFFFFF; color: #111827">
+<sc-for list="{{destOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.v}}</option></sc-for>
+</select>
+</div>
+<button type="button" onClick="{{create}}" style="min-height: 40px; padding: 0 18px; border-radius: 8px; border: 1px solid #0F766E; background: #0F766E; color: #FFFFFF; font: 600 14px Inter, sans-serif">{{t.create}}</button>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{runJob}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2DD4BF; background: #2DD4BF; color: #0B0F14; font: 600 14px Inter, sans-serif; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0F14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{t.runJob}}</button>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3441; background: #1A2330; color: #E6EDF3; font: 500 14px Inter, sans-serif">{{t.reset}}</button>
+</div>
+<div style="background: #070A0E; border: 1px solid #222C38; border-radius: 14px; padding: 14px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 15px; margin-bottom: 10px">{{t.logTitle}}</div>
+<div style="display: flex; flex-direction: column-reverse; gap: 8px; max-height: 360px; min-height: 160px; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5">
+<sc-for list="{{logs}}" as="lg" hint-placeholder-count="3">
+<div style="overflow-wrap: anywhere"><span style="color: {{lg.color}}; font-weight: 500">[{{lg.who}}]</span> <span style="color: #E6EDF3">{{lg.msg}}</span><sc-if value="{{lg.hasSql}}" hint-placeholder-val="{{ true }}"><span style="color: #9AA7B4"> → </span><span style="color: #B5C0CB">{{lg.sql}}</span></sc-if></div>
+</sc-for>
+<sc-if value="{{logEmpty}}" hint-placeholder-val="{{ false }}"><div style="color: #9AA7B4">{{t.logEmpty}}</div></sc-if>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":680}}'>
+class Component extends DCLogic {
+  ui() {
+    return {
+      pt: {
+        title: 'LogiTrack', badge: 'Simulação no navegador · sem backend', url: 'localhost:8080/logitrack/remessas', h1: 'Remessas',
+        filterLabel: 'Filtro por status', all: 'Todas', colCode: 'Código', colDest: 'Destino', colStatus: 'Status', empty: 'Nenhuma remessa neste filtro.',
+        destLabel: 'Destino', create: 'Criar', runJob: 'Rodar conciliação (Control-M 02:00)', reset: 'Reiniciar', logTitle: 'Log do servidor',
+        logEmpty: 'Nenhuma operação ainda. Crie uma remessa ou rode o job.',
+        logStart: 'Control-M ordena o job LOGI_CONCILIACAO (02:00) no agente srv-batch-01', logSftp: 'SFTP /entrada/status-20190312.csv · {n} linhas',
+        logNone: 'nenhuma remessa pendente no arquivo, nada a atualizar', logMail: 'alerta de atraso {code} → operacao@logitrack.example',
+        logRows: '{n} linha inserida', logDone: 'conciliação concluída · {n} remessas atualizadas',
+        st: { ABERTA: 'Aberta', EM_TRANSITO: 'Em trânsito', ENTREGUE: 'Entregue', ATRASADA: 'Atrasada' },
+        ct: { web: 'Aplicação web', job: 'Job de conciliação', db: 'Banco de dados', smtp: 'SMTP' }
+      },
+      en: {
+        title: 'LogiTrack', badge: 'In-browser simulation · no backend', url: 'localhost:8080/logitrack/remessas', h1: 'Shipments',
+        filterLabel: 'Filter by status', all: 'All', colCode: 'Code', colDest: 'Destination', colStatus: 'Status', empty: 'No shipments for this filter.',
+        destLabel: 'Destination', create: 'Create', runJob: 'Run reconciliation (Control-M 02:00)', reset: 'Reset', logTitle: 'Server log',
+        logEmpty: 'No operations yet. Create a shipment or run the job.',
+        logStart: 'Control-M orders job LOGI_CONCILIACAO (02:00) on agent srv-batch-01', logSftp: 'SFTP /entrada/status-20190312.csv · {n} lines',
+        logNone: 'no pending shipments in the file, nothing to update', logMail: 'delay alert {code} → operacao@logitrack.example',
+        logRows: '{n} row inserted', logDone: 'reconciliation finished · {n} shipments updated',
+        st: { ABERTA: 'Open', EM_TRANSITO: 'In transit', ENTREGUE: 'Delivered', ATRASADA: 'Delayed' },
+        ct: { web: 'Web application', job: 'Reconciliation job', db: 'Database', smtp: 'SMTP' }
+      },
+      es: {
+        title: 'LogiTrack', badge: 'Simulación en el navegador · sin backend', url: 'localhost:8080/logitrack/remessas', h1: 'Envíos',
+        filterLabel: 'Filtro por estado', all: 'Todos', colCode: 'Código', colDest: 'Destino', colStatus: 'Estado', empty: 'Ningún envío con este filtro.',
+        destLabel: 'Destino', create: 'Crear', runJob: 'Ejecutar conciliación (Control-M 02:00)', reset: 'Reiniciar', logTitle: 'Log del servidor',
+        logEmpty: 'Aún no hay operaciones. Crea un envío o ejecuta el job.',
+        logStart: 'Control-M ordena el job LOGI_CONCILIACAO (02:00) en el agente srv-batch-01', logSftp: 'SFTP /entrada/status-20190312.csv · {n} líneas',
+        logNone: 'ningún envío pendiente en el archivo, nada que actualizar', logMail: 'alerta de retraso {code} → operacao@logitrack.example',
+        logRows: '{n} fila insertada', logDone: 'conciliación terminada · {n} envíos actualizados',
+        st: { ABERTA: 'Abierto', EM_TRANSITO: 'En tránsito', ENTREGUE: 'Entregado', ATRASADA: 'Retrasado' },
+        ct: { web: 'Aplicación web', job: 'Job de conciliación', db: 'Base de datos', smtp: 'SMTP' }
+      }
+    };
+  }
+  initial() {
+    return {
+      filter: 'ALL', dest: 'Recife', seq: 1007, logs: [],
+      ships: [
+        { code: 'LT-1001', dest: 'São Paulo', status: 'ENTREGUE' },
+        { code: 'LT-1002', dest: 'Curitiba', status: 'EM_TRANSITO' },
+        { code: 'LT-1003', dest: 'Salvador', status: 'ABERTA' },
+        { code: 'LT-1004', dest: 'Porto Alegre', status: 'EM_TRANSITO' },
+        { code: 'LT-1005', dest: 'Belo Horizonte', status: 'ABERTA' },
+        { code: 'LT-1006', dest: 'Manaus', status: 'EM_TRANSITO' }
+      ]
+    };
+  }
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const t = this.ui()[lang];
+    const st = Object.assign(this.initial(), this.state || {});
+    const stat = {
+      ABERTA: { bg: '#E5E7EB', fg: '#374151' }, EM_TRANSITO: { bg: '#DBEAFE', fg: '#1E40AF' },
+      ENTREGUE: { bg: '#D1FAE5', fg: '#065F46' }, ATRASADA: { bg: '#FEE2E2', fg: '#991B1B' }
+    };
+    const who = { web: '#2DD4BF', job: '#A78BFA', db: '#FDBA74', smtp: '#F9A8D4' };
+    const keys = ['ALL', 'ABERTA', 'EM_TRANSITO', 'ENTREGUE', 'ATRASADA'];
+    const filters = keys.map((k) => {
+      const on = st.filter === k;
+      return {
+        label: k === 'ALL' ? t.all : t.st[k],
+        count: k === 'ALL' ? st.ships.length : st.ships.filter((s) => s.status === k).length,
+        pressed: String(on), bg: on ? '#0F766E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#374151', bd: on ? '#0F766E' : '#D1D5DB',
+        pick: () => this.setFilter(k)
+      };
+    });
+    const rows = st.ships.filter((s) => st.filter === 'ALL' || s.status === st.filter).map((s) => ({
+      code: s.code, dest: s.dest, label: t.st[s.status], bg: stat[s.status].bg, fg: stat[s.status].fg
+    }));
+    const logs = st.logs.map((e) => {
+      const msg = e.raw ? e.raw : t[e.k].replace('{n}', e.n).replace('{code}', e.code || '');
+      return { who: t.ct[e.c], color: who[e.c], msg: msg, sql: e.sql || '', hasSql: !!e.sql };
+    }).reverse();
+    return {
+      t: t, filters: filters, rows: rows, noRows: rows.length === 0, logs: logs, logEmpty: logs.length === 0,
+      dest: st.dest, destOptions: ['Recife', 'Curitiba', 'Salvador', 'Porto Alegre', 'Goiânia'].map((v) => ({ v: v })),
+      onDest: (e) => this.setState({ dest: e.target.value }),
+      create: () => this.create(), runJob: () => this.runJob(),
+      reset: () => this.setState({ filter: 'ALL', dest: 'Recife', seq: 1007, logs: [], ships: this.initial().ships })
+    };
+  }
+  cur() { return Object.assign(this.initial(), this.state || {}); }
+  push(logs, e) { return logs.concat([e]).slice(-40); }
+  setFilter(k) {
+    const st = this.cur();
+    const where = k === 'ALL' ? '' : " WHERE status = '" + k + "'";
+    this.setState({ filter: k, logs: this.push(st.logs, { c: 'web', raw: 'GET /remessas' + (k === 'ALL' ? '' : '?status=' + k), sql: 'SELECT codigo, destino, status FROM remessa' + where + ' ORDER BY criada_em DESC' }) });
+  }
+  create() {
+    const st = this.cur();
+    const code = 'LT-' + st.seq;
+    let logs = this.push(st.logs, { c: 'web', raw: 'POST /remessas', sql: "INSERT INTO remessa (codigo, destino, status, criada_em) VALUES ('" + code + "', '" + st.dest + "', 'ABERTA', SYSDATE)" });
+    logs = this.push(logs, { c: 'db', k: 'logRows', n: 1, sql: 'COMMIT' });
+    this.setState({ seq: st.seq + 1, ships: st.ships.concat([{ code: code, dest: st.dest, status: 'ABERTA' }]), logs: logs });
+  }
+  runJob() {
+    const st = this.cur();
+    let logs = this.push(st.logs, { c: 'job', k: 'logStart' });
+    const pending = st.ships.filter((s) => s.status === 'ABERTA' || s.status === 'EM_TRANSITO');
+    logs = this.push(logs, { c: 'job', k: 'logSftp', n: pending.length });
+    if (!pending.length) {
+      this.setState({ logs: this.push(logs, { c: 'job', k: 'logNone' }) });
+      return;
+    }
+    const late = pending.filter((s) => s.status === 'EM_TRANSITO').pop();
+    let lateCode = '';
+    const ships = st.ships.map((s) => {
+      let to = null;
+      if (s.status === 'ABERTA') to = 'EM_TRANSITO';
+      else if (s.status === 'EM_TRANSITO') to = (late && late.code === s.code) ? 'ATRASADA' : 'ENTREGUE';
+      if (!to) return s;
+      if (to === 'ATRASADA') lateCode = s.code;
+      logs = this.push(logs, { c: 'job', raw: s.status + ' → ' + to, sql: "UPDATE remessa SET status = '" + to + "' WHERE codigo = '" + s.code + "'" });
+      return { code: s.code, dest: s.dest, status: to };
+    });
+    if (lateCode) logs = this.push(logs, { c: 'smtp', k: 'logMail', code: lateCode });
+    logs = this.push(logs, { c: 'job', k: 'logDone', n: pending.length, sql: 'COMMIT' });
+    this.setState({ ships: ships, logs: logs });
+  }
+}
+</script>
+</body>
+</html>
