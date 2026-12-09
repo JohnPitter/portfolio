@@ -465,6 +465,10 @@ public class EmpenhoApiClient {
         { name: { pt: 'Custodiante', en: 'Custodian', es: 'Custodio' }, desc: { pt: 'Envia arquivos de movimentação diários.', en: 'Sends daily transaction files.', es: 'Envía archivos de movimientos diarios.' } }
       ],
       rels: [
+        { path: { pt: 'Front-end web → Cognito', en: 'Web front-end → Cognito', es: 'Front-end web → Cognito' }, what: { pt: 'Login OAuth2 / OIDC · devolve o JWT', en: 'OAuth2 / OIDC login · returns the JWT', es: 'Login OAuth2 / OIDC · devuelve el JWT' } },
+        { path: { pt: 'API Gateway → Cognito', en: 'API Gateway → Cognito', es: 'API Gateway → Cognito' }, what: { pt: 'Authorizer valida o JWT em cada chamada', en: 'Authorizer validates the JWT on every call', es: 'Authorizer valida el JWT en cada llamada' } },
+        { path: { pt: 'API Gateway → NLB → Serviço de posições', en: 'API Gateway → NLB → Positions service', es: 'API Gateway → NLB → Servicio de posiciones' }, what: { pt: 'VPC Link · instâncias em 2 AZs', en: 'VPC Link · instances in 2 AZs', es: 'VPC Link · instancias en 2 AZs' } },
+        { path: { pt: 'Serviços e gateway → CloudWatch', en: 'Services and gateway → CloudWatch', es: 'Servicios y gateway → CloudWatch' }, what: { pt: 'Logs, métricas e alarmes', en: 'Logs, metrics and alarms', es: 'Logs, métricas y alarmas' } },
         { path: { pt: 'Investidor → API Gateway', en: 'Investor → API Gateway', es: 'Inversionista → API Gateway' }, what: { pt: 'HTTPS', en: 'HTTPS', es: 'HTTPS' } },
         { path: { pt: 'API Gateway → Serviço de posições', en: 'API Gateway → Positions service', es: 'API Gateway → Servicio de posiciones' }, what: { pt: '/v2/posicoes · VPC Link', en: '/v2/posicoes · VPC Link', es: '/v2/posicoes · VPC Link' } },
         { path: { pt: 'API Gateway → Monólito legado', en: 'API Gateway → Legacy monolith', es: 'API Gateway → Monolito legado' }, what: { pt: 'Rotas ainda não migradas', en: 'Routes not yet migrated', es: 'Rutas aún no migradas' } },
@@ -474,35 +478,46 @@ public class EmpenhoApiClient {
         { path: { pt: 'Navegador do investidor → S3', en: 'Investor browser → S3', es: 'Navegador del inversionista → S3' }, what: { pt: 'GET via URL pré-assinada · expira em 5 min', en: 'GET via presigned URL · expires in 5 min', es: 'GET con URL prefirmada · expira en 5 min' } }
       ],
       diagram: {
-        w: 1000, h: 640,
+        w: 1060, h: 830,
         alt: { pt: 'Diagrama de arquitetura do InvestHub', en: 'InvestHub architecture diagram', es: 'Diagrama de arquitectura de InvestHub' },
         groups: [
-          { kind: 'region', x: 290, y: 20, w: 450, h: 590, labelAt: 'bottom', label: 'AWS · sa-east-1' },
-          { kind: 'zone', x: 430, y: 44, w: 260, h: 290, label: 'VPC' },
-          { kind: 'tier', x: 480, y: 68, w: 150, h: 156, label: 'Auto Scaling Group' },
-          { kind: 'tier', x: 770, y: 190, w: 210, h: 300, label: { pt: 'On-premises / legado', en: 'On-premises / legacy', es: 'On-premises / legado' } }
+          { kind: 'region', x: 210, y: 20, w: 610, h: 790, labelAt: 'bottom', label: 'AWS · sa-east-1' },
+          { kind: 'zone', x: 370, y: 60, w: 430, h: 560, label: 'VPC' },
+          { kind: 'tier', x: 540, y: 100, w: 240, h: 470, label: { pt: 'Auto Scaling Group · 2 AZs', en: 'Auto Scaling Group · 2 AZs', es: 'Auto Scaling Group · 2 AZs' } },
+          { kind: 'tier', x: 865, y: 200, w: 190, h: 470, label: { pt: 'On-premises / legado', en: 'On-premises / legacy', es: 'On-premises / legado' } }
         ],
         nodes: [
-          { id: 'inv', icon: 'user', x: 10, y: 220, label: { pt: 'Investidor', en: 'Investor', es: 'Inversionista' } },
-          { id: 'web', icon: 'browser', x: 170, y: 220, label: { pt: 'Front-end web', en: 'Web front-end', es: 'Front-end web' }, sub: 'Angular' },
-          { id: 'gw', icon: 'gateway', x: 330, y: 220, label: 'API Gateway', sub: 'Amazon · REST' },
-          { id: 'pos', icon: 'app', x: 510, y: 100, label: { pt: 'Serviço de posições', en: 'Positions service', es: 'Servicio de posiciones' }, sub: 'Spring Boot · EC2' },
-          { id: 'lam', icon: 'lambda', x: 330, y: 380, label: { pt: 'Gerador de informes', en: 'Statement generator', es: 'Generador de informes' }, sub: 'Lambda · Java' },
-          { id: 's3', icon: 'bucket', x: 560, y: 380, label: { pt: 'Informes', en: 'Statements', es: 'Informes' }, sub: { pt: 'S3 · bucket privado', en: 'S3 · private bucket', es: 'S3 · bucket privado' } },
-          { id: 'cus', icon: 'cloud', x: 842, y: 60, label: { pt: 'Custodiante', en: 'Custodian', es: 'Custodio' }, sub: { pt: 'arquivos diários', en: 'daily files', es: 'archivos diarios' } },
-          { id: 'db2', icon: 'db', x: 842, y: 230, label: { pt: 'DB2 corporativo', en: 'Corporate DB2', es: 'DB2 corporativo' } },
-          { id: 'leg', icon: 'app', x: 842, y: 360, label: { pt: 'Monólito legado', en: 'Legacy monolith', es: 'Monolito legado' }, sub: 'Java EE' }
+          { id: 'inv', icon: 'user', x: 0, y: 330, label: { pt: 'Investidor', en: 'Investor', es: 'Inversionista' } },
+          { id: 'web', icon: 'browser', x: 120, y: 330, label: { pt: 'Front-end web', en: 'Web front-end', es: 'Front-end web' }, sub: 'Angular' },
+          { id: 'cog', icon: 'vault', x: 120, y: 130, label: 'Amazon Cognito', sub: { pt: 'user pool · JWT', en: 'user pool · JWT', es: 'user pool · JWT' } },
+          { id: 'gw', icon: 'gateway', x: 250, y: 330, label: 'API Gateway', sub: { pt: 'REST · stage prod', en: 'REST · prod stage', es: 'REST · stage prod' } },
+          { id: 'cw', icon: 'metrics', x: 250, y: 470, label: 'CloudWatch', sub: { pt: 'logs · métricas · alarmes', en: 'logs · metrics · alarms', es: 'logs · métricas · alarmas' } },
+          { id: 'nlb', icon: 'lb', x: 400, y: 330, label: { pt: 'NLB interno', en: 'Internal NLB', es: 'NLB interno' }, sub: 'VPC Link' },
+          { id: 'pos1', icon: 'app', x: 600, y: 170, label: { pt: 'Serviço de posições', en: 'Positions service', es: 'Servicio de posiciones' }, sub: 'Spring Boot · EC2 · AZ a' },
+          { id: 'pos2', icon: 'app', x: 600, y: 450, label: { pt: 'Serviço de posições', en: 'Positions service', es: 'Servicio de posiciones' }, sub: 'Spring Boot · EC2 · AZ b' },
+          { id: 'eb', icon: 'job', x: 260, y: 640, label: { pt: 'Agendador', en: 'Scheduler', es: 'Programador' }, sub: 'EventBridge' },
+          { id: 'lam', icon: 'lambda', x: 430, y: 640, label: { pt: 'Gerador de informes', en: 'Statement generator', es: 'Generador de informes' }, sub: 'Lambda · Java' },
+          { id: 's3', icon: 'bucket', x: 600, y: 640, label: { pt: 'Informes', en: 'Statements', es: 'Informes' }, sub: { pt: 'S3 · bucket privado', en: 'S3 · private bucket', es: 'S3 · bucket privado' } },
+          { id: 'cus', icon: 'cloud', x: 932, y: 60, label: { pt: 'Custodiante', en: 'Custodian', es: 'Custodio' }, sub: { pt: 'arquivos diários', en: 'daily files', es: 'archivos diarios' } },
+          { id: 'db2', icon: 'db', x: 932, y: 250, label: { pt: 'DB2 corporativo', en: 'Corporate DB2', es: 'DB2 corporativo' }, sub: 'Direct Connect' },
+          { id: 'leg', icon: 'app', x: 932, y: 470, label: { pt: 'Monólito legado', en: 'Legacy monolith', es: 'Monolito legado' }, sub: { pt: 'Java EE · legado', en: 'Java EE · legacy', es: 'Java EE · legado' } }
         ],
         edges: [
           { from: 'inv', to: 'web' },
           { from: 'web', to: 'gw', label: 'HTTPS' },
-          { from: 'gw', to: 'pos', mid: 450, label: '/v2/* · VPC Link' },
-          { from: 'gw', to: 'leg', mid: 755, label: { pt: 'rotas legadas', en: 'legacy routes', es: 'rutas legadas' } },
-          { from: 'pos', to: 'db2', mid: 715, label: { pt: 'JDBC · leitura', en: 'JDBC · read-only', es: 'JDBC · lectura' } },
-          { from: 'pos', to: 'cus', mid: 715 },
+          { from: 'web', to: 'cog', fs: 't', ts: 'b', label: { pt: 'login OAuth2', en: 'OAuth2 login', es: 'login OAuth2' } },
+          { from: 'cog', to: 'gw', fs: 'r', ts: 't', dashed: true, label: { pt: 'valida JWT', en: 'validates JWT', es: 'valida JWT' } },
+          { from: 'gw', to: 'cw', fs: 'b', ts: 't', dashed: true },
+          { from: 'gw', to: 'nlb', label: '/v2/*' },
+          { from: 'nlb', to: 'pos1', mid: 500 },
+          { from: 'nlb', to: 'pos2', mid: 500 },
+          { from: 'gw', to: 'leg', fs: 'r', ts: 'b', via: [{ x: 345, y: 358 }, { x: 345, y: 604 }, { x: 960, y: 604 }] },
+          { from: 'pos1', to: 'db2', mid: 845, label: 'JDBC' },
+          { from: 'pos1', to: 'cus', mid: 845 },
+          { from: 'eb', to: 'lam', label: { pt: 'evento anual', en: 'annual event', es: 'evento anual' } },
           { from: 'lam', to: 's3', label: 'PutObject' },
-          { from: 'pos', to: 's3', fs: 'b', ts: 't', mid: 300, dashed: true, label: { pt: 'assina a URL', en: 'signs the URL', es: 'firma la URL' } },
-          { from: 'web', to: 's3', fs: 'b', ts: 'b', via: [{ x: 198, y: 540 }, { x: 588, y: 540 }], label: { pt: 'URL pré-assinada (5 min)', en: 'Presigned URL (5 min)', es: 'URL prefirmada (5 min)' } }
+          { from: 'pos2', to: 's3', fs: 'b', ts: 't', dashed: true, label: { pt: 'assina a URL (5 min)', en: 'signs the URL (5 min)', es: 'firma la URL (5 min)' } },
+          { from: 'web', to: 's3', fs: 'b', ts: 'b', via: [{ x: 148, y: 775 }, { x: 628, y: 775 }], label: { pt: 'URL pré-assinada (download)', en: 'presigned URL (download)', es: 'URL prefirmada (descarga)' } }
         ]
       },
       tree: `docker-compose.yml

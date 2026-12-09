@@ -83,6 +83,70 @@
     return v.replace(/(^|\/)Main\.dc\.html/, '$1index.html').replace(/\.dc\.html/, '.html');
   }
 
+  /* ---------- tema ---------- */
+  // Os fontes foram desenhados no tema escuro; no tema claro as cores neutras
+  // (e os acentos, que precisam de contraste) são trocadas na hora de renderizar.
+  var LIGHT = {
+    '0B0F14': 'F6F8FA', '121922': 'FFFFFF', '1A2330': 'EEF2F6', '222C38': 'D8DFE6',
+    '2A3441': 'CED6DE', '3A4553': 'BFC8D2', '070A0E': 'F1F4F7', '0E141B': 'EEF2F6',
+    '1C2530': 'E1E7ED', 'E6EDF3': '1B2430', 'C9D3DD': '374151', 'B5C0CB': '4A5666',
+    '9AA7B4': '556170', '8A97A6': '607080', '7D8896': '667384', '5B6B7F': '8794A3',
+    '4A5868': '9AA6B4',
+    '2DD4BF': '0F766E', '5EEAD4': '0F766E', '0F2A2A': 'CCFBF1',
+    'FBBF24': 'B45309', 'FCD34D': 'B45309', '2E2610': 'FEF3C7',
+    'A78BFA': '6D28D9', 'C4B5FD': '6D28D9', '211A3A': 'EDE9FE',
+    'F472B6': 'BE185D'
+  };
+  var HEXRE = /#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?(?![0-9a-fA-F])/g;
+  var THEME_KEY = 'jp-portfolio-theme';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function themePref() {
+    var v = null;
+    try { v = localStorage.getItem(THEME_KEY); } catch (e) {}
+    return v === 'dark' || v === 'system' ? v : 'light';
+  }
+  function themeEff() {
+    var p = themePref();
+    return p === 'system' ? (mq && mq.matches ? 'dark' : 'light') : p;
+  }
+  function tint(str) {
+    if (themeEff() !== 'light' || !str || str.indexOf('#') < 0) return str;
+    return str.replace(HEXRE, function (m, h, a) {
+      var r = LIGHT[h.toUpperCase()];
+      return r ? '#' + r + (a || '') : m;
+    });
+  }
+  var heads = [];   // <style> do helmet: { el, orig }
+  function applyHeads() {
+    heads.forEach(function (h) {
+      var t = tint(h.orig);
+      if (themeEff() === 'light') t = t.replace(/color:\s*#FFFFFF/gi, 'color:#0B0F14');
+      h.el.textContent = t;
+    });
+  }
+  var THEME_CSS =
+    ':root{color-scheme:light}html[data-theme=dark]{color-scheme:dark}' +
+    '.jp-theme{display:flex;gap:4px;align-items:center}' +
+    '.jp-theme-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;cursor:pointer;' +
+    'border:1px solid var(--jp-bd);background:transparent;color:var(--jp-fg)}' +
+    '.jp-theme-btn:hover{background:var(--jp-hv)}' +
+    'html[data-theme-pref=light] .jp-theme-btn[data-theme-set=light],html[data-theme-pref=dark] .jp-theme-btn[data-theme-set=dark],html[data-theme-pref=system] .jp-theme-btn[data-theme-set=system]{background:var(--jp-on);border-color:var(--jp-fg)}' +
+    'html[data-theme=light]{--jp-bd:#CED6DE;--jp-fg:#1B2430;--jp-on:#E1E7ED;--jp-hv:#EEF2F6}' +
+    'html[data-theme=dark]{--jp-bd:#2A3441;--jp-fg:#E6EDF3;--jp-on:#222C38;--jp-hv:#1A2330}';
+  function syncTheme() {
+    var h = document.documentElement;
+    h.setAttribute('data-theme', themeEff());
+    h.setAttribute('data-theme-pref', themePref());
+    applyHeads();
+  }
+  function setTheme(p) {
+    try { localStorage.setItem(THEME_KEY, p); } catch (e) {}
+    syncTheme();
+    Object.keys(insts).forEach(function (k) { insts[k].render(); });
+  }
+  var insts = {}, instSeq = 0;
+
   /* ---------- carregamento ---------- */
   function addHead(html) {
     var t = document.createElement('template');
@@ -93,6 +157,8 @@
       if (seenHead[key]) return;
       seenHead[key] = true;
       document.head.appendChild(n);
+      if (n.tagName === 'STYLE') heads.push({ el: n, orig: n.textContent });
+      if (n.tagName === 'STYLE') applyHeads();
     });
   }
 
@@ -166,6 +232,7 @@
       if (typeof val === 'object') val = name === 'style' ? styleObj(val) : String(val);
       val = String(val);
       if (name === 'href') val = fixHref(val);
+      else if (name === 'style' || name === 'fill' || name === 'stroke' || name === 'stop-color') val = tint(val);
       if (a.namespaceURI) el.setAttributeNS(a.namespaceURI, a.name, val); else el.setAttribute(name, val);
     });
     el.__on = on;
@@ -293,6 +360,7 @@
 
   function unmount(n) {
     if (n.nodeType !== 1) return;
+    if (n.__dc) delete insts[n.__dc.id];
     if (n.__dc && n.__dc.logic.componentWillUnmount) n.__dc.logic.componentWillUnmount();
     for (var c = n.firstChild; c; c = c.nextSibling) unmount(c);
   }
@@ -306,6 +374,7 @@
     if (!this.logic.props) this.logic.props = this.props;
     if (!this.logic.state) this.logic.state = {};
     this.logic.__inst = this;
+    this.id = ++instSeq;
   }
   Inst.prototype.render = function () {
     var vals = this.logic.renderVals() || {};
@@ -314,6 +383,7 @@
     morph(this.host, tmp);
   };
   Inst.prototype.mount = function () {
+    insts[this.id] = this;
     this.render();
     if (this.logic.componentDidMount) this.logic.componentDidMount();
   };
@@ -326,6 +396,18 @@
   };
 
   /* ---------- API ---------- */
+  var st = document.createElement('style');
+  st.textContent = THEME_CSS;
+  document.head.appendChild(st);
+  syncTheme();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-set]');
+    if (b) setTheme(b.getAttribute('data-theme-set'));
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+    if (themePref() === 'system') { syncTheme(); Object.keys(insts).forEach(function (k) { insts[k].render(); }); }
+  });
+
   window.DCLogic = DCLogic;
   window.DCLite = {
     mount: function (name, selector) {
