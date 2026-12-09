@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dashboard do Grafana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="region" aria-label="{{t.region}}" style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #CCCCDC; background: #111217; border: 1px solid #2C3235; border-radius: 14px; overflow: hidden">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #181B1F; border-bottom: 1px solid #2C3235; padding: 10px 14px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9830" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF">Grafana</span>
+<span style="font-size: 13px; color: #9A9AB0">/ {{t.crumb}} /</span>
+<span style="font-size: 13px; color: #CCCCDC; font-weight: 500">{{t.dash}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #73BF69; border: 1px solid #2C3235; border-radius: 4px; padding: 4px 9px; background: #111217">● {{t.live}}</span>
+<span style="font-size: 12px; color: #CCCCDC; border: 1px solid #2C3235; border-radius: 4px; padding: 4px 9px; background: #111217">{{t.range}}</span>
+<span style="font-size: 12px; color: #CCCCDC; border: 1px solid #2C3235; border-radius: 4px; padding: 4px 9px; background: #111217">⟳ {{t.refresh}}</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px 0 14px; font-size: 12px">
+<span style="color: #9A9AB0">{{t.varEnv}}</span><span style="border: 1px solid #2C3235; border-radius: 4px; padding: 3px 9px; background: #181B1F; color: #CCCCDC">{{t.env}}</span>
+<span style="color: #9A9AB0; margin-left: 6px">{{t.varDs}}</span><span style="border: 1px solid #2C3235; border-radius: 4px; padding: 3px 9px; background: #181B1F; color: #CCCCDC">{{t.ds}}</span>
+</div>
+
+<div style="padding: 12px 14px 14px 14px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="background: #181B1F; border: 1px solid #2C3235; border-radius: 4px; padding: 10px 12px 6px 12px; min-width: 0">
+<div style="font-size: 12px; color: #CCCCDC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.label}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; color: {{s.color}}; line-height: 1.3">{{s.value}}<span style="font-size: 14px; font-weight: 500; margin-left: 3px">{{s.unit}}</span></div>
+<svg aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none" style="width: 100%; height: 30px; display: block"><path d="{{s.area}}" fill="{{s.color}}" fill-opacity="0.15" stroke="none"></path><path d="{{s.line}}" fill="none" stroke="{{s.color}}" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+
+<div style="flex: 2 1 420px; min-width: 0; background: #181B1F; border: 1px solid #2C3235; border-radius: 4px; padding: 10px 12px">
+<div style="font-size: 13px; color: #FFFFFF; font-weight: 500; margin-bottom: 6px">{{t.tsTitle}}</div>
+<svg role="img" aria-label="{{t.tsTitle}}" viewBox="0 0 640 210" style="width: 100%; height: auto; display: block">
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="4">
+<line x1="46" x2="632" y1="{{g.y}}" y2="{{g.y}}" stroke="#2C3235" stroke-width="1"></line>
+<text x="40" y="{{g.ty}}" text-anchor="end" font-size="11" fill="#9A9AB0" font-family="JetBrains Mono, monospace">{{g.label}}</text>
+</sc-for>
+<sc-for list="{{xlabels}}" as="x" hint-placeholder-count="5">
+<text x="{{x.x}}" y="204" text-anchor="{{x.anchor}}" font-size="11" fill="#9A9AB0" font-family="JetBrains Mono, monospace">{{x.label}}</text>
+</sc-for>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<path d="{{l.area}}" fill="{{l.color}}" fill-opacity="0.12" stroke="none"></path>
+<path d="{{l.line}}" fill="none" stroke="{{l.color}}" stroke-width="1.6" stroke-linejoin="round"></path>
+</sc-for>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<div style="display: grid; grid-template-columns: minmax(120px, 2fr) 1fr 1fr 1fr; gap: 6px; color: #9A9AB0">
+<span></span><span style="text-align: right">{{t.last}}</span><span style="text-align: right">{{t.max}}</span><span style="text-align: right">{{t.mean}}</span>
+</div>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: minmax(120px, 2fr) 1fr 1fr 1fr; gap: 6px; color: #CCCCDC">
+<span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: {{l.color}}; flex: none"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{l.name}}</span></span>
+<span style="text-align: right">{{l.last}}</span><span style="text-align: right">{{l.maxv}}</span><span style="text-align: right">{{l.mean}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="background: #181B1F; border: 1px solid #2C3235; border-radius: 4px; padding: 10px 12px">
+<div style="font-size: 13px; color: #FFFFFF; font-weight: 500">{{t.gaugeTitle}}</div>
+<svg role="img" aria-label="{{t.gaugeTitle}} {{gauge.text}}" viewBox="0 0 200 118" style="width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto">
+<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#2C3235" stroke-width="16" stroke-linecap="butt" pathLength="100"></path>
+<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="{{gauge.color}}" stroke-width="16" stroke-linecap="butt" pathLength="100" stroke-dasharray="{{gauge.dash}}"></path>
+<text x="100" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="{{gauge.color}}" font-family="Space Grotesk, sans-serif">{{gauge.text}}</text>
+</svg>
+</div>
+
+<div style="background: #181B1F; border: 1px solid #2C3235; border-radius: 4px; padding: 10px 12px; flex: 1">
+<div style="font-size: 13px; color: #FFFFFF; font-weight: 500; margin-bottom: 8px">{{t.barsTitle}}</div>
+<div style="display: flex; flex-direction: column; gap: 9px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="3">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 3px"><span style="color: #CCCCDC">{{b.label}}</span><span style="font-family: 'JetBrains Mono', monospace; color: #9A9AB0">{{b.text}}</span></div>
+<div style="height: 10px; background: #2C3235; border-radius: 2px; overflow: hidden"><div style="height: 10px; width: {{b.pct}}%; background: {{b.color}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="font-size: 12px; color: #9A9AB0">{{t.note}}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"system":{"editor":"string","default":"logitrack"},"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"activity":{"editor":"number","default":0},"$preview":{"width":1080,"height":640}}'>
+class Component extends DCLogic {
+  // Cada sistema: textos [pt, en, es], métricas-base e cores no padrão do Grafana.
+  sys() {
+    const G = '#73BF69', Y = '#F2CC0C', O = '#FF9830', R = '#F2495C', B = '#5794F2', P = '#B877D9';
+    return {
+      logitrack: {
+        ds: 'Prometheus', env: 'prod · srv-app-01',
+        dash: ['LogiTrack · Visão da aplicação', 'LogiTrack · Application overview', 'LogiTrack · Visión de la aplicación'],
+        stats: [
+          { l: ['Requisições HTTP (total)', 'HTTP requests (total)', 'Solicitudes HTTP (total)'], b: 1840, mul: 3, c: B },
+          { l: ['Duração da conciliação', 'Reconciliation duration', 'Duración de la conciliación'], b: 4.2, d: 1, u: 'min', c: G },
+          { l: ['Threads ativas do Tomcat', 'Active Tomcat threads', 'Threads activos de Tomcat'], b: 18, mul: 0.2, u: '/ 200', c: G },
+          { l: ['Remessas atrasadas', 'Delayed shipments', 'Envíos retrasados'], b: 3, th: [5, 10], c: G }
+        ],
+        ts: ['Tráfego da aplicação web', 'Web application traffic', 'Tráfico de la aplicación web'],
+        series: [{ n: ['Requisições/s', 'Requests/s', 'Solicitudes/s'], b: 14, c: B }, { n: ['Consultas SQL/s', 'SQL queries/s', 'Consultas SQL/s'], b: 31, c: O }],
+        gauge: { t: ['Heap da JVM', 'JVM heap', 'Heap de la JVM'], b: 58, u: '%' },
+        bars: { t: ['Pool de conexões JDBC (Oracle)', 'JDBC connection pool (Oracle)', 'Pool de conexiones JDBC (Oracle)'], u: '%', items: [
+          { l: ['em uso', 'in use', 'en uso'], b: 32, c: B }, { l: ['ociosas', 'idle', 'ociosas'], b: 55, c: G }, { l: ['aguardando', 'waiting', 'esperando'], b: 4, c: Y }] }
+      },
+      fingov: {
+        ds: 'Prometheus', env: 'prod · wicket-cluster',
+        dash: ['FinGov · Gestão financeira pública', 'FinGov · Public financial management', 'FinGov · Gestión financiera pública'],
+        stats: [
+          { l: ['Empenhos registrados (total)', 'Commitments recorded (total)', 'Compromisos registrados (total)'], b: 312, mul: 1, c: G },
+          { l: ['Latência p95', 'Latency p95', 'Latencia p95'], b: 420, u: 'ms', th: [800, 1500], c: G, mulb: 0.5 },
+          { l: ['Erros 5xx', '5xx errors', 'Errores 5xx'], b: 0.3, d: 1, u: '%', th: [1, 3], c: G },
+          { l: ['Sessões ativas', 'Active sessions', 'Sesiones activas'], b: 87, mul: 0.5, c: B }
+        ],
+        ts: ['Requisições e consultas', 'Requests and queries', 'Solicitudes y consultas'],
+        series: [{ n: ['Requisições REST/s', 'REST requests/s', 'Solicitudes REST/s'], b: 22, c: B }, { n: ['Consultas Oracle/s', 'Oracle queries/s', 'Consultas Oracle/s'], b: 48, c: O }],
+        gauge: { t: ['Pool de conexões Oracle', 'Oracle connection pool', 'Pool de conexiones Oracle'], b: 46, u: '%' },
+        bars: { t: ['Tempo por camada (p95)', 'Time per layer (p95)', 'Tiempo por capa (p95)'], u: 'ms', max: 250, items: [
+          { l: ['LDAP (login)', 'LDAP (login)', 'LDAP (login)'], b: 35, c: G }, { l: ['Wicket (tela)', 'Wicket (UI)', 'Wicket (pantalla)'], b: 120, c: B },
+          { l: ['API REST', 'REST API', 'API REST'], b: 180, c: P }, { l: ['Oracle', 'Oracle', 'Oracle'], b: 85, c: O }] }
+      },
+      investhub: {
+        ds: 'CloudWatch', env: 'prod · sa-east-1',
+        dash: ['InvestHub · API Gateway e serviços', 'InvestHub · API Gateway and services', 'InvestHub · API Gateway y servicios'],
+        stats: [
+          { l: ['Chamadas no API Gateway (total)', 'API Gateway calls (total)', 'Llamadas en API Gateway (total)'], b: 24300, mul: 5, c: B },
+          { l: ['Latência p95', 'Latency p95', 'Latencia p95'], b: 180, u: 'ms', th: [400, 900], c: G, mulb: 0.4 },
+          { l: ['Erros 5XX', '5XX errors', 'Errores 5XX'], b: 0.2, d: 1, u: '%', th: [1, 3], c: G },
+          { l: ['Informes gerados no S3', 'Statements stored in S3', 'Informes guardados en S3'], b: 4120, mul: 0, c: P }
+        ],
+        ts: ['Rotas atendidas por backend', 'Routes served per backend', 'Rutas atendidas por backend'],
+        series: [{ n: ['Serviço novo (Spring Boot)', 'New service (Spring Boot)', 'Servicio nuevo (Spring Boot)'], b: 31, c: G }, { n: ['Monólito legado', 'Legacy monolith', 'Monolito legado'], b: 18, c: O }],
+        gauge: { t: ['Duração da Lambda de informes', 'Statement Lambda duration', 'Duración de la Lambda de informes'], b: 42, u: '%', text: ['2,1 s', '2.1 s', '2,1 s'] },
+        bars: { t: ['CPU das instâncias do ASG', 'ASG instance CPU', 'CPU de las instancias del ASG'], u: '%', items: [
+          { l: ['EC2 · AZ a', 'EC2 · AZ a', 'EC2 · AZ a'], b: 41, c: B }, { l: ['EC2 · AZ b', 'EC2 · AZ b', 'EC2 · AZ b'], b: 38, c: B }, { l: ['Lambda · concorrência', 'Lambda · concurrency', 'Lambda · concurrencia'], b: 12, c: P }] }
+      },
+      authguard: {
+        ds: 'Prometheus', env: 'prod · azure-brazilsouth',
+        dash: ['AuthGuard · Autorização OAuth2/OIDC', 'AuthGuard · OAuth2/OIDC authorization', 'AuthGuard · Autorización OAuth2/OIDC'],
+        stats: [
+          { l: ['Logins (total)', 'Logins (total)', 'Inicios de sesión (total)'], b: 5200, mul: 4, c: B },
+          { l: ['Sucesso do MFA', 'MFA success', 'Éxito de MFA'], b: 97.8, d: 1, u: '%', c: G },
+          { l: ['Emissão de token p95', 'Token issuance p95', 'Emisión de token p95'], b: 95, u: 'ms', th: [250, 600], c: G, mulb: 0.4 },
+          { l: ['Bloqueios por risco', 'Risk blocks', 'Bloqueos por riesgo'], b: 14, th: [30, 60], c: G }
+        ],
+        ts: ['Autorizações', 'Authorizations', 'Autorizaciones'],
+        series: [{ n: ['Autorizações/s', 'Authorizations/s', 'Autorizaciones/s'], b: 9, c: B }, { n: ['Negadas/s', 'Denied/s', 'Denegadas/s'], b: 0.6, c: R }],
+        gauge: { t: ['Fila de desafios MFA', 'MFA challenge queue', 'Cola de desafíos MFA'], b: 22, u: '%' },
+        bars: { t: ['Decisões por contexto', 'Decisions by context', 'Decisiones por contexto'], u: '%', items: [
+          { l: ['dispositivo conhecido', 'known device', 'dispositivo conocido'], b: 70, c: G }, { l: ['dispositivo novo', 'new device', 'dispositivo nuevo'], b: 20, c: Y }, { l: ['país incomum', 'unusual country', 'país inusual'], b: 7, c: R }] }
+      },
+      cardflow: {
+        ds: 'Prometheus', env: 'prod · k8s-cartoes',
+        dash: ['CardFlow · Eventos e consumers', 'CardFlow · Events and consumers', 'CardFlow · Eventos y consumers'],
+        stats: [
+          { l: ['Eventos processados (total)', 'Events processed (total)', 'Eventos procesados (total)'], b: 9800, mul: 6, c: B },
+          { l: ['Lag do consumer', 'Consumer lag', 'Lag del consumer'], b: 12, u: 'msgs', th: [500, 2000], c: G, mulb: 3 },
+          { l: ['Mensagens na DLQ', 'Messages in DLQ', 'Mensajes en la DLQ'], b: 0, th: [1, 10], c: G },
+          { l: ['Cartões emitidos por hora', 'Cards issued per hour', 'Tarjetas emitidas por hora'], b: 214, mul: 0.5, c: P }
+        ],
+        ts: ['Fluxo de eventos no Kafka', 'Event flow on Kafka', 'Flujo de eventos en Kafka'],
+        series: [{ n: ['Publicados/s', 'Published/s', 'Publicados/s'], b: 38, c: P }, { n: ['Consumidos/s', 'Consumed/s', 'Consumidos/s'], b: 37, c: G }],
+        gauge: { t: ['CPU dos consumers', 'Consumer CPU', 'CPU de los consumers'], b: 44, u: '%' },
+        bars: { t: ['Lag por tópico', 'Lag per topic', 'Lag por tópico'], u: 'msgs', max: 100, items: [
+          { l: ['onboarding', 'onboarding', 'onboarding'], b: 8, c: G }, { l: ['proposta', 'proposal', 'propuesta'], b: 5, c: G }, { l: ['ativação', 'activation', 'activación'], b: 12, c: Y }] }
+      },
+      sentinela: {
+        ds: 'Prometheus · Loki · Tempo', env: 'prod · k8s-observabilidade',
+        dash: ['Sentinela · SLO e resiliência', 'Sentinela · SLO and resilience', 'Sentinela · SLO y resiliencia'],
+        stats: [
+          { l: ['Disponibilidade (SLO 99,9%)', 'Availability (SLO 99.9%)', 'Disponibilidad (SLO 99,9%)'], b: 99.97, d: 2, u: '%', c: G },
+          { l: ['Orçamento de erro restante', 'Error budget remaining', 'Presupuesto de error restante'], b: 82, u: '%', c: G },
+          { l: ['Circuit breakers abertos', 'Open circuit breakers', 'Circuit breakers abiertos'], b: 0, th: [1, 2], c: G },
+          { l: ['Retries por minuto', 'Retries per minute', 'Reintentos por minuto'], b: 6, mul: 0.5, th: [30, 80], c: G }
+        ],
+        ts: ['Latência das requisições', 'Request latency', 'Latencia de las solicitudes'],
+        series: [{ n: ['p50 (ms)', 'p50 (ms)', 'p50 (ms)'], b: 80, c: G }, { n: ['p99 (ms)', 'p99 (ms)', 'p99 (ms)'], b: 310, c: Y }],
+        gauge: { t: ['Orçamento de erro consumido (30 d)', 'Error budget consumed (30 d)', 'Presupuesto de error consumido (30 d)'], b: 18, u: '%' },
+        bars: { t: ['Latência por dependência (p95)', 'Latency per dependency (p95)', 'Latencia por dependencia (p95)'], u: 'ms', max: 500, items: [
+          { l: ['serviço de risco', 'risk service', 'servicio de riesgo'], b: 210, c: B }, { l: ['antifraude', 'anti-fraud', 'antifraude'], b: 340, c: O }, { l: ['cadastro', 'registry', 'registro'], b: 95, c: G }] }
+      }
+    };
+  }
+  ui() {
+    return {
+      pt: { region: 'Dashboard do Grafana', crumb: 'Dashboards', live: 'ao vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'ambiente', varDs: 'fonte de dados', last: 'último', max: 'máx', mean: 'média',
+        note: 'Dashboard simulado no navegador: os números são sintéticos e reagem às ações da demonstração acima (cada operação gera um pico).' },
+      en: { region: 'Grafana dashboard', crumb: 'Dashboards', live: 'live', range: 'Last 90 s', refresh: '1.5 s', varEnv: 'environment', varDs: 'data source', last: 'last', max: 'max', mean: 'mean',
+        note: 'Dashboard simulated in the browser: the numbers are synthetic and react to the actions in the demo above (each operation causes a spike).' },
+      es: { region: 'Dashboard de Grafana', crumb: 'Dashboards', live: 'en vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'entorno', varDs: 'fuente de datos', last: 'último', max: 'máx', mean: 'media',
+        note: 'Dashboard simulado en el navegador: los números son sintéticos y reaccionan a las acciones de la demostración de arriba (cada operación genera un pico).' }
+    };
+  }
+  N() { return 60; }
+  noise(i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+  val(b, k, i) { return b * (1 + 0.12 * Math.sin(i / 7 + k * 2) + 0.2 * (this.noise(i, k) - 0.5)); }
+  sysCfg() { return this.sys()[this.props.system] || this.sys().logitrack; }
+  init() {
+    const cfg = this.sysCfg(), N = this.N(), i = 400;
+    return { i: i, burst: 0, lastAct: this.props.activity || 0,
+      s: cfg.series.map((s, k) => { const a = []; for (let j = 0; j < N; j++) a.push(this.val(s.b, k, i - N + 1 + j)); return a; }) };
+  }
+  cur() { return this.state && this.state.s ? this.state : this.init(); }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1500); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  tick() {
+    const st = this.cur(), cfg = this.sysCfg(), act = this.props.activity || 0;
+    const i = st.i + 1;
+    const burst = act > st.lastAct ? 1 : (act < st.lastAct ? 0 : st.burst * 0.6);
+    const s = st.s.map((arr, k) => arr.slice(1).concat([this.val(cfg.series[k].b, k, i) * (1 + burst * 0.5 * (k === 0 ? 1 : 0.7))]));
+    this.setState({ i: i, burst: burst, lastAct: act, s: s });
+  }
+  fmt(v, d, lang) {
+    const loc = lang === 'en' ? 'en-US' : (lang === 'es' ? 'es-ES' : 'pt-BR');
+    return v.toLocaleString(loc, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+  path(vals, x0, x1, y0, y1, max) {
+    const n = vals.length;
+    const pts = vals.map((v, j) => [x0 + (x1 - x0) * j / (n - 1), y1 - (y1 - y0) * Math.min(v / max, 1)]);
+    const line = pts.map((p, j) => (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    return { line: line, area: line + ' L' + x1 + ' ' + y1 + ' L' + x0 + ' ' + y1 + ' Z' };
+  }
+  renderVals() {
+    const lang = ['pt', 'en', 'es'].includes(this.props.locale) ? this.props.locale : 'pt';
+    const li = ['pt', 'en', 'es'].indexOf(lang);
+    const cfg = this.sysCfg(), st = this.cur(), act = this.props.activity || 0, i = st.i;
+    const G = '#73BF69', Y = '#F2CC0C', R = '#F2495C';
+    const f = (v, d) => this.fmt(v, d, lang);
+    const t = Object.assign({}, this.ui()[lang], { dash: cfg.dash[li], tsTitle: cfg.ts[li], gaugeTitle: cfg.gauge.t[li], barsTitle: cfg.bars.t[li], ds: cfg.ds, env: cfg.env });
+
+    const stats = cfg.stats.map((s, j) => {
+      const wob = s.mul !== undefined ? 1 : 1 + 0.03 * Math.sin(i / 5 + j);
+      let v = s.b * wob + (s.mul || 0) * act + st.burst * (s.mulb || 0) * s.b;
+      if (s.b >= 1000 && !s.d) v = Math.round(v);
+      const color = s.th ? (v >= s.th[1] ? R : (v >= s.th[0] ? Y : G)) : s.c;
+      const sp = []; for (let m = 0; m < 24; m++) sp.push(this.val(s.b, j + 10, i - 23 + m) + (s.mul ? m * 0.002 * s.b : 0));
+      const mx = Math.max.apply(null, sp) * 1.1, mn = Math.min.apply(null, sp) * 0.9;
+      const p = this.path(sp.map((x) => x - mn), 0, 100, 4, 28, mx - mn || 1);
+      return { label: s.l[li], value: f(v, s.d || 0), unit: s.u || '', color: color, line: p.line, area: p.area.replace(/ L100 28 L0 28 Z$/, ' L100 30 L0 30 Z') };
+    });
+
+    const all = st.s.reduce((a, arr) => a.concat(arr), []);
+    const rawMax = Math.max.apply(null, all) * 1.2;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawMax)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m * 4 >= rawMax) / 1;
+    const yMax = step * 4;
+    const dec = yMax < 8 ? 1 : 0;
+    const grid = [0, 1, 2, 3, 4].map((g) => { const y = 180 - 160 * g / 4; return { y: y, ty: y + 4, label: f(step * g, dec) }; });
+    const now = Date.now(), N = this.N();
+    const xlabels = [0, 1, 2, 3, 4].map((q) => {
+      const d = new Date(now - (N - 1) * 1500 * (1 - q / 4));
+      const pad = (n) => (n < 10 ? '0' : '') + n;
+      return { x: 46 + 586 * q / 4, anchor: q === 0 ? 'start' : (q === 4 ? 'end' : 'middle'), label: pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) };
+    });
+    const lines = cfg.series.map((s, k) => {
+      const arr = st.s[k], p = this.path(arr, 46, 632, 20, 180, yMax);
+      const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+      return { name: s.n[li], color: s.c, line: p.line, area: p.area, last: f(arr[arr.length - 1], dec + 1), maxv: f(Math.max.apply(null, arr), dec + 1), mean: f(mean, dec + 1) };
+    });
+
+    const gb = cfg.gauge.b * (1 + 0.04 * Math.sin(i / 6)) + st.burst * cfg.gauge.b * 0.25;
+    const gp = Math.max(0, Math.min(gb, 100));
+    const gauge = { dash: gp.toFixed(1) + ' 100', color: gp >= 85 ? R : (gp >= 70 ? Y : G), text: cfg.gauge.text ? cfg.gauge.text[li] : f(gp, 0) + cfg.gauge.u };
+
+    const bm = cfg.bars.max || 100;
+    const bars = cfg.bars.items.map((b, j) => {
+      const v = b.b * (1 + 0.06 * Math.sin(i / 5 + j)) + (j === 0 ? st.burst * b.b * 0.2 : 0);
+      return { label: b.l[li], text: f(v, 0) + (cfg.bars.u === '%' ? '%' : ' ' + cfg.bars.u), pct: Math.max(2, Math.min(v / bm * 100, 100)).toFixed(1), color: b.c };
+    });
+
+    return { t: t, stats: stats, grid: grid, xlabels: xlabels, lines: lines, gauge: gauge, bars: bars };
+  }
+}
+</script>
+</body>
+</html>

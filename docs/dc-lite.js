@@ -134,6 +134,44 @@
     'html[data-theme-pref=light] .jp-theme-btn[data-theme-set=light],html[data-theme-pref=dark] .jp-theme-btn[data-theme-set=dark],html[data-theme-pref=system] .jp-theme-btn[data-theme-set=system]{background:var(--jp-on);border-color:var(--jp-fg)}' +
     'html[data-theme=light]{--jp-bd:#CED6DE;--jp-fg:#1B2430;--jp-on:#E1E7ED;--jp-hv:#EEF2F6}' +
     'html[data-theme=dark]{--jp-bd:#2A3441;--jp-fg:#E6EDF3;--jp-on:#222C38;--jp-hv:#1A2330}';
+  // Animações: entrada ao rolar, fade ao inserir conteúdo novo, transições e fluxo nas setas tracejadas.
+  var ANIM_CSS =
+    '@media (prefers-reduced-motion:no-preference){' +
+    '@keyframes jp-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}' +
+    '@keyframes jp-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
+    '@keyframes jp-dash{to{stroke-dashoffset:-14}}' +
+    '@keyframes jp-pulse{0%,100%{opacity:1}50%{opacity:.35}}' +
+    'html{scroll-behavior:smooth}' +
+    'body{transition:background-color .35s ease,color .35s ease}' +
+    'a,button{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .18s ease}' +
+    'button:not(:disabled):active{transform:scale(.96)}' +
+    'main a[href$=".html"]:hover,section a[href$=".html"]:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.14)}' +
+    'h1{animation:jp-rise .7s cubic-bezier(.2,.7,.2,1) both}' +
+    'header p,header>div{animation:jp-rise .7s cubic-bezier(.2,.7,.2,1) .12s both}' +
+    '.jp-in{animation:jp-fade .38s ease both}' +
+    'svg[role=img]:not([viewBox^="0 0 200"]) path[stroke-dasharray]{animation:jp-dash 1s linear infinite}' +
+    '@supports (animation-timeline:view()){' +
+    'article,section>div,h2{animation:jp-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}' +
+    '}';
+  var animReady = false;
+  function startAnim() {
+    var st = document.createElement('style');
+    st.textContent = ANIM_CSS;
+    document.head.appendChild(st);
+    if (!window.MutationObserver || !(window.matchMedia && matchMedia('(prefers-reduced-motion:no-preference)').matches)) return;
+    setTimeout(function () { animReady = true; }, 900);
+    new MutationObserver(function (list) {
+      if (!animReady) return;
+      list.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1 || !n.classList || n.namespaceURI !== 'http://www.w3.org/1999/xhtml') return;
+          if (/^(TEMPLATE|STYLE|SCRIPT|LINK|OPTION|TR|TD|TH|TBODY|THEAD)$/.test(n.tagName)) return;
+          n.classList.add('jp-in');
+          n.addEventListener('animationend', function () { n.classList.remove('jp-in'); }, { once: true });
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   function syncTheme() {
     var h = document.documentElement;
     h.setAttribute('data-theme', themeEff());
@@ -252,7 +290,7 @@
           var kind = node.getAttribute('data-sc');
           if (kind === 'if') {
             var c = WHOLE.exec(node.getAttribute('value') || '');
-            if (c && lookup(c[1], scope)) renderNodes(node.content.childNodes, scope, parent);
+            if (c && lookup(c[1], scope)) renderNodes((node.content || node).childNodes, scope, parent);
           } else if (kind === 'for') {
             var lm = WHOLE.exec(node.getAttribute('list') || '');
             var list = (lm && lookup(lm[1], scope)) || [];
@@ -261,7 +299,7 @@
               var s2 = Object.create(scope);
               s2[as] = list[k];
               s2.$index = k;
-              renderNodes(node.content.childNodes, s2, parent);
+              renderNodes((node.content || node).childNodes, s2, parent);
             }
           } else if (kind === 'import') {
             var host = document.createElement('div');
@@ -400,6 +438,7 @@
   st.textContent = THEME_CSS;
   document.head.appendChild(st);
   syncTheme();
+  startAnim();
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-theme-set]');
     if (b) setTheme(b.getAttribute('data-theme-set'));

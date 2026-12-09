@@ -42,7 +42,18 @@ for (const f of fs.readdirSync(srcDir)) {
 }
 fs.copyFileSync(path.join(__dirname, 'dc-lite.js'), path.join(out, 'dc-lite.js'));
 fs.copyFileSync(path.join(__dirname, 'favicon.svg'), path.join(out, 'favicon.svg'));
+fs.copyFileSync(path.join(__dirname, 'og.png'), path.join(out, 'og.png'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
+
+const SITE = 'https://johnpitter.github.io/portfolio/';
+// Descrições curtas: o WhatsApp corta o texto do link em ~100 caracteres.
+const META = {
+  Main: { t: 'João Pedro Tavares · Engenheiro de Software Sênior', d: '7+ anos em bancos, seguradoras e setor público. Java, Spring Boot, microsserviços, AWS e Azure.' },
+  Junior: { t: 'Fase 1 · Júnior · João Pedro Tavares', d: 'Monólito MVC e jobs em lote: o LogiTrack, com diagrama, código, infra e demo.' },
+  Pleno: { t: 'Fase 2 · Pleno · João Pedro Tavares', d: 'APIs REST e migração do legado para a nuvem: FinGov, InvestHub e AuthGuard, com demo.' },
+  Senior: { t: 'Fase 3 · Sênior · João Pedro Tavares', d: 'Eventos, resiliência e observabilidade: CardFlow e Sentinela, com diagrama, código e demo.' },
+  Entrevista: { t: 'Perguntas de entrevista (STAR) · João Pedro Tavares', d: 'Projeto mais difícil, maior aprendizado e legado: respostas no método STAR com exemplos reais.' }
+};
 
 for (const [name, file] of Object.entries(pages)) {
   const text = fs.readFileSync(path.join(srcDir, name + '.dc.html'), 'utf8');
@@ -51,13 +62,25 @@ for (const [name, file] of Object.entries(pages)) {
   const helmet = (/<helmet>([\s\S]*?)<\/helmet>/.exec(text) || [, ''])[1];
   const links = (helmet.match(/<link[^>]*>/g) || []).join('\n');
   const style = (helmet.match(/<style>[\s\S]*?<\/style>/g) || []).join('\n');
+  const info = META[name] || META.Main;
+  const ogTitle = info.t, desc = info.d;
   const html = `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Portfólio de João Pedro Tavares da Silva: a evolução de Júnior a Sênior em sistemas de referência com diagrama, código-fonte, infra e aplicação.">
+<meta name="description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="João Pedro Tavares">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${ogTitle}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}${file === 'index' ? '' : file + '.html'}">
+<meta property="og:image" content="${SITE}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>${title}</title>
 <script>(function(){var p='light';try{p=localStorage.getItem('jp-portfolio-theme')||'light'}catch(e){}var d=p==='dark'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.style.background=d?'#0B0F14':'#F6F8FA'})()</script>
 ${links}

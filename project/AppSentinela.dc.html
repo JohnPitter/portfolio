@@ -108,6 +108,7 @@ body{margin:0}
 </div>
 
 </div>
+<dc-import name="Grafana" system="sentinela" locale="{{lang}}" activity="{{activity}}" hint-size="100%,620px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":900}}'>
@@ -356,6 +357,7 @@ class Component extends DCLogic {
     const logs = st.logs.map((l) => ({ c: l.c, color: compColor[l.c] || '#B5C0CB', text: fmt(t.lg[l.k], l.a) }));
 
     return {
+      lang: lang, activity: (st.logs || []).length,
       t: t, latOpts: seg([200, 1000, 3000], 'lat', ' ms'), errOpts: seg([0, 20, 60], 'err', '%'),
       states: states, counters: counters, red: red,
       budgetTxt: rem + '%', burnTxt: burn + '×', budgetNow: rem, budgetW: rem + '%',

@@ -100,6 +100,7 @@ body{margin:0}
 </div>
 </div>
 </div>
+<dc-import name="Grafana" system="fingov" locale="{{lang}}" activity="{{activity}}" hint-size="100%,620px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":900}}'>
@@ -199,6 +200,7 @@ class Component extends DCLogic {
     const file = st.file;
     const actColor = { EMPENHO_CRIADO: '#2DD4BF', EMPENHO_REJEITADO: '#F87171', REMESSA_TESOURO: '#F9A8D4' };
     return {
+      lang: lang, activity: (st.audit || []).length,
       t: t, sel: st.sel, valStr: st.valRaw,
       dotOptions: ids.map((id) => ({ id: id, text: id + ' · ' + t.names[id] + ' · ' + money(st.bal[id], 2) })),
       onDot: (e) => this.setState({ sel: e.target.value }),

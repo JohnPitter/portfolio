@@ -101,6 +101,7 @@ body{margin:0}
 </div>
 </div>
 
+<dc-import name="Grafana" system="investhub" locale="{{lang}}" activity="{{activity}}" hint-size="100%,620px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1050,"height":900}}'>
@@ -237,6 +238,7 @@ class Component extends DCLogic {
     const log = (st.log || []).map((e) => ({ c: t['c_' + e.c], m: this.tr(e.m, lang) }));
     const inf = st.inf || { key: '', size: '', start: '' };
     return {
+      lang: lang, activity: (st.log || []).length,
       t: t,
       routes: this.routeIds().map((id) => { const mg = !!routes[id]; const s = mg ? on : off; return { path: '/' + id, backend: mg ? t.c_new : t.c_leg, label: mg ? t.newSvc : t.legacy, pressed: String(mg), bg: s.bg, bd: s.bd, fg: s.fg, toggle: () => this.toggle(id) }; }),
       pickRoutes: this.routeIds().map((id) => { const s = id === selR ? on : off; return { label: '/' + id, pressed: String(id === selR), bg: s.bg, bd: s.bd, fg: s.fg, pick: () => this.setState({ selR: id }) }; }),

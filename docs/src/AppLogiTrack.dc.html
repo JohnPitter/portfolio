@@ -85,6 +85,7 @@ body{margin:0}
 </div>
 
 </div>
+<dc-import name="Grafana" system="logitrack" locale="{{lang}}" activity="{{activity}}" hint-size="100%,620px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1080,"height":680}}'>
@@ -166,6 +167,7 @@ class Component extends DCLogic {
       return { who: t.ct[e.c], color: who[e.c], msg: msg, sql: e.sql || '', hasSql: !!e.sql };
     }).reverse();
     return {
+      lang: lang, activity: (st.logs || []).length,
       t: t, filters: filters, rows: rows, noRows: rows.length === 0, logs: logs, logEmpty: logs.length === 0,
       dest: st.dest, destOptions: ['Recife', 'Curitiba', 'Salvador', 'Porto Alegre', 'Goiânia'].map((v) => ({ v: v })),
       onDest: (e) => this.setState({ dest: e.target.value }),
