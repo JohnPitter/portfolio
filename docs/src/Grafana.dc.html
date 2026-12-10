@@ -13,6 +13,12 @@
 body{margin:0}
 </style>
 </helmet>
+<div style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{expanded}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #2C3235; background: #181B1F; color: #E6EDF3; font: 600 14px Inter, sans-serif; cursor: pointer; text-align: left">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9830" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path></svg>{{toggleLabel}}</span>
+<span aria-hidden="true" style="font-size: 12px; color: #9A9AB0">{{chevron}}</span>
+</button>
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
 <div role="region" aria-label="{{t.region}}" style="width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #CCCCDC; background: #111217; border: 1px solid #2C3235; border-radius: 14px; overflow: hidden">
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #181B1F; border-bottom: 1px solid #2C3235; padding: 10px 14px">
@@ -104,6 +110,8 @@ body{margin:0}
 
 <div style="font-size: 12px; color: #9A9AB0">{{t.note}}</div>
 </div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"system":{"editor":"string","default":"logitrack"},"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"activity":{"editor":"number","default":0},"$preview":{"width":1080,"height":640}}'>
@@ -207,11 +215,11 @@ class Component extends DCLogic {
   }
   ui() {
     return {
-      pt: { region: 'Dashboard do Grafana', crumb: 'Dashboards', live: 'ao vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'ambiente', varDs: 'fonte de dados', last: 'último', max: 'máx', mean: 'média',
+      pt: { show: 'Mostrar dashboard do Grafana', hide: 'Ocultar dashboard do Grafana', region: 'Dashboard do Grafana', crumb: 'Dashboards', live: 'ao vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'ambiente', varDs: 'fonte de dados', last: 'último', max: 'máx', mean: 'média',
         note: 'Dashboard simulado no navegador: os números são sintéticos e reagem às ações da demonstração acima (cada operação gera um pico).' },
-      en: { region: 'Grafana dashboard', crumb: 'Dashboards', live: 'live', range: 'Last 90 s', refresh: '1.5 s', varEnv: 'environment', varDs: 'data source', last: 'last', max: 'max', mean: 'mean',
+      en: { show: 'Show Grafana dashboard', hide: 'Hide Grafana dashboard', region: 'Grafana dashboard', crumb: 'Dashboards', live: 'live', range: 'Last 90 s', refresh: '1.5 s', varEnv: 'environment', varDs: 'data source', last: 'last', max: 'max', mean: 'mean',
         note: 'Dashboard simulated in the browser: the numbers are synthetic and react to the actions in the demo above (each operation causes a spike).' },
-      es: { region: 'Dashboard de Grafana', crumb: 'Dashboards', live: 'en vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'entorno', varDs: 'fuente de datos', last: 'último', max: 'máx', mean: 'media',
+      es: { show: 'Mostrar dashboard de Grafana', hide: 'Ocultar dashboard de Grafana', region: 'Dashboard de Grafana', crumb: 'Dashboards', live: 'en vivo', range: 'Últimos 90 s', refresh: '1,5 s', varEnv: 'entorno', varDs: 'fuente de datos', last: 'último', max: 'máx', mean: 'media',
         note: 'Dashboard simulado en el navegador: los números son sintéticos y reaccionan a las acciones de la demostración de arriba (cada operación genera un pico).' }
     };
   }
@@ -225,9 +233,11 @@ class Component extends DCLogic {
       s: cfg.series.map((s, k) => { const a = []; for (let j = 0; j < N; j++) a.push(this.val(s.b, k, i - N + 1 + j)); return a; }) };
   }
   cur() { return this.state && this.state.s ? this.state : this.init(); }
+  isOpen() { return !!(this.state && this.state.open); }
   componentDidMount() { this.timer = setInterval(() => this.tick(), 1500); }
   componentWillUnmount() { clearInterval(this.timer); }
   tick() {
+    if (!this.isOpen()) return;
     const st = this.cur(), cfg = this.sysCfg(), act = this.props.activity || 0;
     const i = st.i + 1;
     const burst = act > st.lastAct ? 1 : (act < st.lastAct ? 0 : st.burst * 0.6);
@@ -292,7 +302,8 @@ class Component extends DCLogic {
       return { label: b.l[li], text: f(v, 0) + (cfg.bars.u === '%' ? '%' : ' ' + cfg.bars.u), pct: Math.max(2, Math.min(v / bm * 100, 100)).toFixed(1), color: b.c };
     });
 
-    return { t: t, stats: stats, grid: grid, xlabels: xlabels, lines: lines, gauge: gauge, bars: bars };
+    const open = this.isOpen();
+    return { open: open, expanded: String(open), chevron: open ? '▲' : '▼', toggleLabel: open ? t.hide : t.show, toggle: () => this.setState({ open: !open }), t: t, stats: stats, grid: grid, xlabels: xlabels, lines: lines, gauge: gauge, bars: bars };
   }
 }
 </script>

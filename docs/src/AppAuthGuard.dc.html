@@ -103,7 +103,6 @@ body{margin:0}
 </div>
 
 </div>
-<dc-import name="Grafana" system="authguard" locale="{{lang}}" activity="{{activity}}" hint-size="100%,620px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["pt","en","es"],"default":"pt"},"$preview":{"width":1050,"height":760}}'>
@@ -249,7 +248,6 @@ class Component extends DCLogic {
     const log = st.log.map((e) => ({ c: t['c_' + e.c], m: tr(e.m) }));
     const typed = st.typed;
     return {
-      lang: lang, activity: (st.log || []).length,
       t: t,
       steps: order.map((k, i) => ({ label: t['st' + (i + 1)], bg: i === idx ? on.bg : (i < idx ? '#1A2330' : 'transparent'), bd: i <= idx ? '#A78BFA' : '#2A3441', fg: i === idx ? '#0B0F14' : '#E6EDF3', current: i === idx ? 'step' : 'false' })),
       isLogin: st.step === 'login', isRisk: st.step === 'risk', isMfa: st.step === 'mfa', isToken: st.step === 'token', isApi: st.step === 'api',
