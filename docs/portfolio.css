@@ -1,0 +1,188 @@
+:root {
+  --accent: #2355e7;
+  --ink: #111d35;
+  --copy: #495972;
+  --line: #dce3ef;
+  --panel: white;
+  --soft: #e7eeff;
+  --display: 'Space Grotesk', Arial, sans-serif;
+}
+html[data-theme=dark] {
+  --accent: #83abff;
+  --ink: #f3f7ff;
+  --copy: #afbed4;
+  --line: #253349;
+  --panel: #121b29;
+  --soft: #192946;
+}
+.shell {padding: 0 5% 64px}
+.home {max-width: 1180px; margin: auto; color: var(--ink)}
+.home > section + section, .home footer {margin-top: 76px}
+.shell :focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
+.topbar, .links, .languages, .brand, .actions, .actions a, .period {
+  display: flex;
+  align-items: center;
+}
+.topbar {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+}
+.links {gap: 4px}
+.topbar .brand {font: 700 23px var(--display); letter-spacing: -.055em; gap: 9px}
+.brand svg, .topbar a:hover, .topbar .linkedin {color: var(--accent)}
+.topbar a:hover, .actions a:hover, .stage:hover {text-decoration: none}
+.links .jp-theme, .languages {
+  gap: 0;
+  margin-left: 14px;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--panel);
+}
+.links button {
+  width: 34px;
+  height: 32px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--copy);
+  font: 600 12px Inter, sans-serif;
+  cursor: pointer;
+  border: none;
+}
+.links button svg {width: 17px}
+.languages img {display: block; margin: auto; max-width: 100%}
+.links button:hover {background: var(--jp-hv)}
+html[data-theme-pref] .links .languages button[aria-pressed=true],
+html[data-theme-pref=light] .links button[data-theme-set=light],
+html[data-theme-pref=dark] .links button[data-theme-set=dark],
+html[data-theme-pref=system] .links button[data-theme-set=system] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding: 54px 0 58px;
+}
+.hero img {
+  width: 106%;
+  margin-left: -3%;
+  height: auto;
+  background: radial-gradient(ellipse, #407bff19, transparent 70%);
+}
+.hero p, .hero h1, #evolucao h2 {margin: 0}
+.role, .period {
+  font: 500 13px 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.role::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 13px 2px 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px var(--soft);
+}
+.hero h1 {
+  font: 700 clamp(50px,5.35vw,76px)/1.01 var(--display);
+  letter-spacing: -.061em;
+  margin: 22px 0;
+}
+.hero h1 span {display: block; color: var(--accent)}
+.hero .intro {max-width: 555px; font-size: 17px; line-height: 1.65; color: var(--copy)}
+.actions {gap: 12px; margin-top: 30px; flex-wrap: wrap}
+.actions a {
+  min-height: 48px;
+  padding: 0 21px;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+.actions a span {font-size: 20px}
+.actions a:first-child {color: white; background: #2355e7; box-shadow: 0 5px 14px #2355e72b}
+.actions a:hover {box-shadow: inset 0 0 0 2px var(--accent),0 5px 16px #2355e733}
+#evolucao {border-top: 1px solid var(--line); padding-top: 40px}
+#evolucao h2 {font: 700 36px/1.15 var(--display); letter-spacing: -.045em}
+#evolucao p {color: var(--copy); margin: 10px 0 26px; line-height: 1.5}
+.home section > div, .home h2 {animation: none}
+.stages {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 4px 16px #182f5c06;
+  --tone: #087b73;
+}
+.stage:nth-child(2) {--tone: #ad5700}
+.stage:last-child {--tone: #7042d7}
+[data-theme=dark] .stage {--tone: #54e2cf}
+[data-theme=dark] .stage:nth-child(2) {--tone: #ffcb66}
+[data-theme=dark] .stage:last-child {--tone: #bfabff}
+.stage:hover {color: var(--ink); border-color: var(--tone)}
+.period {color: var(--tone); gap: 14px; font-size: 12px}
+.period svg {padding: 10px; border-radius: 12px; background: color-mix(in srgb, currentColor 10%, transparent)}
+.architecture {margin-top: auto; font-size: 14px; color: var(--copy)}
+@media(max-width: 1050px) {
+  .links > a {padding: 12px 7px !important}
+  .links .jp-theme, .languages {margin-left: 4px}
+  .stage {padding: 18px}
+}
+@media(max-width: 910px) {
+  .topbar {flex-wrap: wrap; gap: 8px 0; padding: 14px 0}
+  .links {display: contents}
+  .links > div {order: -1}
+  .topbar > a {order: -2; margin-right: auto}
+  .links::before {content: ''; flex-basis: 100%}
+  .stages {grid-template-columns: 1fr}
+  .stage {padding: 24px}
+  .hero {grid-template-columns: 58% 42%}
+  .hero .intro {font-size: 16px}
+  .actions a {padding: 0 14px; font-size: 14px}
+}
+@media(max-width: 740px) {
+  .hero {grid-template-columns: 1fr; padding: 44px 0 12px}
+  .hero img {width: min(100%,385px); margin: 8px auto 0}
+  .hero h1 {font-size: clamp(40px,11vw,60px)}
+  .role {font-size: 11px}
+  .actions {gap: 8px; margin-top: 22px}
+  .actions a {gap: 7px}
+  #evolucao {padding-top: 32px}
+  #evolucao h2 {font-size: 30px}
+  .home > section + section, .home footer {margin-top: 48px}
+  .topbar .brand {font-size: 18px; gap: 5px}
+  .brand svg {width: 24px}
+  .topbar {font-size: 13px}
+  .links > a {padding: 8px 2px !important}
+  .links button {width: 29px; padding: 0; font-size: 11px}
+}
+@media(max-width: 390px) {
+  .topbar {font-size: 12px}
+  .links button {width: 25px}
+  .actions a {padding: 0 10px; font-size: 13px}
+  .role {letter-spacing: .02em}
+}
+.artifacts {display: flex; gap: 10px}
+@media(max-width: 540px) {
+  .shell > article {padding: 16px !important}
+  .artifacts {width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
+  .artifacts button {width: 100% !important; height: 68px !important}
+  .shell > header h1 {overflow-wrap: anywhere}
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" fill="none">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.25" fill="#7296f6" opacity=".52"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".54" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="300" cy="250" rx="314" ry="262" fill="url(#fade)"/></mask>
+    <linearGradient id="glass" x2=".75" y2="1">
+      <stop stop-color="#91b6ff"/><stop offset=".48" stop-color="#eff6ff"/><stop offset="1" stop-color="#b3cdff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#6996ff"/><stop offset=".47" stop-color="#c7daff"/><stop offset=".51" stop-color="#7ca9ff"/><stop offset="1" stop-color="#3768ec"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".65" y2="1">
+      <stop stop-color="#85b8ff"/><stop offset=".5" stop-color="#417bff"/><stop offset="1" stop-color="#164beb"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#2455ed"/><stop offset=".48" stop-color="#548cff"/><stop offset=".52" stop-color="#1641c6"/><stop offset="1" stop-color="#102dac"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
+    <path id="face" d="M-143 -8 -15 -80Q0 -88 15 -80L143 -8Q157 0 143 8L15 80Q0 88 -15 80L-143 8Q-157 0 -143 -8Z"/>
+    <path id="rim" d="M-150 0V22Q-150 26 -143 30L-15 102Q0 110 15 102L143 30Q150 26 150 22V0Z"/>
+    <g id="plate">
+      <use href="#rim" fill="url(#edge)" stroke="#4a78e6"/>
+      <use href="#face" fill="url(#glass)" stroke="#527ff4"/>
+      <use href="#face" transform="scale(.93)" stroke="white" stroke-width="1.6"/>
+      <path d="M-136 23l37 21m6 3 6 3" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M125 30l1 -.6m-10 5.6 1 -.6m-10 5.6 1 -.6" stroke="#ecffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="cube" stroke="#598aff" stroke-linejoin="round">
+      <path d="M-22 0 0 -12 22 0 0 12Z" fill="#dceaff"/>
+      <path d="M-22 0V25L0 37V12Z" fill="url(#glass)"/>
+      <path d="M22 0V25L0 37V12Z" fill="url(#edge)"/>
+    </g>
+    <g id="node"><ellipse rx="7" ry="4.4" fill="white" stroke="#5686ff" stroke-width="2"/></g>
+    <g id="wires" stroke="#729eff" stroke-width="1.3">
+      <path d="M-45 299 -182 222V182L-243 148M-42 332 -183 253H-253M-90 316 -203 380H-248M-61 337 -145 385V414L-187 438M-112 310 -171 277H-204L-244 300"/>
+      <path stroke-dasharray="4 5" d="M-140 162 -211 202 -274 166M-92 364 -14 409V458M-122 333 -212 383V408"/>
+      <use href="#node" x="-253" y="253"/><use href="#node" x="-187" y="438"/><use href="#node" x="-244" y="300"/>
+      <use href="#cube" x="-243" y="124"/><use href="#cube" x="-225" y="349"/>
+    </g>
+  </defs>
+  <rect width="600" height="500" fill="url(#dots)" mask="url(#field)"/>
+  <g transform="translate(300)">
+    <use href="#wires"/>
+    <use href="#wires" transform="translate(0 -42) scale(-1 1)"/>
+    <use href="#face" y="359" fill="#3062ec" opacity=".36" filter="url(#blur)"/>
+    <use href="#face" transform="translate(0 337) scale(1.22)" stroke="#80a8ff" stroke-dasharray="5 5"/>
+    <use href="#plate" y="308"/>
+    <path d="M-136 159V308L0 384L136 308V159" fill="url(#blue)" opacity=".18"/>
+    <use href="#face" y="282" fill="#2459f8" opacity=".7" filter="url(#blur)"/>
+    <use href="#plate" y="230"/>
+    <path d="M-136 159V230L0 306L136 230V159" fill="url(#blue)" opacity=".25"/>
+    <use href="#face" y="208" fill="#0744fa" opacity=".65" filter="url(#blur)"/>
+    <path d="M-149 142V308M149 142V308M0 227V392" stroke="#4977ee" stroke-dasharray="4 4"/>
+    <use href="#rim" y="148" fill="url(#side)" stroke="#1745de"/>
+    <use href="#face" y="148" fill="url(#blue)" stroke="#3166ff"/>
+    <use href="#face" transform="translate(0 148) scale(.95)" stroke="#a7d8ff"/>
+    <path d="M-136 171l34 19m8 5 5 3M124 179l1 -.6m-10 5.6 1 -.6m-10 5.6 1 -.6" stroke="#bdeeff" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(0 148) matrix(.93 .52 -.93 .52 0 0)" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-27 -21 -49 0 -27 21M27 -21 49 0 27 21M10 -33 -10 33"/>
+    </g>
+  </g>
+</svg>

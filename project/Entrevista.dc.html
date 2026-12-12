@@ -17,19 +17,19 @@ button{cursor:pointer}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
-<div style="max-width: 1100px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 48px">
+<div class="shell" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 
-<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px">
+<nav class="topbar">
 <a href="Main.dc.html" style="padding: 12px 0; font-weight: 500">{{t.navBack}}</a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div class="links">
 <a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJr}}</a>
 <a href="Pleno.dc.html" style="padding: 12px 14px">{{t.navMid}}</a>
 <a href="Senior.dc.html" style="padding: 12px 14px">{{t.navSr}}</a>
 <a href="Entrevista.dc.html" style="padding: 12px 14px; font-weight: 600; text-decoration: underline">{{t.navInterview}}</a>
-<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
-<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
-<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
-<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+<div role="group" aria-label="{{t.langLabel}}" class="languages">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português"><img src="flag-pt.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English"><img src="flag-en.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español"><img src="flag-es.svg" width="22" height="15" alt=""></button>
 </div>
 </div>
 </nav>
@@ -100,14 +100,9 @@ class Component extends DCLogic {
   }
 
   langVals(lang) {
-    const on = { bd: '#E6EDF3', bg: '#1A2330' };
-    const off = { bd: '#2A3441', bg: 'transparent' };
     const o = {};
     ['pt', 'en', 'es'].forEach((c) => {
       const k = c.charAt(0).toUpperCase() + c.slice(1);
-      const s = lang === c ? on : off;
-      o[c + 'Bd'] = s.bd;
-      o[c + 'Bg'] = s.bg;
       o[c + 'Pressed'] = String(lang === c);
       o['pick' + k] = () => this.setLang(c);
     });
@@ -402,12 +397,12 @@ class Component extends DCLogic {
         es: '¿Cómo garantizas resiliencia y observabilidad en producción?'
       },
       where: {
-        pt: 'Sênior · incidente em produção · sistema de referência Sentinela',
-        en: 'Senior · production incident · reference system Sentinela',
-        es: 'Sénior · incidente en producción · sistema de referencia Sentinela'
+        pt: 'Sênior · incidente em produção',
+        en: 'Senior · production incident',
+        es: 'Sénior · incidente en producción'
       },
-      link: 'Senior.dc.html',
-      linkLabel: { pt: 'Ver o Sentinela', en: 'See Sentinela', es: 'Ver Sentinela' },
+      link: 'Senior.dc.html#aprendizados',
+      linkLabel: { pt: 'Ver aprendizados de resiliência', en: 'See resilience lessons', es: 'Ver aprendizajes de resiliencia' },
       pitch: {
         pt: 'Decido antes como o sistema vai falhar. O que mais usei: fallback, retry com backoff e circuit breaker em toda chamada externa, além de timeout. E instrumento para descobrir o problema em minutos: métricas, logs e traces ligados pelo mesmo trace id.',
         en: 'I decide up front how the system will fail. What I used most: fallback, retry with backoff and circuit breaker on every external call, plus a timeout. And I instrument it to find the problem in minutes: metrics, logs and traces tied together by the same trace id.',

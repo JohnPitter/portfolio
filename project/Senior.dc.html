@@ -17,19 +17,19 @@ button{cursor:pointer}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 56px">
+<div class="shell" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 
-<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px">
+<nav class="topbar">
 <a href="Main.dc.html" style="padding: 12px 0; font-weight: 500">{{t.back}}</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="links">
 <a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJunior}}</a>
 <a href="Pleno.dc.html" style="padding: 12px 14px">{{t.navPleno}}</a>
 <a href="Senior.dc.html" style="padding: 12px 14px; color: #A78BFA; font-weight: 600">{{t.navSenior}}</a>
 <a href="Entrevista.dc.html" style="padding: 12px 14px">{{t.navInterview}}</a>
-<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
-<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
-<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
-<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+<div role="group" aria-label="{{t.langLabel}}" class="languages">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português"><img src="flag-pt.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English"><img src="flag-en.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español"><img src="flag-es.svg" width="22" height="15" alt=""></button>
 </div>
 </div>
 </nav>
@@ -54,7 +54,7 @@ button{cursor:pointer}
 <sc-for list="{{s.stack}}" as="t" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">{{t}}</span></sc-for>
 </div>
 </div>
-<div role="group" aria-label="{{t.artifacts}}" style="display: flex; gap: 10px">
+<div role="group" aria-label="{{t.artifacts}}" class="artifacts">
 <button type="button" onClick="{{s.showC4}}" aria-pressed="{{s.pC4}}" style="width: 92px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px solid {{s.bdC4}}; background: {{s.bgC4}}; color: {{s.fgC4}}; font: 600 13px Inter, sans-serif">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"></rect><rect x="14" y="3" width="7" height="6" rx="1.5"></rect><rect x="8.5" y="15" width="7" height="6" rx="1.5"></rect><path d="M6.5 9v3h11V9M12 12v3"></path></svg>
 {{t.diagram}}</button>
@@ -107,7 +107,7 @@ button{cursor:pointer}
 </sc-for>
 </nav>
 <div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4"><span style="color: #E6EDF3">{{s.currentPath}}</span><span>{{s.currentNote}}</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA7B4"><span style="color: #E6EDF3; overflow-wrap: anywhere">{{s.currentPath}}</span><span>{{s.currentNote}}</span></div>
 <pre style="flex: 1 1 auto; margin: 0; padding: 20px; border-radius: 10px; background: #070A0E; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #C9D3DD; white-space: pre">{{s.currentContent}}</pre>
 </div>
 </div>
@@ -125,7 +125,6 @@ button{cursor:pointer}
 <sc-if value="{{s.app_investhub}}" hint-placeholder-val="{{ false }}"><dc-import name="AppInvestHub" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
 <sc-if value="{{s.app_authguard}}" hint-placeholder-val="{{ false }}"><dc-import name="AppAuthGuard" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
 <sc-if value="{{s.app_cardflow}}" hint-placeholder-val="{{ false }}"><dc-import name="AppCardFlow" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
-<sc-if value="{{s.app_sentinela}}" hint-placeholder-val="{{ false }}"><dc-import name="AppSentinela" locale="{{langCode}}" hint-size="100%,640px"></dc-import></sc-if>
 </sc-if>
 </div>
 
@@ -137,6 +136,13 @@ button{cursor:pointer}
 </div>
 </article>
 </sc-for>
+
+<section id="aprendizados" style="display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif">{{t.resilienceLessons}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{resilienceLessons}}" as="l" hint-placeholder-count="4"><span style="flex: 1 1 240px; padding: 14px 16px; border-radius: 12px; background: #1A2330; font-size: 14px; line-height: 1.5; color: #C9D3DD">{{l}}</span></sc-for>
+</div>
+</section>
 
 <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; border-top: 1px solid #222C38; font-size: 15px">
 <a href="Pleno.dc.html" style="padding: 12px 0">{{p.prevLabel}}</a>
@@ -556,307 +562,16 @@ public class PropostaAprovadaListener {
         { pt: 'Pensar na falha primeiro: retry, dead-letter e reprocessamento.', en: 'Thinking about failure first: retry, dead-letter and reprocessing.', es: 'Pensar primero en la falla: retry, dead-letter y reprocesamiento.' },
         { pt: 'A especialização em sistemas distribuídos aplicada no dia a dia.', en: 'The distributed systems specialization applied day to day.', es: 'La especialización en sistemas distribuidos aplicada en el día a día.' }
       ]
-    }, {
-      id: 'sentinela',
-      tag: { pt: 'SISTEMA 06 · RESILIÊNCIA E OBSERVABILIDADE · TRANSVERSAL', en: 'SYSTEM 06 · RESILIENCE AND OBSERVABILITY · CROSS-CUTTING', es: 'SISTEMA 06 · RESILIENCIA Y OBSERVABILIDAD · TRANSVERSAL' },
-      name: 'Sentinela',
-      summary: { pt: 'A camada que AuthGuard e CardFlow compartilham. Na resiliência, o que mais usei foi fallback, retry com backoff e circuit breaker (Resilience4j), mais timeout em toda chamada externa. Toda requisição gera métricas, logs estruturados e trace distribuído com o mesmo trace id. Quando algo quebra, o alerta chega antes da reclamação do cliente.', en: 'The layer that AuthGuard and CardFlow share. For resilience, what I used most was fallback, retry with backoff and circuit breaker (Resilience4j), plus a timeout on every external call. Every request produces metrics, structured logs and a distributed trace with the same trace id. When something breaks, the alert arrives before the customer complaint.', es: 'La capa que AuthGuard y CardFlow comparten. En resiliencia, lo que más usé fue fallback, retry con backoff y circuit breaker (Resilience4j), más timeout en toda llamada externa. Toda solicitud genera métricas, logs estructurados y un trace distribuido con el mismo trace id. Cuando algo se rompe, la alerta llega antes que la queja del cliente.' },
-      stack: ['Resilience4j', 'Spring Boot Actuator', 'Micrometer', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Tempo', 'Loki'],
-      people: [
-        { name: { pt: 'Engenheiro de plantão', en: 'On-call engineer', es: 'Ingeniero de guardia' }, desc: { pt: 'Recebe alertas e investiga incidentes.', en: 'Receives alerts and investigates incidents.', es: 'Recibe alertas e investiga incidentes.' } },
-        { name: { pt: 'Time de produto', en: 'Product team', es: 'Equipo de producto' }, desc: { pt: 'Acompanha SLOs e dashboards de negócio.', en: 'Tracks SLOs and business dashboards.', es: 'Da seguimiento a SLOs y dashboards de negocio.' } }
-      ],
-      containers: [
-        { name: { pt: 'Serviços instrumentados', en: 'Instrumented services', es: 'Servicios instrumentados' }, tech: 'Spring Boot + Micrometer + OTel', desc: { pt: 'Expõem /actuator/prometheus e enviam traces e logs.', en: 'Expose /actuator/prometheus and send traces and logs.', es: 'Exponen /actuator/prometheus y envían traces y logs.' } },
-        { name: { pt: 'Coletor', en: 'Collector', es: 'Colector' }, tech: 'OpenTelemetry Collector', desc: { pt: 'Recebe OTLP, enriquece e roteia os sinais.', en: 'Receives OTLP, enriches and routes the signals.', es: 'Recibe OTLP, enriquece y enruta las señales.' } },
-        { name: { pt: 'Métricas e alertas', en: 'Metrics and alerts', es: 'Métricas y alertas' }, tech: 'Prometheus + Alertmanager', desc: { pt: 'Taxa de erro, latência p99 e consumo do orçamento de erro (SLO).', en: 'Error rate, p99 latency and error budget burn (SLO).', es: 'Tasa de errores, latencia p99 y consumo del presupuesto de errores (SLO).' } },
-        { name: { pt: 'Traces', en: 'Traces', es: 'Traces' }, tech: 'Grafana Tempo', desc: { pt: 'O caminho de uma proposta entre HTTP e Kafka.', en: 'The path of a proposal across HTTP and Kafka.', es: 'El camino de una propuesta entre HTTP y Kafka.' } },
-        { name: { pt: 'Logs', en: 'Logs', es: 'Logs' }, tech: 'Grafana Loki', desc: { pt: 'JSON estruturado com trace_id em cada linha.', en: 'Structured JSON with trace_id on every line.', es: 'JSON estructurado con trace_id en cada línea.' } },
-        { name: { pt: 'Painéis', en: 'Dashboards', es: 'Paneles' }, tech: 'Grafana', desc: { pt: 'Painéis RED e de SLO, com salto de métrica para trace e log.', en: 'RED and SLO dashboards, jumping from metric to trace and log.', es: 'Paneles RED y de SLO, con salto de métrica a trace y log.' } }
-      ],
-      externals: [
-        { name: { pt: 'Ferramenta de plantão', en: 'On-call tool', es: 'Herramienta de guardia' }, desc: { pt: 'Notifica quem está de sobreaviso.', en: 'Notifies whoever is on call.', es: 'Notifica a quien está de guardia.' } },
-        { name: { pt: 'Dependências externas', en: 'External dependencies', es: 'Dependencias externas' }, desc: { pt: 'Bureau e processadora, atrás de circuit breaker.', en: 'Bureau and processor, behind a circuit breaker.', es: 'Buró y procesadora, detrás de un circuit breaker.' } }
-      ],
-      rels: [
-        { path: { pt: 'Serviços → Coletor', en: 'Services → Collector', es: 'Servicios → Colector' }, what: { pt: 'OTLP · traces e logs', en: 'OTLP · traces and logs', es: 'OTLP · traces y logs' } },
-        { path: { pt: 'Prometheus → Serviços', en: 'Prometheus → Services', es: 'Prometheus → Servicios' }, what: { pt: 'Scrape de /actuator/prometheus', en: 'Scrape of /actuator/prometheus', es: 'Scrape de /actuator/prometheus' } },
-        { path: { pt: 'Coletor → Tempo e Loki', en: 'Collector → Tempo and Loki', es: 'Colector → Tempo y Loki' }, what: { pt: 'Exporta traces e logs', en: 'Exports traces and logs', es: 'Exporta traces y logs' } },
-        { path: { pt: 'Grafana → Prometheus, Tempo, Loki', en: 'Grafana → Prometheus, Tempo, Loki', es: 'Grafana → Prometheus, Tempo, Loki' }, what: { pt: 'Consultas correlacionadas por trace_id', en: 'Queries correlated by trace_id', es: 'Consultas correlacionadas por trace_id' } },
-        { path: { pt: 'Alertmanager → Plantão', en: 'Alertmanager → On-call', es: 'Alertmanager → Guardia' }, what: { pt: 'Alerta de SLO em queima rápida', en: 'Fast-burn SLO alert', es: 'Alerta de SLO de quema rápida' } },
-        { path: { pt: 'Serviços → Dependências externas', en: 'Services → External dependencies', es: 'Servicios → Dependencias externas' }, what: { pt: 'Timeout + retry + circuit breaker', en: 'Timeout + retry + circuit breaker', es: 'Timeout + retry + circuit breaker' } }
-      ],
-      diagram: {
-        w: 1000, h: 650,
-        alt: { pt: 'Diagrama de arquitetura de observabilidade e resiliência do Sentinela', en: 'Sentinela observability and resilience architecture diagram', es: 'Diagrama de arquitectura de observabilidad y resiliencia de Sentinela' },
-        groups: [
-          { kind: 'region', x: 160, y: 10, w: 700, h: 620, labelAt: 'bottom', label: { pt: 'Plataforma · produção', en: 'Platform · production', es: 'Plataforma · producción' } },
-          { kind: 'tier', x: 186, y: 30, w: 140, h: 350, label: { pt: 'Serviços', en: 'Services', es: 'Servicios' } },
-          { kind: 'zone', x: 340, y: 100, w: 500, h: 510, label: { pt: 'Stack de observabilidade', en: 'Observability stack', es: 'Stack de observabilidad' } }
-        ],
-        nodes: [
-          { id: 'ana', icon: 'app', x: 220, y: 60, label: 'analise-service', sub: 'Resilience4j' },
-          { id: 'bur', icon: 'cloud', x: 900, y: 60, label: { pt: 'Bureau de crédito', en: 'Credit bureau', es: 'Buró de crédito' } },
-          { id: 'svcs', icon: 'app', x: 220, y: 250, label: { pt: 'Serviços instrumentados', en: 'Instrumented services', es: 'Servicios instrumentados' }, sub: 'Micrometer + OTel' },
-          { id: 'coll', icon: 'gateway', x: 400, y: 250, label: 'OTel Collector', sub: 'OTLP' },
-          { id: 'tempo', icon: 'trace', x: 580, y: 130, label: 'Tempo' },
-          { id: 'loki', icon: 'logs', x: 580, y: 250, label: 'Loki' },
-          { id: 'graf', icon: 'dashboard', x: 760, y: 250, label: 'Grafana', sub: 'RED · SLO' },
-          { id: 'prom', icon: 'metrics', x: 400, y: 360, label: 'Prometheus' },
-          { id: 'alert', icon: 'alert', x: 400, y: 500, label: 'Alertmanager' },
-          { id: 'oncall', icon: 'user', x: 220, y: 500, label: { pt: 'Engenheiro de plantão', en: 'On-call engineer', es: 'Ingeniero de guardia' } }
-        ],
-        edges: [
-          { from: 'ana', to: 'bur', label: 'fallback · retry · circuit breaker' },
-          { from: 'svcs', to: 'coll', label: 'OTLP' },
-          { from: 'coll', to: 'tempo', mid: 500, label: 'traces' },
-          { from: 'coll', to: 'loki', label: 'logs' },
-          { from: 'prom', to: 'svcs', fs: 'l', ts: 'b', dashed: true, label: 'scrape' },
-          { from: 'graf', to: 'loki', fs: 'l', ts: 'r', mid: 698, label: 'trace_id' },
-          { from: 'graf', to: 'tempo', fs: 'l', ts: 'r', mid: 698 },
-          { from: 'graf', to: 'prom', fs: 'l', ts: 'r', mid: 698 },
-          { from: 'prom', to: 'alert', fs: 'b', ts: 't', label: 'SLO' },
-          { from: 'alert', to: 'oncall', fs: 'l', ts: 'r', label: { pt: 'página', en: 'pages', es: 'página' } }
-        ]
-      },
-      tree: `docker-compose.yml
-observability/
-  otel.yaml
-  prometheus.yml
-  alerts.yml
-  alertmanager.yml
-  tempo.yaml
-  grafana/
-    datasources.yml
-    dashboards/
-      red-cardflow.json
-analise-service/
-  src/main/java/br/cardflow/
-    BureauClient.java
-    ObservabilidadeConfig.java
-  src/main/resources/
-    application.yml
-    logback-spring.xml
-mocks/bureau-lento/
-  mappings/
-    score-lento.json`,
-      codeFile: 'analise-service/src/main/java/br/cardflow/BureauClient.java',
-      codeNote: { pt: 'resiliência + observabilidade na mesma chamada', en: 'resilience + observability in the same call', es: 'resiliencia + observabilidad en la misma llamada' },
-      code: `@Slf4j
-@Component
-@RequiredArgsConstructor
-public class BureauClient {
-
-    private final RestClient bureau;          // connect 500ms / read 2s
-    private final MeterRegistry metrics;
-
-    @CircuitBreaker(name = "bureau", fallbackMethod = "scorePendente")
-    @Retry(name = "bureau")                   // backoff exponencial com jitter
-    @Observed(name = "bureau.consulta")       // métrica + span com o mesmo nome
-    public Score consultar(String clienteId) {
-        return bureau.get()
-            .uri("/scores/{id}", clienteId)
-            .retrieve()
-            .body(Score.class);
-    }
-
-    // circuito aberto ou retries esgotados: o onboarding degrada, não cai
-    private Score scorePendente(String clienteId, Throwable causa) {
-        metrics.counter("bureau.fallback", "causa", causa.getClass().getSimpleName()).increment();
-        log.warn("bureau indisponível; proposta {} vai para análise manual", clienteId, causa);
-        return Score.pendente();
-    }
-}`,
-      extra: {
-        'analise-service/src/main/resources/application.yml': `resilience4j:
-  circuitbreaker:
-    instances:
-      bureau:
-        sliding-window-size: 50
-        failure-rate-threshold: 50
-        slow-call-duration-threshold: 2s
-        wait-duration-in-open-state: 30s
-  retry:
-    instances:
-      bureau:
-        max-attempts: 3
-        wait-duration: 200ms
-        enable-exponential-backoff: true
-        enable-randomized-wait: true
-
-management:
-  endpoints.web.exposure.include: health,prometheus
-  tracing.sampling.probability: 0.2
-  otlp.tracing.endpoint: http://otel-collector:4318/v1/traces`,
-        'observability/alerts.yml': `groups:
-  - name: slo-cardflow
-    rules:
-      # SLO: 99,5% das propostas respondidas sem erro em 30 dias.
-      # Queima rápida: erro 14x acima do orçamento em 1h e em 5min.
-      - alert: OnboardingQueimandoOrcamentoDeErro
-        expr: |
-          (
-            sum(rate(http_server_requests_seconds_count{app="cardflow",status=~"5.."}[1h]))
-            / sum(rate(http_server_requests_seconds_count{app="cardflow"}[1h]))
-          ) > (14 * 0.005)
-          and
-          (
-            sum(rate(http_server_requests_seconds_count{app="cardflow",status=~"5.."}[5m]))
-            / sum(rate(http_server_requests_seconds_count{app="cardflow"}[5m]))
-          ) > (14 * 0.005)
-        labels:
-          severity: page
-        annotations:
-          summary: "Onboarding consumindo o orçamento de erro rápido demais"
-
-      - alert: CircuitBreakerAberto
-        expr: resilience4j_circuitbreaker_state{state="open"} == 1
-        for: 2m
-        labels:
-          severity: ticket
-        annotations:
-          summary: "Circuito {{ $labels.name }} aberto há 2 minutos"`,
-        'observability/otel.yaml': `receivers:
-  otlp:
-    protocols:
-      grpc: { endpoint: 0.0.0.0:4317 }
-      http: { endpoint: 0.0.0.0:4318 }
-
-processors:
-  batch: {}
-  tail_sampling:                       # guarda 100% dos traces com erro ou lentos
-    policies:
-      - { name: erros, type: status_code, status_code: { status_codes: [ERROR] } }
-      - { name: lentos, type: latency, latency: { threshold_ms: 1500 } }
-      - { name: amostra, type: probabilistic, probabilistic: { sampling_percentage: 10 } }
-
-exporters:
-  otlp/tempo: { endpoint: tempo:4317, tls: { insecure: true } }
-  loki: { endpoint: http://loki:3100/loki/api/v1/push }
-
-service:
-  pipelines:
-    traces: { receivers: [otlp], processors: [tail_sampling, batch], exporters: [otlp/tempo] }
-    logs:   { receivers: [otlp], processors: [batch], exporters: [loki] }`,
-        'analise-service/src/main/resources/logback-spring.xml': `<configuration>
-  <!-- log em JSON com trace_id e span_id em cada linha -->
-  <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
-    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
-      <includeMdcKeyName>traceId</includeMdcKeyName>
-      <includeMdcKeyName>spanId</includeMdcKeyName>
-    </encoder>
-  </appender>
-
-  <root level="INFO">
-    <appender-ref ref="JSON"/>
-  </root>
-</configuration>`,
-        'mocks/bureau-lento/mappings/score-lento.json': `{
-  "request": { "method": "GET", "urlPathPattern": "/scores/.*" },
-  "response": {
-    "status": 200,
-    "jsonBody": { "valor": 720, "faixa": "B" },
-    "delayDistribution": { "type": "lognormal", "median": 1800, "sigma": 0.4 }
+    }];
   }
-}`,
-        'observability/prometheus.yml': `global:
-  scrape_interval: 15s        # padrão para todos os jobs
 
-# regras de SLO/alerta: taxa de erro e latência p99
-rule_files:
-  - alerts.yml
-
-alerting:
-  alertmanagers:
-    - static_configs:
-        - targets: ['alertmanager:9093']
-
-scrape_configs:
-  - job_name: analise-service
-    metrics_path: /actuator/prometheus
-    scrape_interval: 15s
-    static_configs:
-      - targets: ['analise-service:8080']`,
-        'observability/grafana/dashboards/red-cardflow.json': `{
-  "title": "RED · CardFlow",
-  "schemaVersion": 39,
-  "refresh": "30s",
-  "panels": [
-    {
-      "id": 1, "type": "timeseries", "title": "Rate (req/s)",
-      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 8 },
-      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[5m]))" }]
-    },
-    {
-      "id": 2, "type": "timeseries", "title": "Errors (%)",
-      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 8 },
-      "targets": [{ "expr": "100 * sum(rate(http_server_requests_seconds_count{status=~\\\"5..\\\"}[5m])) / sum(rate(http_server_requests_seconds_count[5m]))" }]
-    },
-    {
-      "id": 3, "type": "timeseries", "title": "Duration p99 (s)",
-      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 8 },
-      "targets": [{ "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))" }]
-    }
-  ]
-}`
-      },
-      compose: `services:
-  otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.104.0
-    command: ["--config=/etc/otel/config.yaml"]
-    volumes:
-      - ./observability/otel.yaml:/etc/otel/config.yaml:ro
-
-  prometheus:
-    image: prom/prometheus:v2.53.0
-    volumes:
-      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro   # regras de SLO
-    ports:
-      - "9090:9090"
-
-  alertmanager:
-    image: prom/alertmanager:v0.27.0
-    volumes:
-      - ./observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
-
-  tempo:
-    image: grafana/tempo:2.5.0
-    command: ["-config.file=/etc/tempo.yaml"]
-    volumes:
-      - ./observability/tempo.yaml:/etc/tempo.yaml:ro
-
-  loki:
-    image: grafana/loki:3.1.0
-
-  grafana:
-    image: grafana/grafana:11.1.0
-    environment:
-      GF_AUTH_ANONYMOUS_ENABLED: "true"
-    volumes:
-      - ./observability/grafana:/etc/grafana/provisioning:ro   # datasources + painéis
-    ports:
-      - "3000:3000"
-    depends_on: [prometheus, tempo, loki]
-
-  analise-service:                  # qualquer serviço do CardFlow
-    build: ./analise-service
-    environment:
-      MANAGEMENT_OTLP_TRACING_ENDPOINT: http://otel-collector:4318/v1/traces
-      BUREAU_URL: http://bureau-mock:8080
-    depends_on: [otel-collector, bureau-mock]
-
-  bureau-mock:                      # injeta latência para testar o circuit breaker
-    image: wiremock/wiremock:3.5.4
-    volumes:
-      - ./mocks/bureau-lento:/home/wiremock`,
-      learned: [
+  resilienceLessons() {
+    return [
         { pt: 'Fallback, retry com backoff e circuit breaker são hábito meu: apliquei em toda integração, sempre com timeout.', en: 'Fallback, retry with backoff and circuit breaker are a habit of mine: I applied them in every integration, always with a timeout.', es: 'Fallback, retry con backoff y circuit breaker son un hábito mío: los apliqué en toda integración, siempre con timeout.' },
         { pt: 'Métricas RED e SLOs dizem quando agir; traces e logs dizem onde.', en: 'RED metrics and SLOs tell you when to act; traces and logs tell you where.', es: 'Las métricas RED y los SLOs dicen cuándo actuar; los traces y logs dicen dónde.' },
         { pt: 'Um trace id ligando HTTP, Kafka e logs encurta qualquer investigação.', en: 'A trace id linking HTTP, Kafka and logs shortens any investigation.', es: 'Un trace id que une HTTP, Kafka y logs acorta cualquier investigación.' },
         { pt: 'Alertar pelo sintoma que o cliente sente, não pela CPU do servidor.', en: 'Alert on the symptom the customer feels, not on server CPU.', es: 'Alertar por el síntoma que siente el cliente, no por la CPU del servidor.' }
-      ]
-    }];
+    ];
   }
 
   getLang() {
@@ -874,14 +589,9 @@ scrape_configs:
   }
 
   langVals(lang) {
-    const on = { bd: '#E6EDF3', bg: '#1A2330' };
-    const off = { bd: '#2A3441', bg: 'transparent' };
     const o = {};
     ['pt', 'en', 'es'].forEach((c) => {
       const k = c.charAt(0).toUpperCase() + c.slice(1);
-      const s = lang === c ? on : off;
-      o[c + 'Bd'] = s.bd;
-      o[c + 'Bg'] = s.bg;
       o[c + 'Pressed'] = String(lang === c);
       o['pick' + k] = () => this.setLang(c);
     });
@@ -905,6 +615,7 @@ scrape_configs:
         people: 'PESSOAS', boundary: 'FRONTEIRA', externals: 'SISTEMAS EXTERNOS', relations: 'RELAÇÕES',
         tree: 'ÁRVORE DO PROJETO', treeHint: 'arquivos em destaque abrem ao clicar', filesLabel: 'Arquivos do projeto',
         infraHint: 'infra local · docker compose up -d',
+        resilienceLessons: 'O que eu aprendi sobre resiliência e observabilidade',
         learned: 'O que esse sistema me ensinou'
       },
       en: {
@@ -916,6 +627,7 @@ scrape_configs:
         people: 'PEOPLE', boundary: 'BOUNDARY', externals: 'EXTERNAL SYSTEMS', relations: 'RELATIONSHIPS',
         tree: 'PROJECT TREE', treeHint: 'highlighted files open on click', filesLabel: 'Project files',
         infraHint: 'local infra · docker compose up -d',
+        resilienceLessons: 'What I learned about resilience and observability',
         learned: 'What this system taught me'
       },
       es: {
@@ -927,6 +639,7 @@ scrape_configs:
         people: 'PERSONAS', boundary: 'FRONTERA', externals: 'SISTEMAS EXTERNOS', relations: 'RELACIONES',
         tree: 'ÁRBOL DEL PROYECTO', treeHint: 'los archivos resaltados se abren al hacer clic', filesLabel: 'Archivos del proyecto',
         infraHint: 'infra local · docker compose up -d',
+        resilienceLessons: 'Lo que aprendí sobre resiliencia y observabilidad',
         learned: 'Lo que este sistema me enseñó'
       }
     };
@@ -1067,7 +780,6 @@ scrape_configs:
         app_investhub: s.id === 'investhub',
         app_authguard: s.id === 'authguard',
         app_cardflow: s.id === 'cardflow',
-        app_sentinela: s.id === 'sentinela',
         pC4: String(v === 'c4'), pCode: String(v === 'code'), pCompose: String(v === 'compose'),
         bgC4: a.bg, fgC4: a.fg, bdC4: a.bd,
         bgCode: b.bg, fgCode: b.fg, bdCode: b.bd,
@@ -1078,7 +790,7 @@ scrape_configs:
         showApp: () => set(s.id, 'app')
       });
     });
-    return { systems, p, langCode: lang, t: this.ui()[lang], lang: this.langVals(lang) };
+    return { systems, p, resilienceLessons: this.resilienceLessons().map(tr), langCode: lang, t: this.ui()[lang], lang: this.langVals(lang) };
   }
 }
 </script>

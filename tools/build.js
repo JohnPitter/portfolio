@@ -14,7 +14,7 @@ fs.mkdirSync(path.join(out, 'src'), { recursive: true });
 
 // Seletor de tema (claro / escuro / sistema), inserido antes do seletor de idioma.
 const ICON = (d) => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const themeGroup = `<div role="group" aria-label="{{t.themeLabel}}" class="jp-theme" style="margin-left: 8px">
+const themeGroup = `<div role="group" aria-label="{{t.themeLabel}}" class="jp-theme">
 <button type="button" class="jp-theme-btn" data-theme-set="light" aria-label="{{t.themeLight}}" title="{{t.themeLight}}">${ICON('<circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>')}</button>
 <button type="button" class="jp-theme-btn" data-theme-set="dark" aria-label="{{t.themeDark}}" title="{{t.themeDark}}">${ICON('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>')}</button>
 <button type="button" class="jp-theme-btn" data-theme-set="system" aria-label="{{t.themeSystem}}" title="{{t.themeSystem}}">${ICON('<rect x="3" y="4.5" width="18" height="12" rx="2"></rect><path d="M8.5 20h7M12 16.5V20"></path>')}</button>
@@ -33,6 +33,9 @@ function withTheme(text) {
   return text.replace(/(langLabel: '[^']*',)/g, (m) => m + '\n        ' + (themeText[i++] || themeText[0]));
 }
 
+for (const asset of ['portfolio.css', 'architecture.svg', 'flag-pt.svg', 'flag-en.svg', 'flag-es.svg']) {
+  fs.copyFileSync(path.join(srcDir, asset), path.join(out, asset));
+}
 for (const f of fs.readdirSync(srcDir)) {
   if (f.endsWith('.dc.html')) {
     let text = fs.readFileSync(path.join(srcDir, f), 'utf8').replace(/\r\n/g, '\n');
@@ -51,7 +54,7 @@ const META = {
   Main: { t: 'João Pedro Tavares · Engenheiro de Software Sênior', d: '7+ anos em bancos, seguradoras e setor público. Java, Spring Boot, microsserviços, AWS e Azure.' },
   Junior: { t: 'Fase 1 · Júnior · João Pedro Tavares', d: 'Monólito MVC e jobs em lote: o LogiTrack, com diagrama, código, infra e demo.' },
   Pleno: { t: 'Fase 2 · Pleno · João Pedro Tavares', d: 'APIs REST e migração do legado para a nuvem: FinGov, InvestHub e AuthGuard, com demo.' },
-  Senior: { t: 'Fase 3 · Sênior · João Pedro Tavares', d: 'Eventos, resiliência e observabilidade: CardFlow e Sentinela, com diagrama, código e demo.' },
+  Senior: { t: 'Fase 3 · Sênior · João Pedro Tavares', d: 'Eventos, resiliência e observabilidade no CardFlow, com diagrama, código e demo.' },
   Entrevista: { t: 'Perguntas de entrevista (STAR) · João Pedro Tavares', d: 'Projeto mais difícil, maior aprendizado e legado: respostas no método STAR com exemplos reais.' }
 };
 
@@ -61,7 +64,6 @@ for (const [name, file] of Object.entries(pages)) {
   const lang = (/<html lang="([^"]+)"/.exec(text) || [, 'pt-BR'])[1];
   const helmet = (/<helmet>([\s\S]*?)<\/helmet>/.exec(text) || [, ''])[1];
   const links = (helmet.match(/<link[^>]*>/g) || []).join('\n');
-  const style = (helmet.match(/<style>[\s\S]*?<\/style>/g) || []).join('\n');
   const info = META[name] || META.Main;
   const ogTitle = info.t, desc = info.d;
   const html = `<!doctype html>
@@ -84,6 +86,7 @@ for (const [name, file] of Object.entries(pages)) {
 <title>${title}</title>
 <script>(function(){var p='light';try{p=localStorage.getItem('jp-portfolio-theme')||'light'}catch(e){}var d=p==='dark'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.style.background=d?'#0B0F14':'#F6F8FA'})()</script>
 ${links}
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
 <div id="root"></div>

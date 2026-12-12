@@ -16,65 +16,65 @@ a{color:#E6EDF3;text-decoration:none}a:hover{color:#FFFFFF;text-decoration:under
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #0B0F14; color: #E6EDF3; font-family: Inter, system-ui, sans-serif">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 88px">
+<div class="shell home">
 
-<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<a href="https://www.linkedin.com/in/jptavaress" target="_blank" rel="noopener" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: #E6EDF3; text-decoration: none">jp.tavares</a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px">
+<nav class="topbar">
+<a class="brand" href="https://www.linkedin.com/in/jptavaress" target="_blank" rel="noopener"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 2 16l7 7M23 9l7 7-7 7M19 5l-6 22"/></svg>jp.tavares</a>
+<div class="links">
 <a href="Junior.dc.html" style="padding: 12px 14px">{{t.navJr}}</a>
 <a href="Pleno.dc.html" style="padding: 12px 14px">{{t.navMid}}</a>
 <a href="Senior.dc.html" style="padding: 12px 14px">{{t.navSr}}</a>
 <a href="Entrevista.dc.html" style="padding: 12px 14px">{{t.navInterview}}</a>
-<a href="https://www.linkedin.com/in/jptavaress" target="_blank" rel="noopener" style="padding: 12px 14px; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"></rect><path fill="#FFFFFF" d="M7.1 9.6H4.6V19h2.5V9.6zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.6-1.4-4.2-3.6-4.2-1.3 0-2.2.7-2.6 1.4V9.6h-2.4V19h2.5v-4.9c0-1.3.6-2.2 1.7-2.2 1.1 0 1.6.8 1.6 2.2V19h2.8v-5.4z"></path></svg>{{t.navLinkedin}}</a>
-<div role="group" aria-label="{{t.langLabel}}" style="display: flex; gap: 6px; align-items: center; margin-left: 8px">
-<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.ptBd}}; background: {{lang.ptBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#009C3B"></rect><path d="M13 2.5 L23.5 9 L13 15.5 L2.5 9 Z" fill="#FFDF00"></path><circle cx="13" cy="9" r="3.6" fill="#002776"></circle></svg></button>
-<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.enBd}}; background: {{lang.enBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#B22234"></rect><path d="M0 3.5h26M0 7.5h26M0 11.5h26M0 15.5h26" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="11" height="9.5" fill="#3C3B6E"></rect></svg></button>
-<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; border: 1px solid {{lang.esBd}}; background: {{lang.esBg}}"><svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="2" fill="#AA151B"></rect><rect y="4.5" width="26" height="9" fill="#F1BF00"></rect></svg></button>
+<a class="linkedin" href="https://www.linkedin.com/in/jptavaress" target="_blank" rel="noopener">{{t.navLinkedin}} ↗</a>
+<div role="group" aria-label="{{t.langLabel}}" class="languages">
+<button type="button" onClick="{{lang.pickPt}}" aria-pressed="{{lang.ptPressed}}" aria-label="Português" title="Português"><img src="flag-pt.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEn}}" aria-pressed="{{lang.enPressed}}" aria-label="English" title="English"><img src="flag-en.svg" width="22" height="15" alt=""></button>
+<button type="button" onClick="{{lang.pickEs}}" aria-pressed="{{lang.esPressed}}" aria-label="Español" title="Español"><img src="flag-es.svg" width="22" height="15" alt=""></button>
 </div>
 </div>
 </nav>
 
-<header style="display: flex; flex-direction: column; gap: 24px; max-width: 900px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #9AA7B4">{{t.kicker}}</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1.04; letter-spacing: -0.03em">{{t.h1}}</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #B5C0CB; max-width: 760px">{{t.intro}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="#evolucao" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #E6EDF3; color: #0B0F14; font-weight: 600; font-size: 15px">{{t.btnTrail}}</a>
-<a href="Senior.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #2A3441; font-weight: 500; font-size: 15px">{{t.btnSenior}}</a>
+<header class="hero">
+<div>
+<p class="role">{{t.kicker}}</p>
+<h1>{{t.h1}} <span>{{t.highlight}}</span></h1>
+<p class="intro">{{t.intro}}</p>
+<div class="actions">
+<a href="#evolucao">{{t.btnTrail}} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<a href="Senior.dc.html">{{t.btnSenior}} <span aria-hidden="true">↗</span></a>
 </div>
+</div>
+<img src="architecture.svg" alt="" width="600" height="500">
 </header>
 
-<section id="evolucao" style="display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">{{t.trailTitle}}</h2>
-<p style="margin: 0; color: #9AA7B4; font-size: 16px">{{t.trailSub}}</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-
-<a href="Junior.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #2DD4BF; text-decoration: none; color: #E6EDF3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2DD4BF">{{t.p1Period}}</span>
+<section id="evolucao">
+<h2>{{t.trailTitle}}</h2>
+<p>{{t.trailSub}}</p>
+<div class="stages">
+<a href="Junior.dc.html" class="stage">
+<span class="period"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10"/></svg>{{t.p1Period}}</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p1Name}}</span>
 <span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p1Desc}}</span>
-<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p1Arch}}</b></span>
+<span class="architecture">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p1Arch}}</b></span>
 <span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #0F2A2A; color: #5EEAD4">LogiTrack</span></span>
 <span style="font-weight: 600; font-size: 15px; color: #2DD4BF">{{t.open}}</span>
 </a>
 
-<a href="Pleno.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #FBBF24; text-decoration: none; color: #E6EDF3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FBBF24">{{t.p2Period}}</span>
+<a href="Pleno.dc.html" class="stage">
+<span class="period"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>{{t.p2Period}}</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p2Name}}</span>
 <span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p2Desc}}</span>
-<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p2Arch}}</b></span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">FinGov</span><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">InvestHub</span></span>
+<span class="architecture">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p2Arch}}</b></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">FinGov</span><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">InvestHub</span><span style="padding: 4px 10px; border-radius: 999px; background: #2E2610; color: #FCD34D">AuthGuard</span></span>
 <span style="font-weight: 600; font-size: 15px; color: #FBBF24">{{t.open}}</span>
 </a>
 
-<a href="Senior.dc.html" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 16px; background: #121922; border: 1px solid #222C38; border-top: 4px solid #A78BFA; text-decoration: none; color: #E6EDF3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A78BFA">{{t.p3Period}}</span>
+<a href="Senior.dc.html" class="stage">
+<span class="period"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h6v6H9ZM2 16h6v6H2Zm14 0h6v6h-6ZM12 8v4M5 16v-4h14v4"/></svg>{{t.p3Period}}</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{t.p3Name}}</span>
 <span style="font-size: 15px; line-height: 1.55; color: #B5C0CB">{{t.p3Desc}}</span>
-<span style="font-size: 14px; color: #9AA7B4">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p3Arch}}</b></span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">AuthGuard</span><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">CardFlow</span><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">Sentinela</span></span>
+<span class="architecture">{{t.archLabel}} <b style="color: #E6EDF3; font-weight: 600">{{t.p3Arch}}</b></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 999px; background: #211A3A; color: #C4B5FD">CardFlow</span></span>
 <span style="font-weight: 600; font-size: 15px; color: #A78BFA">{{t.open}}</span>
 </a>
 </div>
@@ -144,14 +144,9 @@ class Component extends DCLogic {
   }
 
   langVals(lang) {
-    const on = { bd: '#E6EDF3', bg: '#1A2330' };
-    const off = { bd: '#2A3441', bg: 'transparent' };
     const o = {};
     ['pt', 'en', 'es'].forEach((c) => {
       const k = c.charAt(0).toUpperCase() + c.slice(1);
-      const s = lang === c ? on : off;
-      o[c + 'Bd'] = s.bd;
-      o[c + 'Bg'] = s.bg;
       o[c + 'Pressed'] = String(lang === c);
       o['pick' + k] = () => this.setLang(c);
     });
@@ -169,12 +164,14 @@ class Component extends DCLogic {
       pt: {
         langLabel: 'Idioma',
         navJr: 'Júnior', navMid: 'Pleno', navSr: 'Sênior', navInterview: 'Entrevista', navLinkedin: 'LinkedIn',
-        kicker: 'ENGENHEIRO DE SOFTWARE SÊNIOR · 7+ ANOS · PAULISTA/PE',
-        h1: 'De monólitos legados a plataformas distribuídas.',
-        intro: 'Sou João Pedro Tavares da Silva. Construo e modernizo sistemas, com experiência em bancos, seguradoras e setor público, usando Java, Spring Boot, microsserviços e nuvem (AWS e Azure). Aqui cada fase da carreira vira um sistema de referência — com diagrama de arquitetura, código-fonte e infra — para mostrar como meu jeito de desenhar software evoluiu.',
-        btnTrail: 'Ver a evolução', btnSenior: 'Ir direto para o Sênior',
-        trailTitle: 'Evolução',
-        trailSub: 'Três fases, seis sistemas. Abra uma fase e use os ícones Diagrama, Código e Infra de cada sistema.',
+        kicker: 'Engenheiro de software sênior',
+        h1: 'De monólitos a',
+        highlight: 'plataformas distribuídas.',
+        intro: 'Sou João Pedro Tavares da Silva, de Paulista, PE. Há mais de 7 anos desenvolvo sistemas para bancos, seguradoras e o setor público com Java, Spring Boot, AWS e Azure.',
+        btnTrail: 'Ver evolução',
+        btnSenior: 'Projetos sênior',
+        trailTitle: 'Evolução profissional',
+        trailSub: 'Três fases, cinco sistemas. Explore a arquitetura, o código e as demos de cada fase.',
         p1Period: 'FASE 1 · 2018 – 2020', p1Name: 'Júnior',
         p1Desc: 'Accenture. Manutenção de aplicações legadas de logística e features para serviços financeiros. Aprendi a ler código dos outros antes de escrever o meu.',
         archLabel: 'Arquitetura:', p1Arch: 'monólito MVC',
@@ -197,12 +194,14 @@ class Component extends DCLogic {
       en: {
         langLabel: 'Language',
         navJr: 'Junior', navMid: 'Mid-level', navSr: 'Senior', navInterview: 'Interview', navLinkedin: 'LinkedIn',
-        kicker: 'SENIOR SOFTWARE ENGINEER · 7+ YEARS · PAULISTA/PE',
-        h1: 'From legacy monoliths to distributed platforms.',
-        intro: 'I am João Pedro Tavares da Silva. I build and modernize systems, with experience in banks, insurers and the public sector, using Java, Spring Boot, microservices and the cloud (AWS and Azure). Here each stage of my career becomes a reference system — with an architecture diagram, source code and infrastructure — to show how my approach to designing software has evolved.',
-        btnTrail: 'See the evolution', btnSenior: 'Jump straight to Senior',
-        trailTitle: 'Evolution',
-        trailSub: 'Three stages, six systems. Open a stage and use the Diagram, Code and Infra icons on each system.',
+        kicker: 'Senior software engineer',
+        h1: 'From monoliths to',
+        highlight: 'distributed platforms.',
+        intro: 'I’m João Pedro Tavares da Silva from Paulista, Brazil. For over 7 years I’ve built systems for banks, insurers and the public sector with Java, Spring Boot, AWS and Azure.',
+        btnTrail: 'Explore my career',
+        btnSenior: 'Senior projects',
+        trailTitle: 'Career progression',
+        trailSub: 'Three stages, five systems. Explore the architecture, code and demos for each stage.',
         p1Period: 'PHASE 1 · 2018 – 2020', p1Name: 'Junior',
         p1Desc: 'Accenture. Maintaining legacy logistics applications and building features for financial services. I learned to read other people\'s code before writing my own.',
         archLabel: 'Architecture:', p1Arch: 'MVC monolith',
@@ -225,12 +224,14 @@ class Component extends DCLogic {
       es: {
         langLabel: 'Idioma',
         navJr: 'Júnior', navMid: 'Semi-sénior', navSr: 'Sénior', navInterview: 'Entrevista', navLinkedin: 'LinkedIn',
-        kicker: 'INGENIERO DE SOFTWARE SÉNIOR · 7+ AÑOS · PAULISTA/PE',
-        h1: 'De monolitos heredados a plataformas distribuidas.',
-        intro: 'Soy João Pedro Tavares da Silva. Construyo y modernizo sistemas, con experiencia en bancos, aseguradoras y el sector público, usando Java, Spring Boot, microservicios y nube (AWS y Azure). Aquí cada etapa de mi carrera se convierte en un sistema de referencia — con diagrama de arquitectura, código fuente e infraestructura — para mostrar cómo evolucionó mi forma de diseñar software.',
-        btnTrail: 'Ver la evolución', btnSenior: 'Ir directo a Sénior',
-        trailTitle: 'Evolución',
-        trailSub: 'Tres etapas, seis sistemas. Abre una etapa y usa los íconos Diagrama, Código e Infra de cada sistema.',
+        kicker: 'Ingeniero de software sénior',
+        h1: 'De monolitos a',
+        highlight: 'plataformas distribuidas.',
+        intro: 'Soy João Pedro Tavares da Silva, de Paulista, Brasil. Llevo más de 7 años desarrollando sistemas para bancos, aseguradoras y el sector público con Java, Spring Boot, AWS y Azure.',
+        btnTrail: 'Ver evolución',
+        btnSenior: 'Proyectos sénior',
+        trailTitle: 'Evolución profesional',
+        trailSub: 'Tres etapas, cinco sistemas. Explora la arquitectura, el código y las demos de cada etapa.',
         p1Period: 'FASE 1 · 2018 – 2020', p1Name: 'Júnior',
         p1Desc: 'Accenture. Mantenimiento de aplicaciones heredadas de logística y funcionalidades para servicios financieros. Aprendí a leer el código de otros antes de escribir el mío.',
         archLabel: 'Arquitectura:', p1Arch: 'monolito MVC',
